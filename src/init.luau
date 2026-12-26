@@ -62,7 +62,18 @@ function Library:Init(Parent)
 		Budget = 6,
 	})]]
 
-	self.Creator:SetUIScale(self.Creator.UIScale)
+		local function UpdateUIScale()
+		local Camera = workspace.CurrentCamera
+		local Viewport = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
+		local Scale = math.clamp(math.min(Viewport.X / 900, Viewport.Y / 560), 0.5, 1)
+		self.Creator:SetUIScale(Scale)
+	end
+
+	UpdateUIScale()
+
+	if workspace.CurrentCamera then
+		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(UpdateUIScale)
+	end
 	require(script.components.ui.Notification):Init(self.ScreenGui)
 
 	--
