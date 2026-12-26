@@ -1683,8 +1683,8 @@ local l=math.max(k.X,k.Y,k.Z)local m,n=l*2,j:GetPivot().Position if i then ak.Ca
 Exponential,Enum.EasingDirection.Out):Play()end end if ak.Focused then ak:Focus()end return ak end return ah end)()end,[
 59]=function()local aa,ab,ac=a(59)local ad return(function(...)local ae,af=ac(ab.Parent.Parent.Parent.types),ac(ab.
 Parent.Parent.Parent.modules.creator)local ag,ah,ai,aj,ak,al,am,an,b,c={DefaultRadius=math.round(16*af.GlobalScale),
-DefaultSize=Vector2.new(460*af.GlobalScale,260*af.GlobalScale),DefaultMinSize=Vector2.new(360*af.GlobalScale,200*af.
-GlobalScale),DefaultMaxSize=Vector2.new(620*af.GlobalScale,480*af.GlobalScale)},ac(ab.Parent.Tab),ac(ab.Parent.Modal),
+DefaultSize=Vector2.new(480*af.GlobalScale,380*af.GlobalScale),DefaultMinSize=Vector2.new(330*af.GlobalScale,180*af.
+GlobalScale),DefaultMaxSize=Vector2.new(720*af.GlobalScale,520*af.GlobalScale)},ac(ab.Parent.Tab),ac(ab.Parent.Modal),
 ac(ab.Parent.Button),ac(ab.Parent.Parent.Parent.modules.config),ac(ab.Parent.Tag),ac(ab.Parent.BottomButton),ac(ab.
 Parent.Parent.core.settings),(ac(ab.Parent.AdvancedDialog))function ag.New(d,e:ae.WindowPropertiesType,f:ae.LibraryType)
 local g:ae.WindowType={Index=af:GenerateGUID(),Icon=e.Icon,Title=e.Title,Author=e.Author,Size=e.Size or ag.DefaultSize,
@@ -22419,42 +22419,42 @@ boolean?)->ActivityType}export type SearchBarPropertiesType={Width:number?,MaxHe
 SearchBarType={Width:number,Height:number,Padding:number,MaxHeight:number,Refresh:(self:SearchBarType,Query:string)->
 SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type BottomButtonPropertiesType={Title:string,Icon:string
 ,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={Index:string,Title:string,Icon:string,IconSize:number
-?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{103,
-2,{'themes'},{{107,2,{'Light'}},{106,2,{'Fallbacks'}},{105,2,{'Emerald'}},{104,2,{'Dark'}}}},{2,1,{'components'},{{3,1,{
-'core'},{{8,2,{'search'},{{9,2,{'Filter'}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}},{4,2,{'island'},{{5,2,{'templates'},
-{{7,2,{'Title'}},{6,2,{'Buttons'}}}}}}}},{12,2,{'elements'},{{25,2,{'Keybind'}},{19,2,{'Divider'}},{32,2,{'VStack'}},{18
-,2,{'Colorpicker'}},{13,2,{'Accordion'}},{27,2,{'Paragraph'}},{23,2,{'Image'}},{16,2,{'Checkbox'}},{21,2,{'Group'}},{33,
-2,{'Viewport'}},{14,2,{'Button'}},{31,2,{'Switch'}},{26,2,{'Label'}},{30,2,{'Space'}},{29,2,{'Slider'}},{28,2,{
-'Progress'}},{22,2,{'HStack'}},{24,2,{'Input'}},{17,2,{'Code'}},{15,2,{'ButtonGroup'}},{20,2,{'Dropdown'}}}},{34,1,{'ui'
-},{{42,2,{'Colorpicker'}},{47,2,{'KeySystem'}},{37,2,{'Border'}},{56,2,{'Tag'}},{46,2,{'Input'}},{50,2,{'Radial'}},{40,2
-,{'Checkbox'}},{59,2,{'Window'}},{41,2,{'Code'}},{52,2,{'Slider'}},{48,2,{'Modal'}},{58,2,{'Viewport'}},{57,2,{'Tooltip'
-}},{53,2,{'StretchButton'}},{55,2,{'Tab'}},{54,2,{'Switch'}},{38,2,{'BottomButton'}},{51,2,{'Select'}},{36,2,{
-'AdvancedDialog'}},{49,2,{'Notification'}},{45,2,{'Image'}},{43,2,{'Dropdown'}},{44,2,{'Element'}},{39,2,{'Button'}},{35
-,2,{'Accordion'}}}}}},{60,1,{'modules'},{{84,2,{'config'}},{85,2,{'creator'},{{90,2,{'DynamicShape'}},{86,2,{'CloneRef'}
-},{98,2,{'Text'}},{100,2,{'Tween'}},{89,2,{'Drag'}},{88,2,{'DefaultProperties'}},{94,2,{'Language'}},{96,2,{'Services'}}
-,{95,2,{'New'}},{92,2,{'Highlighter'}},{91,2,{'FileSystem'}},{87,2,{'Color'}},{99,2,{'Theme'}},{97,2,{'Signal'}},{93,2,{
-'Icons'}}}},{102,2,{'threed'}},{61,1,{'Icons'},{{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{80,1,{'solar'
-},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{
+?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{60,1
+,{'modules'},{{101,2,{'refraction'}},{85,2,{'creator'},{{90,2,{'DynamicShape'}},{94,2,{'Language'}},{100,2,{'Tween'}},{
+88,2,{'DefaultProperties'}},{89,2,{'Drag'}},{95,2,{'New'}},{91,2,{'FileSystem'}},{99,2,{'Theme'}},{92,2,{'Highlighter'}}
+,{97,2,{'Signal'}},{96,2,{'Services'}},{86,2,{'CloneRef'}},{87,2,{'Color'}},{98,2,{'Text'}},{93,2,{'Icons'}}}},{84,2,{
+'config'}},{61,1,{'Icons'},{{62,2,{'Main-v2'}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{80,1,{'solar'},{{
+81,1,{'dist'},{{82,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{
 'dist'},{{76,2,{'Icons'}}}}}},{83,2,{'test'}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}
-}}},{63,2,{'Main'}},{62,2,{'Main-v2'}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}}}},{101,2,{'refraction'}}}
-},{108,2,{'types'}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,
-require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or function(av)return
-av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,'@lune/task')if aC and aD
-then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD,...)ay(aD)(...)end,{[1]=
-'Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local aM,aN={
-GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent end return aN end
-},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},GetDescendants={{},function(
-aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)end end return aN end},
-FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.Name==aN then return aQ
-end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},FindFirstAncestor={{'string'},
-function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.Parent end end},WaitForChild={{
-'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM do local aQ,aR,aS=aP[1],aP[2],
-{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=function(aT,...)if not aL[aT]then
-ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW in ai,aS do local aX=aU[aV]local aY
-,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..' missing or nil',3)end if aZ~='any'and aY~=aZ
-and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..'", got "'..aY..'"',2)end end return aR(aT,...)
-end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local function aU(aV)ah(aV..
-' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
+}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{63,2,{'Main'}}}},{102,2,{'threed'}}}},{103,2,{'themes'},{
+{105,2,{'Emerald'}},{106,2,{'Fallbacks'}},{104,2,{'Dark'}},{107,2,{'Light'}}}},{108,2,{'types'}},{2,1,{'components'},{{3
+,1,{'core'},{{10,2,{'settings'},{{11,2,{'Usage'}}}},{8,2,{'search'},{{9,2,{'Filter'}}}},{4,2,{'island'},{{5,2,{
+'templates'},{{7,2,{'Title'}},{6,2,{'Buttons'}}}}}}}},{34,1,{'ui'},{{44,2,{'Element'}},{43,2,{'Dropdown'}},{55,2,{'Tab'}
+},{37,2,{'Border'}},{54,2,{'Switch'}},{42,2,{'Colorpicker'}},{35,2,{'Accordion'}},{41,2,{'Code'}},{50,2,{'Radial'}},{38,
+2,{'BottomButton'}},{59,2,{'Window'}},{58,2,{'Viewport'}},{57,2,{'Tooltip'}},{51,2,{'Select'}},{56,2,{'Tag'}},{53,2,{
+'StretchButton'}},{52,2,{'Slider'}},{40,2,{'Checkbox'}},{39,2,{'Button'}},{45,2,{'Image'}},{46,2,{'Input'}},{48,2,{
+'Modal'}},{36,2,{'AdvancedDialog'}},{49,2,{'Notification'}},{47,2,{'KeySystem'}}}},{12,2,{'elements'},{{17,2,{'Code'}},{
+13,2,{'Accordion'}},{26,2,{'Label'}},{22,2,{'HStack'}},{23,2,{'Image'}},{33,2,{'Viewport'}},{25,2,{'Keybind'}},{21,2,{
+'Group'}},{29,2,{'Slider'}},{28,2,{'Progress'}},{14,2,{'Button'}},{31,2,{'Switch'}},{30,2,{'Space'}},{18,2,{
+'Colorpicker'}},{20,2,{'Dropdown'}},{16,2,{'Checkbox'}},{24,2,{'Input'}},{15,2,{'ButtonGroup'}},{19,2,{'Divider'}},{32,2
+,{'VStack'}},{27,2,{'Paragraph'}}}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,
+coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze
+or function(av)return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,
+'@lune/task')if aC and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD
+,...)ay(aD)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{}
+,{}local aM,aN={GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent
+end return aN end},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},
+GetDescendants={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)
+end end return aN end},FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.
+Name==aN then return aQ end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},
+FindFirstAncestor={{'string'},function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.
+Parent end end},WaitForChild={{'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM
+do local aQ,aR,aS=aP[1],aP[2],{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=
+function(aT,...)if not aL[aT]then ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW
+in ai,aS do local aX=aU[aV]local aY,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..
+' missing or nil',3)end if aZ~='any'and aY~=aZ and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..
+'", got "'..aY..'"',2)end end return aR(aT,...)end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local 
+function aU(aV)ah(aV..' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
 'Unable to assign (virtual) property '..aW..'. Property is read only',3)end local aW,aX={},{}aX.__metatable=false aX.
 __index=function(aY,aZ)if aZ=='ClassName'then return aP elseif aZ=='Name'then return aQ elseif aZ=='Parent'then return
 aR elseif aP=='StringValue'and aZ=='Value'then return aT else local a_=aN[aZ]if a_ then return a_ end end for a_ in ai,
