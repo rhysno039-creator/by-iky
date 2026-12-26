@@ -57,7 +57,7 @@ Creator = {
 
 	Signals = {},
 
-	GlobalScale = 1.5, -- dont change
+		GlobalScale = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.Y < 600) and 1 or 1.5,
 
 	CurrentInput = nil,
 	CurrentMouseInput = nil,
