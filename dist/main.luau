@@ -5,57 +5,59 @@ Players.LocalPlayer.PlayerGui,Creator=nil,Island=nil}function g.Init(h,i)h.Creat
 task.wait()until h.Creator.IsLoaded h.ScreenGui=h.Creator:New('ScreenGui',{Name='WindUI',Parent=i,ScreenInsets='None',
 IgnoreGuiInset=true},{h.Creator:New('Folder',{Name='Overlay'}),h.Creator:New('Folder',{Name='Windows',Parent=g.ScreenGui
 }),h.Creator:New('Folder',{Name='KeySystem',Parent=g.ScreenGui}),h.Creator:New('Frame',{Name='Calibrate',Size=UDim2.new(
-0,0,0,0),AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,0,0,0)})})h.Creator:SetUIScale(h.Creator.UIScale)d(c.
-components.ui.Notification):Init(h.ScreenGui)h.Island=d(c.components.core.island):New{Parent=h.ScreenGui.Overlay,
-Draggable=true}return h end function g.AddLanguage(h,i,j)h.Creator.LanguageModule.Localizations[i]=j return h end
-function g.SetLanguage(h,i)h.Creator.LanguageModule:SetLanguage(i)return h end function g.LoadAsset(h,...)return h.
-Creator:LoadAsset(...)end function g.Window(h,i)return d(c.components.ui.Window):New(i,h)end function g.Notification(h,i
-)return d(c.components.ui.Notification):New(i)end function g.KeySystem(h,i)return d(c.components.ui.KeySystem):New(i,h)
-end _G.WindUI=g return g:Init(g.HUI)end)()end,[4]=function()local b,c,d=a(4)local e return(function(...)local f,g,h:
-Types.IslandModuleType=d(c.Parent.Parent.Parent.types),d(c.Parent.Parent.Parent.modules.creator),{New=nil}function h.New
-(i,j)local k:f.IslandType,l,m,n,o={Position=j.Position or UDim2.new(0.5,0,0,34),SafeSize=j.SafeSize or Vector2.new(80,36
-),Draggable=j.Draggable,OpenHoldDuration=0.35,Activity=nil,RefreshActivities=nil,Opened=nil,Closed=nil,Refreshing=nil,
-BigOpened=false,Padding=8,Activities={},CurrentActivity=nil,BigCurrentActivity=nil,Templates=d(c.templates)},{},{},false
-,false local function p(q,r)local s,t,u=g:New('Frame',{Name='Small',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0)},{g
-:New('Frame',{Name='Left',BackgroundTransparency=1,AutomaticSize='X',Size=UDim2.new(0,0,1,0),AnchorPoint=Vector2.new(0,
-0.5),Position=UDim2.new(0,0,0.5,0)},{g:New('UIListLayout',{FillDirection='Horizontal',VerticalAlignment='Center',
-HorizontalAlignment='Center',Padding=UDim.new(0,-4)})}),g:New('Frame',{Name='Right',BackgroundTransparency=1,
-AutomaticSize='X',Size=UDim2.new(0,0,1,0),AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,0,0.5,0)},{g:New(
-'UIListLayout',{FillDirection='Horizontal',VerticalAlignment='Center',HorizontalAlignment='Center',Padding=UDim.new(0,-4
-)})})}),g:New('Frame',{Name='Big',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,0),
-Position=UDim2.new(0.5,0,0,0)},{g:New('Frame',{Name='Left',BackgroundTransparency=1,AutomaticSize='X',Size=UDim2.new(0.5
-,0,1,-(k.SafeSize.Y*2)+8),AnchorPoint=Vector2.new(0,0),Position=UDim2.new(0,0,0,0)}),g:New('Frame',{Name='Right',
-BackgroundTransparency=1,AutomaticSize='X',Size=UDim2.new(0.5,0,1,-(k.SafeSize.Y*2)+8),AnchorPoint=Vector2.new(1,0),
-Position=UDim2.new(1,0,0,0)}),g:New('Frame',{Name='Footer',BackgroundTransparency=1,AutomaticSize='X',Size=UDim2.new(1,0
-,0,(k.SafeSize.Y*2)-8),AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,0)})}),g:New('UIScale',{Scale=1})local
-v=g:DynamicShape(r and 9999 or k.SafeSize.Y,'Squircle',{Size=UDim2.new(1,-2,1,-2),AnchorPoint=Vector2.new(0.5,0.5),
-Position=UDim2.new(0.5,0,0.5,0),Name='Background',ThemeTag={ImageColor3='IslandTransparent'}},nil,nil,nil,u)local w=g:
-DynamicShape(r and 9999 or k.SafeSize.Y,'SquircleStroke_Outer_1',{Size=UDim2.new(1,2,1,2),AnchorPoint=Vector2.new(0.5,
-0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Stroke',ThemeTag={ImageColor3='IslandStrokeTransparent'}},{v,g:New('Frame',{
-Size=UDim2.new(1,-4,1,-4),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Fallback',Visible=false
-,ThemeTag={BackgroundColor3='Island'}},{g:New('UICorner',{CornerRadius=UDim.new(0,r and 999 or k.SafeSize.Y)})})},nil,
-nil,u)local x=g:New('TextButton',{Size=UDim2.new(0,0,0,0),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,
-0),BackgroundTransparency=1,Text='',Parent=q},{u,g:New('UICorner',{CornerRadius=UDim.new(0,r and 999 or k.SafeSize.Y)}),
-g:New('UIShadow',{Name='Shadow',BlurRadius=UDim.new(0,48),ThemeTag={Color='IslandShadowTransparent'}}),w,g:New('Frame',{
-Name='Small',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,0,0.5,
-0)},{g:New('CanvasGroup',{Name='Transparency',BackgroundTransparency=1,GroupTransparency=1,Size=UDim2.new(1,0,1,0)},{s})
-,g:New('Frame',{Name='Static',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0)})}),g:New('Frame',{Name='Big',
-BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,0),Visible=
-false},{g:New('CanvasGroup',{Name='Transparency',BackgroundTransparency=1,GroupTransparency=1,Size=UDim2.new(1,0,1,0)},{
-t,g:New('UICorner',{CornerRadius=UDim.new(0,k.SafeSize.Y)})}),g:New('Frame',{Name='Static',BackgroundTransparency=1,Size
-=UDim2.new(1,0,1,0)})})})return x,w,v,s,t end local q,r,s,t,u=p()q.ZIndex=9999999999 local v,w,x=g:New('Frame',{Name=
-'Island',Size=UDim2.new(0,k.SafeSize.X,0,k.SafeSize.Y),AnchorPoint=Vector2.new(0.5,0.5),Position=k.Position,
-BackgroundTransparency=1,Parent=j.Parent,ZIndex=9999999999},{q}),false do if k.Draggable then g.DragModule:New(v,{q},
-function()if not k.BigOpened then g.TweenModule:Tween(q.UIScale,0.6,{Scale=1.2},Enum.EasingStyle.Quint):Play()end w=true
-end,function()n=false w=false g.TweenModule:Tween(q.UIScale,0.6,{Scale=1},Enum.EasingStyle.Quint,Enum.EasingDirection.
-Out):Play()end,function()if not n then n=true w=false g.TweenModule:Tween(q.UIScale,0.6,{Scale=1},Enum.EasingStyle.Quint
-,Enum.EasingDirection.Out):Play()end end,true)else local y g:AddSignal(q.InputBegan,function(z:InputObject)if g:
-IsInputClick(z)and not g:IsInputExist(z)and not y then y=g:AddInput(z)g.TweenModule:Tween(q.UIScale,0.6,{Scale=1.2},Enum
-.EasingStyle.Quint):Play()w=true end end)g:AddSignal(g.Services.UserInputService.InputEnded,function(z:InputObject)if g:
-IsInputClick(z)and g:IsInputExist(z)and y then y=g:RemoveInput(z)g.TweenModule:Tween(q.UIScale,0.6,{Scale=1},Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out):Play()w=false end end)end g:AddSignal(q.MouseButton1Click,function()if not k
-.BigOpened and not n and k.CurrentActivity and k.CurrentActivity.OnClick then k.CurrentActivity.OnClick(k.
-CurrentActivity)end end)g:AddSignal(g.Services.RunService.Heartbeat,function(y)if w and not k.BigOpened and k.
+0,0,0,0),AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,0,0,0)})})local function j()local k=workspace.CurrentCamera
+local l=k and k.ViewportSize or Vector2.new(1280,720)local m=math.clamp(math.min(l.X/900,l.Y/560),0.5,1)h.Creator:
+SetUIScale(m)end j()if workspace.CurrentCamera then workspace.CurrentCamera:GetPropertyChangedSignal'ViewportSize':
+Connect(j)end d(c.components.ui.Notification):Init(h.ScreenGui)h.Island=d(c.components.core.island):New{Parent=h.
+ScreenGui.Overlay,Draggable=true}return h end function g.AddLanguage(h,i,j)h.Creator.LanguageModule.Localizations[i]=j
+return h end function g.SetLanguage(h,i)h.Creator.LanguageModule:SetLanguage(i)return h end function g.LoadAsset(h,...)
+return h.Creator:LoadAsset(...)end function g.Window(h,i)return d(c.components.ui.Window):New(i,h)end function g.
+Notification(h,i)return d(c.components.ui.Notification):New(i)end function g.KeySystem(h,i)return d(c.components.ui.
+KeySystem):New(i,h)end _G.WindUI=g return g:Init(g.HUI)end)()end,[4]=function()local b,c,d=a(4)local e return(function(
+...)local f,g,h:Types.IslandModuleType=d(c.Parent.Parent.Parent.types),d(c.Parent.Parent.Parent.modules.creator),{New=
+nil}function h.New(i,j)local k:f.IslandType,l,m,n,o={Position=j.Position or UDim2.new(0.5,0,0,34),SafeSize=j.SafeSize or
+Vector2.new(80,36),Draggable=j.Draggable,OpenHoldDuration=0.35,Activity=nil,RefreshActivities=nil,Opened=nil,Closed=nil,
+Refreshing=nil,BigOpened=false,Padding=8,Activities={},CurrentActivity=nil,BigCurrentActivity=nil,Templates=d(c.
+templates)},{},{},false,false local function p(q,r)local s,t,u=g:New('Frame',{Name='Small',BackgroundTransparency=1,Size
+=UDim2.new(1,0,1,0)},{g:New('Frame',{Name='Left',BackgroundTransparency=1,AutomaticSize='X',Size=UDim2.new(0,0,1,0),
+AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,0,0.5,0)},{g:New('UIListLayout',{FillDirection='Horizontal',
+VerticalAlignment='Center',HorizontalAlignment='Center',Padding=UDim.new(0,-4)})}),g:New('Frame',{Name='Right',
+BackgroundTransparency=1,AutomaticSize='X',Size=UDim2.new(0,0,1,0),AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,0
+,0.5,0)},{g:New('UIListLayout',{FillDirection='Horizontal',VerticalAlignment='Center',HorizontalAlignment='Center',
+Padding=UDim.new(0,-4)})})}),g:New('Frame',{Name='Big',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),AnchorPoint=
+Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,0)},{g:New('Frame',{Name='Left',BackgroundTransparency=1,AutomaticSize='X'
+,Size=UDim2.new(0.5,0,1,-(k.SafeSize.Y*2)+8),AnchorPoint=Vector2.new(0,0),Position=UDim2.new(0,0,0,0)}),g:New('Frame',{
+Name='Right',BackgroundTransparency=1,AutomaticSize='X',Size=UDim2.new(0.5,0,1,-(k.SafeSize.Y*2)+8),AnchorPoint=Vector2.
+new(1,0),Position=UDim2.new(1,0,0,0)}),g:New('Frame',{Name='Footer',BackgroundTransparency=1,AutomaticSize='X',Size=
+UDim2.new(1,0,0,(k.SafeSize.Y*2)-8),AnchorPoint=Vector2.new(0.5,1),Position=UDim2.new(0.5,0,1,0)})}),g:New('UIScale',{
+Scale=1})local v=g:DynamicShape(r and 9999 or k.SafeSize.Y,'Squircle',{Size=UDim2.new(1,-2,1,-2),AnchorPoint=Vector2.
+new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Background',ThemeTag={ImageColor3='IslandTransparent'}},nil,nil,nil,u
+)local w=g:DynamicShape(r and 9999 or k.SafeSize.Y,'SquircleStroke_Outer_1',{Size=UDim2.new(1,2,1,2),AnchorPoint=Vector2
+.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Stroke',ThemeTag={ImageColor3='IslandStrokeTransparent'}},{v,g:New(
+'Frame',{Size=UDim2.new(1,-4,1,-4),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Fallback',
+Visible=false,ThemeTag={BackgroundColor3='Island'}},{g:New('UICorner',{CornerRadius=UDim.new(0,r and 999 or k.SafeSize.Y
+)})})},nil,nil,u)local x=g:New('TextButton',{Size=UDim2.new(0,0,0,0),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+new(0.5,0,0.5,0),BackgroundTransparency=1,Text='',Parent=q},{u,g:New('UICorner',{CornerRadius=UDim.new(0,r and 999 or k.
+SafeSize.Y)}),g:New('UIShadow',{Name='Shadow',BlurRadius=UDim.new(0,48),ThemeTag={Color='IslandShadowTransparent'}}),w,g
+:New('Frame',{Name='Small',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0,0.5),Position=
+UDim2.new(0,0,0.5,0)},{g:New('CanvasGroup',{Name='Transparency',BackgroundTransparency=1,GroupTransparency=1,Size=UDim2.
+new(1,0,1,0)},{s}),g:New('Frame',{Name='Static',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0)})}),g:New('Frame',{Name
+='Big',BackgroundTransparency=1,Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,0),
+Visible=false},{g:New('CanvasGroup',{Name='Transparency',BackgroundTransparency=1,GroupTransparency=1,Size=UDim2.new(1,0
+,1,0)},{t,g:New('UICorner',{CornerRadius=UDim.new(0,k.SafeSize.Y)})}),g:New('Frame',{Name='Static',
+BackgroundTransparency=1,Size=UDim2.new(1,0,1,0)})})})return x,w,v,s,t end local q,r,s,t,u=p()q.ZIndex=9999999999 local
+v,w,x=g:New('Frame',{Name='Island',Size=UDim2.new(0,k.SafeSize.X,0,k.SafeSize.Y),AnchorPoint=Vector2.new(0.5,0.5),
+Position=k.Position,BackgroundTransparency=1,Parent=j.Parent,ZIndex=9999999999},{q}),false do if k.Draggable then g.
+DragModule:New(v,{q},function()if not k.BigOpened then g.TweenModule:Tween(q.UIScale,0.6,{Scale=1.2},Enum.EasingStyle.
+Quint):Play()end w=true end,function()n=false w=false g.TweenModule:Tween(q.UIScale,0.6,{Scale=1},Enum.EasingStyle.Quint
+,Enum.EasingDirection.Out):Play()end,function()if not n then n=true w=false g.TweenModule:Tween(q.UIScale,0.6,{Scale=1},
+Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end end,true)else local y g:AddSignal(q.InputBegan,function(z:
+InputObject)if g:IsInputClick(z)and not g:IsInputExist(z)and not y then y=g:AddInput(z)g.TweenModule:Tween(q.UIScale,0.6
+,{Scale=1.2},Enum.EasingStyle.Quint):Play()w=true end end)g:AddSignal(g.Services.UserInputService.InputEnded,function(z:
+InputObject)if g:IsInputClick(z)and g:IsInputExist(z)and y then y=g:RemoveInput(z)g.TweenModule:Tween(q.UIScale,0.6,{
+Scale=1},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()w=false end end)end g:AddSignal(q.MouseButton1Click,
+function()if not k.BigOpened and not n and k.CurrentActivity and k.CurrentActivity.OnClick then k.CurrentActivity.
+OnClick(k.CurrentActivity)end end)g:AddSignal(g.Services.RunService.Heartbeat,function(y)if w and not k.BigOpened and k.
 CurrentActivity and k.CurrentActivity.OpenBigOnHold then if k.BigCurrentActivity then return end if x<k.OpenHoldDuration
 then x+=y end if x>=k.OpenHoldDuration then k.BigOpened=true o=true k.BigCurrentActivity=k.CurrentActivity k:
 RefreshActivities()w=false g.TweenModule:Tween(q.UIScale,0.6,{Scale=1},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):
@@ -22419,30 +22421,30 @@ boolean?)->ActivityType}export type SearchBarPropertiesType={Width:number?,MaxHe
 SearchBarType={Width:number,Height:number,Padding:number,MaxHeight:number,Refresh:(self:SearchBarType,Query:string)->
 SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type BottomButtonPropertiesType={Title:string,Icon:string
 ,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={Index:string,Title:string,Icon:string,IconSize:number
-?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{60,1
-,{'modules'},{{101,2,{'refraction'}},{85,2,{'creator'},{{90,2,{'DynamicShape'}},{94,2,{'Language'}},{100,2,{'Tween'}},{
-88,2,{'DefaultProperties'}},{89,2,{'Drag'}},{95,2,{'New'}},{91,2,{'FileSystem'}},{99,2,{'Theme'}},{92,2,{'Highlighter'}}
-,{97,2,{'Signal'}},{96,2,{'Services'}},{86,2,{'CloneRef'}},{87,2,{'Color'}},{98,2,{'Text'}},{93,2,{'Icons'}}}},{84,2,{
-'config'}},{61,1,{'Icons'},{{62,2,{'Main-v2'}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{80,1,{'solar'},{{
-81,1,{'dist'},{{82,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{
-'dist'},{{76,2,{'Icons'}}}}}},{83,2,{'test'}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}
-}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{63,2,{'Main'}}}},{102,2,{'threed'}}}},{103,2,{'themes'},{
-{105,2,{'Emerald'}},{106,2,{'Fallbacks'}},{104,2,{'Dark'}},{107,2,{'Light'}}}},{108,2,{'types'}},{2,1,{'components'},{{3
-,1,{'core'},{{10,2,{'settings'},{{11,2,{'Usage'}}}},{8,2,{'search'},{{9,2,{'Filter'}}}},{4,2,{'island'},{{5,2,{
-'templates'},{{7,2,{'Title'}},{6,2,{'Buttons'}}}}}}}},{34,1,{'ui'},{{44,2,{'Element'}},{43,2,{'Dropdown'}},{55,2,{'Tab'}
-},{37,2,{'Border'}},{54,2,{'Switch'}},{42,2,{'Colorpicker'}},{35,2,{'Accordion'}},{41,2,{'Code'}},{50,2,{'Radial'}},{38,
-2,{'BottomButton'}},{59,2,{'Window'}},{58,2,{'Viewport'}},{57,2,{'Tooltip'}},{51,2,{'Select'}},{56,2,{'Tag'}},{53,2,{
-'StretchButton'}},{52,2,{'Slider'}},{40,2,{'Checkbox'}},{39,2,{'Button'}},{45,2,{'Image'}},{46,2,{'Input'}},{48,2,{
-'Modal'}},{36,2,{'AdvancedDialog'}},{49,2,{'Notification'}},{47,2,{'KeySystem'}}}},{12,2,{'elements'},{{17,2,{'Code'}},{
-13,2,{'Accordion'}},{26,2,{'Label'}},{22,2,{'HStack'}},{23,2,{'Image'}},{33,2,{'Viewport'}},{25,2,{'Keybind'}},{21,2,{
-'Group'}},{29,2,{'Slider'}},{28,2,{'Progress'}},{14,2,{'Button'}},{31,2,{'Switch'}},{30,2,{'Space'}},{18,2,{
-'Colorpicker'}},{20,2,{'Dropdown'}},{16,2,{'Checkbox'}},{24,2,{'Input'}},{15,2,{'ButtonGroup'}},{19,2,{'Divider'}},{32,2
-,{'VStack'}},{27,2,{'Paragraph'}}}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,
-coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze
-or function(av)return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,
-'@lune/task')if aC and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD
-,...)ay(aD)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{}
-,{}local aM,aN={GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent
+?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{108,
+2,{'types'}},{60,1,{'modules'},{{101,2,{'refraction'}},{85,2,{'creator'},{{93,2,{'Icons'}},{92,2,{'Highlighter'}},{86,2,
+{'CloneRef'}},{90,2,{'DynamicShape'}},{100,2,{'Tween'}},{87,2,{'Color'}},{99,2,{'Theme'}},{91,2,{'FileSystem'}},{96,2,{
+'Services'}},{88,2,{'DefaultProperties'}},{94,2,{'Language'}},{89,2,{'Drag'}},{97,2,{'Signal'}},{95,2,{'New'}},{98,2,{
+'Text'}}}},{102,2,{'threed'}},{84,2,{'config'}},{61,1,{'Icons'},{{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{
+77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{62,2,{'Main-v2'}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{
+'Icons'}}}}}},{63,2,{'Main'}},{74,1,{'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{
+{73,2,{'Icons'}}}}}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}}}},{83,2,{'test'}}}}}},{
+2,1,{'components'},{{3,1,{'core'},{{10,2,{'settings'},{{11,2,{'Usage'}}}},{4,2,{'island'},{{5,2,{'templates'},{{6,2,{
+'Buttons'}},{7,2,{'Title'}}}}}},{8,2,{'search'},{{9,2,{'Filter'}}}}}},{12,2,{'elements'},{{26,2,{'Label'}},{23,2,{
+'Image'}},{17,2,{'Code'}},{20,2,{'Dropdown'}},{28,2,{'Progress'}},{25,2,{'Keybind'}},{19,2,{'Divider'}},{14,2,{'Button'}
+},{13,2,{'Accordion'}},{21,2,{'Group'}},{29,2,{'Slider'}},{32,2,{'VStack'}},{22,2,{'HStack'}},{24,2,{'Input'}},{15,2,{
+'ButtonGroup'}},{33,2,{'Viewport'}},{27,2,{'Paragraph'}},{31,2,{'Switch'}},{16,2,{'Checkbox'}},{18,2,{'Colorpicker'}},{
+30,2,{'Space'}}}},{34,1,{'ui'},{{46,2,{'Input'}},{40,2,{'Checkbox'}},{48,2,{'Modal'}},{37,2,{'Border'}},{53,2,{
+'StretchButton'}},{35,2,{'Accordion'}},{42,2,{'Colorpicker'}},{58,2,{'Viewport'}},{44,2,{'Element'}},{59,2,{'Window'}},{
+57,2,{'Tooltip'}},{56,2,{'Tag'}},{54,2,{'Switch'}},{52,2,{'Slider'}},{41,2,{'Code'}},{39,2,{'Button'}},{47,2,{
+'KeySystem'}},{55,2,{'Tab'}},{43,2,{'Dropdown'}},{49,2,{'Notification'}},{45,2,{'Image'}},{51,2,{'Select'}},{50,2,{
+'Radial'}},{38,2,{'BottomButton'}},{36,2,{'AdvancedDialog'}}}}}},{103,2,{'themes'},{{106,2,{'Fallbacks'}},{107,2,{
+'Light'}},{105,2,{'Emerald'}},{104,2,{'Dark'}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,
+unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.
+freeze or function(av)return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap
+,'@lune/task')if aC and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(
+aD,...)ay(aD)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},
+{},{}local aM,aN={GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent
 end return aN end},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},
 GetDescendants={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)
 end end return aN end},FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.
