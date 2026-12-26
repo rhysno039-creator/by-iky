@@ -4,9 +4,9 @@ local Creator = require(script.Parent.Parent.Parent.modules.creator)
 local WindowModule = {
 	DefaultRadius = math.round(16 * Creator.GlobalScale),
 
-	DefaultSize = Vector2.new(460 * Creator.GlobalScale, 260 * Creator.GlobalScale),
-	DefaultMinSize = Vector2.new(360 * Creator.GlobalScale, 200 * Creator.GlobalScale),
-	DefaultMaxSize = Vector2.new(620 * Creator.GlobalScale, 480 * Creator.GlobalScale),
+	DefaultSize = Vector2.new(480 * Creator.GlobalScale, 380 * Creator.GlobalScale),
+	DefaultMinSize = Vector2.new(330 * Creator.GlobalScale, 180 * Creator.GlobalScale),
+	DefaultMaxSize = Vector2.new(720 * Creator.GlobalScale, 520 * Creator.GlobalScale),
 }
 
 local TabModule = require(script.Parent.Tab)
