@@ -21301,68 +21301,68 @@ GenerateGUID=nil,EditableSupported=false,IsLoaded=false,New=nil,SetFont=nil,Clon
 SetGradient=nil,UpdateFont=nil,IsExploit=nil,GetCursor=nil,GetOverflow=nil,GetOverflowMultiplier=nil,GetStretch=nil,
 HashString=nil,LoadAsset=nil,ThemeModule=nil,LanguageModule=nil,TweenModule=nil,IconsModule=nil,DragModule=nil,
 ColorModule=nil,FileSystemModule=nil,SignalModule=nil,TextModule=nil,DefaultProperties=nil,DynamicShape=nil,Services=nil
-,Signals={},GlobalScale=1.5,CurrentInput=nil,CurrentMouseInput=nil,CurrentInputs={},IsInputExist=nil,AddInput=nil,
-RemoveInput=nil,IsInputClick=nil,IsInputMove=nil,CompareInputs=nil,IsPointInFrame=nil,ScreenRadius=0,
-GetPaddingByScreenRadius=nil,LookAt=nil,Init=nil}function ag.IsExploit(ah)return request and true or false end function
-ag.SetUIScale(ah,ai)ah.UIScale=ai if not ah.UIScaleObject and af then ah.UIScaleObject=ah:New('UIScale',{Scale=ah.
-UIScale,Parent=af.ScreenGui})end if ah.UIScaleObject then ah.UIScaleObject.Scale=ah.UIScale end end function ag.SetFont(
-ah,ai:string?,aj:string?)return Font.new(ah.CurrentFont,Enum.FontWeight[ai or'Medium']::Enum.FontWeight,Enum.FontStyle[
-aj or'Normal']::Enum.FontStyle)end function ag.UpdateFont(ah,ai)ah.CurrentFont=ai for aj,ak in next,ah.FontObjects do ak
-.FontFace=Font.new(ah.CurrentFont,ak.FontFace.Weight,ak.FontFace.Style)end end function ag.SetColor(ah,ai,aj)if typeof(
-ai)=='Color3'then return{_Type='Color3',Color=ai,Transparency=aj or 0}end if typeof(ai)=='string'then return{_Type=
-'ThemeRef',Ref=ai,Transparency=aj}end return end function ag.SetGradient(ah,ai,aj)if typeof(ai[1].Color)=='Color3'then
-return{_Type='Gradient',ColorSeq=ai,TransparencySeq=aj or 0}end if typeof(ai[1].Color)=='string'then return{_Type=
-'GradientThemeRef',RefSeq=ai,TransparencySeq=aj}end return end function ag.AddSignal(ah,ai,aj)local ak=ai:Connect(aj)
-table.insert(ag.Signals,ak)return ak end function ag.GenerateGUID(ah)local ai='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'
-return(ai:gsub('[xy]',function(aj)local ak=math.random(0,15)if aj=='y'then ak=bit32.bor(bit32.band(ak,0x3),0x8)end
-return string.format('%x',ak)end))end function ag.GetCursor(ah,ai)local aj,ak=ag.Services.GuiService:GetGuiInset()return
-ag.Services.UserInputService.MouseEnabled and ag.Services.UserInputService:GetMouseLocation()-aj or ai.Position end
-function ag.GetOverflow(ah,ai:number):number if ai<0 then return ai end return math.max(ai-1,0)end function ag.
-GetOverflowMultiplier(ah,ai:number):number return 1+math.abs(ai)^(0.45454545454545453)end function ag.GetStretch(ah,ai:
-number,aj:number):number local ak=(ai-math.clamp(ai,0,1))*aj if ak==0 then return 0 end return ak/ag:
-GetOverflowMultiplier(ak)end function ag.IsInputClick(ah,ai)return ai.UserInputType==Enum.UserInputType.Touch or ai.
-UserInputType==Enum.UserInputType.MouseButton1 end function ag.IsInputMove(ah,ai)return ai.UserInputType==Enum.
-UserInputType.Touch or ai.UserInputType==Enum.UserInputType.MouseMovement end function ag.IsInputExist(ah,ai)if ah.
-Services.UserInputService.MouseEnabled and(ai.UserInputType==Enum.UserInputType.MouseButton1 or ai.UserInputType==Enum.
-UserInputType.MouseMovement)then return ah.CurrentMouseInput end if ah.CurrentInputs[ai]then return true end return
-false end function ag.IsPointInFrame(ah,ai,aj)local ak,al=aj.AbsolutePosition,aj.AbsoluteSize return ai.X>=ak.X and ai.X
-<=ak.X+al.X and ai.Y>=ak.Y and ai.Y<=ak.Y+al.Y end function ag.AddInput(ah,ai)if ah.Services.UserInputService.
-MouseEnabled and(ai.UserInputType==Enum.UserInputType.MouseButton1 or ai.UserInputType==Enum.UserInputType.MouseMovement
-)then ah.CurrentMouseInput=ai return ai end if ah.CurrentInputs[ai]then return end ah.CurrentInputs[ai]={ID=ah:
-GenerateGUID()}return ai end function ag.RemoveInput(ah,ai)if ah.Services.UserInputService.MouseEnabled and(ai.
-UserInputType==Enum.UserInputType.MouseButton1 or ai.UserInputType==Enum.UserInputType.MouseMovement)then ah.
-CurrentMouseInput=nil return nil end if ah.CurrentInputs[ai]then ah.CurrentInputs[ai]=nil end return nil end function ag
-.CompareInputs(ah,ai,aj)if not(ai and aj)then return false end local ak,al=aj.UserInputType==Enum.UserInputType.Touch,aj
-.UserInputType==Enum.UserInputType.MouseButton1 or aj.UserInputType==Enum.UserInputType.MouseMovement if not(ak or al)
-then return false end if ak and ai~=aj then return false end if ak~=(ai.UserInputType==Enum.UserInputType.Touch)then
-return false end return true end function ag.LookAt(ah,ai,aj)local ak=aj-ai return{Rotation=math.deg(math.atan2(ak.Y,ak.
-X)),Length=ak.Magnitude,Position=(ai+aj)/2}end function ag.GetPaddingByScreenRadius(ah,ai,aj)local ak=af.ScreenGui:
-FindFirstChild'Calibrate'ah.ScreenRadius=af.ScreenGui.AbsoluteSize.X-ak.AbsolutePosition.X return math.max(ah.
-ScreenRadius-ai,aj or 0)end function ag.HashString(ah,ai:string):string local aj=5381 for ak=1,#ai do local al=string.
-byte(ai,ak)aj=bit32.band(bit32.lshift(aj,5)+aj+al,0xffffffff)end return string.format('%08x',aj)end function ag.
-LoadAsset(ah,ai)if ah:IsExploit()then local aj,ak=pcall(function()return request{Url=ai,Method='GET',Headers={[
-'User-Agent']='Mozilla/5.0'}}end)if aj and ak then local al='cache/'..ah:HashString(ai)ah.FileSystemModule:WriteFile(al,
-ak.Body)return getcustomasset(al)end return''end return''end function ag.Init(ah,ai:ae.LibraryType)af=ai ah.CloneRef=ac(
-ab.CloneRef).CloneRef ah.Services=ac(ab.Services)(ag)ah.IsLoaded=false local aj,ak=pcall(function()return ah.Services.
-AssetService:CreateEditableImage{Size=Vector2.new(64,64)}end)if aj and ak then ah.EditableSupported=true ah.IsLoaded=
-true else ah.EditableSupported=false ah.IsLoaded=true end repeat task.wait()until ah.IsLoaded ah.New=ac(ab.New):Init(ag)
-ah.DefaultProperties=ac(ab.DefaultProperties)(ag)ah.DynamicShape=ac(ab.DynamicShape):Init(ag)ah.SignalModule=ac(ab.
-Signal):Init(ah)ah.ThemeModule=ac(ab.Theme):Init(ah,ai)ah.TweenModule=ac(ab.Tween):Init(ah)ah.IconsModule=ac(ab.Icons):
-Init(ah)ah.DragModule=ac(ab.Drag):Init(ah)ah.ColorModule=ac(ab.Color)ah.FileSystemModule=ac(ab.FileSystem):Init(af,ah)ah
-.TextModule=ac(ab.Text):Init(ah)ah.LanguageModule=ac(ab.Language):Init(ah)local al=ag:GenerateGUID()ah.Services.
-UserInputService.InputBegan:Connect(function(am)task.defer(function()if ah:IsInputClick(am)and not ah:IsInputExist(am)
-then ag.CurrentInput=al ah:AddInput(am)end end)end)ah.Services.UserInputService.InputChanged:Connect(function(am)task.
-defer(function()if ah:IsInputMove(am)and not ah:IsInputExist(am)then ag.CurrentInput=al end end)end)ah.Services.
-UserInputService.InputEnded:Connect(function(am)if ah:IsInputClick(am)and ah:IsInputExist(am)then ag.CurrentInput=nil ah
-:RemoveInput(am)end end)return ah end return ag end)()end,[86]=function()local aa,ab,ac=a(86)local ad return(function(
-...)local ae={}function ae.CloneRef<T>(af,ag)return cloneref and cloneref(ag)or clonereference and clonereference(ag)or
-ag end return ae end)()end,[87]=function()local aa,ab,ac=a(87)local ad return(function(...)local ae,af:Types.
-ColorModuleType=ac(ab.Parent.Parent.Parent.types),{Luminance=nil,Contrast=nil,GetPerceivedBrightness=nil,
-GetContrastColor=nil}function af.Luminance(ag,ah)local function ai(aj)return aj<=0.03928 and aj/12.92 or((aj+0.055)/
-1.055)^2.4 end return 0.2126*ai(ah.R)+0.7152*ai(ah.G)+0.0722*ai(ah.B)end function af.Contrast(ag,ah,ai)local aj,ak=af:
-Luminance(ah),af:Luminance(ai)if aj<ak then aj,ak=ak,aj end return(aj+0.05)/(ak+0.05)end function af.
-GetPerceivedBrightness(ag,ah)local ai,aj,ak=ah.R,ah.G,ah.B return 0.299*ai+0.587*aj+0.114*ak end function af.
-GetContrastColor(ag,ah,ai,aj,ak)ai=ai or 0.45 aj=aj or 0.95 ak=ak or 0.05 local al,am,an=ah:ToHSV()if ag:
+,Signals={},GlobalScale=(workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.Y<600)and 1 or 1.5,
+CurrentInput=nil,CurrentMouseInput=nil,CurrentInputs={},IsInputExist=nil,AddInput=nil,RemoveInput=nil,IsInputClick=nil,
+IsInputMove=nil,CompareInputs=nil,IsPointInFrame=nil,ScreenRadius=0,GetPaddingByScreenRadius=nil,LookAt=nil,Init=nil}
+function ag.IsExploit(ah)return request and true or false end function ag.SetUIScale(ah,ai)ah.UIScale=ai if not ah.
+UIScaleObject and af then ah.UIScaleObject=ah:New('UIScale',{Scale=ah.UIScale,Parent=af.ScreenGui})end if ah.
+UIScaleObject then ah.UIScaleObject.Scale=ah.UIScale end end function ag.SetFont(ah,ai:string?,aj:string?)return Font.
+new(ah.CurrentFont,Enum.FontWeight[ai or'Medium']::Enum.FontWeight,Enum.FontStyle[aj or'Normal']::Enum.FontStyle)end
+function ag.UpdateFont(ah,ai)ah.CurrentFont=ai for aj,ak in next,ah.FontObjects do ak.FontFace=Font.new(ah.CurrentFont,
+ak.FontFace.Weight,ak.FontFace.Style)end end function ag.SetColor(ah,ai,aj)if typeof(ai)=='Color3'then return{_Type=
+'Color3',Color=ai,Transparency=aj or 0}end if typeof(ai)=='string'then return{_Type='ThemeRef',Ref=ai,Transparency=aj}
+end return end function ag.SetGradient(ah,ai,aj)if typeof(ai[1].Color)=='Color3'then return{_Type='Gradient',ColorSeq=ai
+,TransparencySeq=aj or 0}end if typeof(ai[1].Color)=='string'then return{_Type='GradientThemeRef',RefSeq=ai,
+TransparencySeq=aj}end return end function ag.AddSignal(ah,ai,aj)local ak=ai:Connect(aj)table.insert(ag.Signals,ak)
+return ak end function ag.GenerateGUID(ah)local ai='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'return(ai:gsub('[xy]',function(
+aj)local ak=math.random(0,15)if aj=='y'then ak=bit32.bor(bit32.band(ak,0x3),0x8)end return string.format('%x',ak)end))
+end function ag.GetCursor(ah,ai)local aj,ak=ag.Services.GuiService:GetGuiInset()return ag.Services.UserInputService.
+MouseEnabled and ag.Services.UserInputService:GetMouseLocation()-aj or ai.Position end function ag.GetOverflow(ah,ai:
+number):number if ai<0 then return ai end return math.max(ai-1,0)end function ag.GetOverflowMultiplier(ah,ai:number):
+number return 1+math.abs(ai)^(0.45454545454545453)end function ag.GetStretch(ah,ai:number,aj:number):number local ak=(ai
+-math.clamp(ai,0,1))*aj if ak==0 then return 0 end return ak/ag:GetOverflowMultiplier(ak)end function ag.IsInputClick(ah
+,ai)return ai.UserInputType==Enum.UserInputType.Touch or ai.UserInputType==Enum.UserInputType.MouseButton1 end function
+ag.IsInputMove(ah,ai)return ai.UserInputType==Enum.UserInputType.Touch or ai.UserInputType==Enum.UserInputType.
+MouseMovement end function ag.IsInputExist(ah,ai)if ah.Services.UserInputService.MouseEnabled and(ai.UserInputType==Enum
+.UserInputType.MouseButton1 or ai.UserInputType==Enum.UserInputType.MouseMovement)then return ah.CurrentMouseInput end
+if ah.CurrentInputs[ai]then return true end return false end function ag.IsPointInFrame(ah,ai,aj)local ak,al=aj.
+AbsolutePosition,aj.AbsoluteSize return ai.X>=ak.X and ai.X<=ak.X+al.X and ai.Y>=ak.Y and ai.Y<=ak.Y+al.Y end function
+ag.AddInput(ah,ai)if ah.Services.UserInputService.MouseEnabled and(ai.UserInputType==Enum.UserInputType.MouseButton1 or
+ai.UserInputType==Enum.UserInputType.MouseMovement)then ah.CurrentMouseInput=ai return ai end if ah.CurrentInputs[ai]
+then return end ah.CurrentInputs[ai]={ID=ah:GenerateGUID()}return ai end function ag.RemoveInput(ah,ai)if ah.Services.
+UserInputService.MouseEnabled and(ai.UserInputType==Enum.UserInputType.MouseButton1 or ai.UserInputType==Enum.
+UserInputType.MouseMovement)then ah.CurrentMouseInput=nil return nil end if ah.CurrentInputs[ai]then ah.CurrentInputs[ai
+]=nil end return nil end function ag.CompareInputs(ah,ai,aj)if not(ai and aj)then return false end local ak,al=aj.
+UserInputType==Enum.UserInputType.Touch,aj.UserInputType==Enum.UserInputType.MouseButton1 or aj.UserInputType==Enum.
+UserInputType.MouseMovement if not(ak or al)then return false end if ak and ai~=aj then return false end if ak~=(ai.
+UserInputType==Enum.UserInputType.Touch)then return false end return true end function ag.LookAt(ah,ai,aj)local ak=aj-ai
+return{Rotation=math.deg(math.atan2(ak.Y,ak.X)),Length=ak.Magnitude,Position=(ai+aj)/2}end function ag.
+GetPaddingByScreenRadius(ah,ai,aj)local ak=af.ScreenGui:FindFirstChild'Calibrate'ah.ScreenRadius=af.ScreenGui.
+AbsoluteSize.X-ak.AbsolutePosition.X return math.max(ah.ScreenRadius-ai,aj or 0)end function ag.HashString(ah,ai:string)
+:string local aj=5381 for ak=1,#ai do local al=string.byte(ai,ak)aj=bit32.band(bit32.lshift(aj,5)+aj+al,0xffffffff)end
+return string.format('%08x',aj)end function ag.LoadAsset(ah,ai)if ah:IsExploit()then local aj,ak=pcall(function()return
+request{Url=ai,Method='GET',Headers={['User-Agent']='Mozilla/5.0'}}end)if aj and ak then local al='cache/'..ah:
+HashString(ai)ah.FileSystemModule:WriteFile(al,ak.Body)return getcustomasset(al)end return''end return''end function ag.
+Init(ah,ai:ae.LibraryType)af=ai ah.CloneRef=ac(ab.CloneRef).CloneRef ah.Services=ac(ab.Services)(ag)ah.IsLoaded=false
+local aj,ak=pcall(function()return ah.Services.AssetService:CreateEditableImage{Size=Vector2.new(64,64)}end)if aj and ak
+then ah.EditableSupported=true ah.IsLoaded=true else ah.EditableSupported=false ah.IsLoaded=true end repeat task.wait()
+until ah.IsLoaded ah.New=ac(ab.New):Init(ag)ah.DefaultProperties=ac(ab.DefaultProperties)(ag)ah.DynamicShape=ac(ab.
+DynamicShape):Init(ag)ah.SignalModule=ac(ab.Signal):Init(ah)ah.ThemeModule=ac(ab.Theme):Init(ah,ai)ah.TweenModule=ac(ab.
+Tween):Init(ah)ah.IconsModule=ac(ab.Icons):Init(ah)ah.DragModule=ac(ab.Drag):Init(ah)ah.ColorModule=ac(ab.Color)ah.
+FileSystemModule=ac(ab.FileSystem):Init(af,ah)ah.TextModule=ac(ab.Text):Init(ah)ah.LanguageModule=ac(ab.Language):Init(
+ah)local al=ag:GenerateGUID()ah.Services.UserInputService.InputBegan:Connect(function(am)task.defer(function()if ah:
+IsInputClick(am)and not ah:IsInputExist(am)then ag.CurrentInput=al ah:AddInput(am)end end)end)ah.Services.
+UserInputService.InputChanged:Connect(function(am)task.defer(function()if ah:IsInputMove(am)and not ah:IsInputExist(am)
+then ag.CurrentInput=al end end)end)ah.Services.UserInputService.InputEnded:Connect(function(am)if ah:IsInputClick(am)
+and ah:IsInputExist(am)then ag.CurrentInput=nil ah:RemoveInput(am)end end)return ah end return ag end)()end,[86]=
+function()local aa,ab,ac=a(86)local ad return(function(...)local ae={}function ae.CloneRef<T>(af,ag)return cloneref and
+cloneref(ag)or clonereference and clonereference(ag)or ag end return ae end)()end,[87]=function()local aa,ab,ac=a(87)
+local ad return(function(...)local ae,af:Types.ColorModuleType=ac(ab.Parent.Parent.Parent.types),{Luminance=nil,Contrast
+=nil,GetPerceivedBrightness=nil,GetContrastColor=nil}function af.Luminance(ag,ah)local function ai(aj)return aj<=0.03928
+and aj/12.92 or((aj+0.055)/1.055)^2.4 end return 0.2126*ai(ah.R)+0.7152*ai(ah.G)+0.0722*ai(ah.B)end function af.Contrast
+(ag,ah,ai)local aj,ak=af:Luminance(ah),af:Luminance(ai)if aj<ak then aj,ak=ak,aj end return(aj+0.05)/(ak+0.05)end
+function af.GetPerceivedBrightness(ag,ah)local ai,aj,ak=ah.R,ah.G,ah.B return 0.299*ai+0.587*aj+0.114*ak end function af
+.GetContrastColor(ag,ah,ai,aj,ak)ai=ai or 0.45 aj=aj or 0.95 ak=ak or 0.05 local al,am,an=ah:ToHSV()if ag:
 GetPerceivedBrightness(ah)>(ai or 0.5)then return Color3.fromHSV(al/360,0,0.05)else return Color3.fromHSV(al/360,0,0.98)
 end end return af end)()end,[88]=function()local aa,ab,ac=a(88)local ad return(function(...)local ae=ac(ab.Parent.Parent
 .Parent.types)return function(af:ae.CreatorType)return{ScreenGui={ResetOnSpawn=false,ZIndexBehavior='Sibling'},
@@ -22421,42 +22421,42 @@ boolean?)->ActivityType}export type SearchBarPropertiesType={Width:number?,MaxHe
 SearchBarType={Width:number,Height:number,Padding:number,MaxHeight:number,Refresh:(self:SearchBarType,Query:string)->
 SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type BottomButtonPropertiesType={Title:string,Icon:string
 ,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={Index:string,Title:string,Icon:string,IconSize:number
-?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{108,
-2,{'types'}},{60,1,{'modules'},{{101,2,{'refraction'}},{85,2,{'creator'},{{93,2,{'Icons'}},{92,2,{'Highlighter'}},{86,2,
-{'CloneRef'}},{90,2,{'DynamicShape'}},{100,2,{'Tween'}},{87,2,{'Color'}},{99,2,{'Theme'}},{91,2,{'FileSystem'}},{96,2,{
-'Services'}},{88,2,{'DefaultProperties'}},{94,2,{'Language'}},{89,2,{'Drag'}},{97,2,{'Signal'}},{95,2,{'New'}},{98,2,{
-'Text'}}}},{102,2,{'threed'}},{84,2,{'config'}},{61,1,{'Icons'},{{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{
-77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{62,2,{'Main-v2'}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{
-'Icons'}}}}}},{63,2,{'Main'}},{74,1,{'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{
-{73,2,{'Icons'}}}}}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}}}},{83,2,{'test'}}}}}},{
-2,1,{'components'},{{3,1,{'core'},{{10,2,{'settings'},{{11,2,{'Usage'}}}},{4,2,{'island'},{{5,2,{'templates'},{{6,2,{
-'Buttons'}},{7,2,{'Title'}}}}}},{8,2,{'search'},{{9,2,{'Filter'}}}}}},{12,2,{'elements'},{{26,2,{'Label'}},{23,2,{
-'Image'}},{17,2,{'Code'}},{20,2,{'Dropdown'}},{28,2,{'Progress'}},{25,2,{'Keybind'}},{19,2,{'Divider'}},{14,2,{'Button'}
-},{13,2,{'Accordion'}},{21,2,{'Group'}},{29,2,{'Slider'}},{32,2,{'VStack'}},{22,2,{'HStack'}},{24,2,{'Input'}},{15,2,{
-'ButtonGroup'}},{33,2,{'Viewport'}},{27,2,{'Paragraph'}},{31,2,{'Switch'}},{16,2,{'Checkbox'}},{18,2,{'Colorpicker'}},{
-30,2,{'Space'}}}},{34,1,{'ui'},{{46,2,{'Input'}},{40,2,{'Checkbox'}},{48,2,{'Modal'}},{37,2,{'Border'}},{53,2,{
-'StretchButton'}},{35,2,{'Accordion'}},{42,2,{'Colorpicker'}},{58,2,{'Viewport'}},{44,2,{'Element'}},{59,2,{'Window'}},{
-57,2,{'Tooltip'}},{56,2,{'Tag'}},{54,2,{'Switch'}},{52,2,{'Slider'}},{41,2,{'Code'}},{39,2,{'Button'}},{47,2,{
-'KeySystem'}},{55,2,{'Tab'}},{43,2,{'Dropdown'}},{49,2,{'Notification'}},{45,2,{'Image'}},{51,2,{'Select'}},{50,2,{
-'Radial'}},{38,2,{'BottomButton'}},{36,2,{'AdvancedDialog'}}}}}},{103,2,{'themes'},{{106,2,{'Fallbacks'}},{107,2,{
-'Light'}},{105,2,{'Emerald'}},{104,2,{'Dark'}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,
-unpack,coroutine,script,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.
-freeze or function(av)return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap
-,'@lune/task')if aC and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(
-aD,...)ay(aD)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},
-{},{}local aM,aN={GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent
-end return aN end},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},
-GetDescendants={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)
-end end return aN end},FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.
-Name==aN then return aQ end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},
-FindFirstAncestor={{'string'},function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.
-Parent end end},WaitForChild={{'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM
-do local aQ,aR,aS=aP[1],aP[2],{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=
-function(aT,...)if not aL[aT]then ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW
-in ai,aS do local aX=aU[aV]local aY,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..
-' missing or nil',3)end if aZ~='any'and aY~=aZ and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..
-'", got "'..aY..'"',2)end end return aR(aT,...)end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local 
-function aU(aV)ah(aV..' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
+?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{103,
+2,{'themes'},{{107,2,{'Light'}},{106,2,{'Fallbacks'}},{105,2,{'Emerald'}},{104,2,{'Dark'}}}},{60,1,{'modules'},{{102,2,{
+'threed'}},{61,1,{'Icons'},{{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{83,2,{'test'}},{71,1,{'gravity'},{{72
+,1,{'dist'},{{73,2,{'Icons'}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{67,1,{'geist'},{{68,1,{
+'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}}}},{62,2,{'Main-v2'}},{63,2,{'Main'}},{74,1,{'lucide'},{{75,1,{'dist'
+},{{76,2,{'Icons'}}}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}}}},{85,2,{'creator'},{{100,2,{'Tween'}},{99
+,2,{'Theme'}},{94,2,{'Language'}},{86,2,{'CloneRef'}},{91,2,{'FileSystem'}},{96,2,{'Services'}},{92,2,{'Highlighter'}},{
+95,2,{'New'}},{88,2,{'DefaultProperties'}},{87,2,{'Color'}},{89,2,{'Drag'}},{90,2,{'DynamicShape'}},{98,2,{'Text'}},{93,
+2,{'Icons'}},{97,2,{'Signal'}}}},{84,2,{'config'}},{101,2,{'refraction'}}}},{108,2,{'types'}},{2,1,{'components'},{{34,1
+,{'ui'},{{52,2,{'Slider'}},{41,2,{'Code'}},{47,2,{'KeySystem'}},{59,2,{'Window'}},{48,2,{'Modal'}},{37,2,{'Border'}},{36
+,2,{'AdvancedDialog'}},{35,2,{'Accordion'}},{38,2,{'BottomButton'}},{55,2,{'Tab'}},{42,2,{'Colorpicker'}},{58,2,{
+'Viewport'}},{56,2,{'Tag'}},{57,2,{'Tooltip'}},{54,2,{'Switch'}},{44,2,{'Element'}},{46,2,{'Input'}},{51,2,{'Select'}},{
+50,2,{'Radial'}},{39,2,{'Button'}},{49,2,{'Notification'}},{40,2,{'Checkbox'}},{43,2,{'Dropdown'}},{53,2,{
+'StretchButton'}},{45,2,{'Image'}}}},{12,2,{'elements'},{{20,2,{'Dropdown'}},{33,2,{'Viewport'}},{14,2,{'Button'}},{21,2
+,{'Group'}},{28,2,{'Progress'}},{13,2,{'Accordion'}},{18,2,{'Colorpicker'}},{23,2,{'Image'}},{16,2,{'Checkbox'}},{32,2,{
+'VStack'}},{31,2,{'Switch'}},{27,2,{'Paragraph'}},{19,2,{'Divider'}},{30,2,{'Space'}},{26,2,{'Label'}},{29,2,{'Slider'}}
+,{22,2,{'HStack'}},{17,2,{'Code'}},{25,2,{'Keybind'}},{24,2,{'Input'}},{15,2,{'ButtonGroup'}}}},{3,1,{'core'},{{10,2,{
+'settings'},{{11,2,{'Usage'}}}},{8,2,{'search'},{{9,2,{'Filter'}}}},{4,2,{'island'},{{5,2,{'templates'},{{6,2,{'Buttons'
+}},{7,2,{'Title'}}}}}}}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script
+,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or function(av)
+return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,'@lune/task')if aC
+and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD,...)ay(aD)(...)end
+,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local aM,aN={
+GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent end return aN end
+},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},GetDescendants={{},function(
+aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)end end return aN end},
+FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.Name==aN then return aQ
+end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},FindFirstAncestor={{'string'},
+function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.Parent end end},WaitForChild={{
+'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM do local aQ,aR,aS=aP[1],aP[2],
+{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=function(aT,...)if not aL[aT]then
+ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW in ai,aS do local aX=aU[aV]local aY
+,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..' missing or nil',3)end if aZ~='any'and aY~=aZ
+and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..'", got "'..aY..'"',2)end end return aR(aT,...)
+end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local function aU(aV)ah(aV..
+' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
 'Unable to assign (virtual) property '..aW..'. Property is read only',3)end local aW,aX={},{}aX.__metatable=false aX.
 __index=function(aY,aZ)if aZ=='ClassName'then return aP elseif aZ=='Name'then return aQ elseif aZ=='Parent'then return
 aR elseif aP=='StringValue'and aZ=='Value'then return aT else local a_=aN[aZ]if a_ then return a_ end end for a_ in ai,
