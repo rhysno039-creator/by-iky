@@ -790,10 +790,12 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		Size = UDim2.new(0, SearchHeight, 0, SearchHeight),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Position = UDim2.new(1, 0, 0.5, 0),
-		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
-		BackgroundTransparency = 0.82,
-		Text = "🔍",
-		TextSize = math.round(10 * Creator.GlobalScale),
+				BackgroundColor3 = Color3.fromRGB(35, 35, 38),
+		BackgroundTransparency = 0.15,
+		Text = "⌕",
+		TextColor3 = Color3.fromRGB(255, 255, 255),
+		TextSize = math.round(16 * Creator.GlobalScale),
+		FontFace = Creator:SetFont("Medium"),
 		ZIndex = 99999999,
 	}, {
 		Creator:New("UICorner", {
@@ -813,8 +815,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		Name = "Search",
 		Size = UDim2.new(1, -Window.Radius - (Window.Padding * 2), 0, SearchHeight),
 		Position = UDim2.new(0, Window.Padding, 0, TopbarHeight),
-		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
-		BackgroundTransparency = 0.88,
+				BackgroundColor3 = Color3.fromRGB(35, 35, 38),
+		BackgroundTransparency = 0.15,
 		ZIndex = 99999998,
 		Visible = not Window.SidebarOnlyIcon,
 	}, {
