@@ -869,7 +869,52 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			SearchBox:CaptureFocus()
 		end
 	end)
+	-- search focus animation
+	local SearchStroke = SearchFrame:FindFirstChildWhichIsA("UIStroke")
+	local SearchButtonStroke = SearchButton:FindFirstChildWhichIsA("UIStroke")
 
+	local function SetSearchFocused(Focused: boolean)
+		local Height = Focused and (SearchHeight + math.round(6 * Creator.GlobalScale)) or SearchHeight
+
+		Creator.TweenModule
+			:Tween(SearchFrame, 0.32, {
+				Size = UDim2.new(1, -Window.Radius - (Window.Padding * 2), 0, Height),
+				Position = UDim2.new(0, Window.Padding, 0, TopbarHeight - ((Height - SearchHeight) / 2)),
+				BackgroundTransparency = Focused and 0.05 or 0.15,
+			}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+			:Play()
+
+		Creator.TweenModule
+			:Tween(SearchButton, 0.32, {
+				Size = UDim2.new(0, Height, 0, Height),
+				BackgroundTransparency = Focused and 0.05 or 0.15,
+			}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+			:Play()
+
+		if SearchStroke then
+			Creator.TweenModule
+				:Tween(SearchStroke, 0.32, {
+					Transparency = Focused and 0.25 or 0.65,
+				}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+				:Play()
+		end
+
+		if SearchButtonStroke then
+			Creator.TweenModule
+				:Tween(SearchButtonStroke, 0.32, {
+					Transparency = Focused and 0.25 or 0.65,
+				}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+				:Play()
+		end
+	end
+
+	Creator:AddSignal(SearchBox.Focused, function()
+		SetSearchFocused(true)
+	end)
+
+	Creator:AddSignal(SearchBox.FocusLost, function()
+		SetSearchFocused(false)
+	end)
 	local SidebarResizeIndicator
 	local SidebarResize
 	if not Window.SidebarOnlyIcon then
