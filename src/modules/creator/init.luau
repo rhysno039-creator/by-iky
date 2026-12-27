@@ -4,7 +4,7 @@ local Library: Types.LibraryType
 
 local Creator: Types.CreatorType
 Creator = {
-	CurrentFont = "rbxassetid://12187365364", -- inter
+	CurrentFont = "rbxasset://fonts/families/Montserrat.json",
 	UIScale = 1,
 	UIScaleObject = nil,
 
