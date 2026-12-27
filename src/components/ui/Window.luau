@@ -784,6 +784,17 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			PaddingLeft = UDim.new(0, Window.Padding * 2),
 		}),
 	})
+	local SearchIcon = Creator.IconsModule:GetImage({
+		Icon = "lucide:search",
+		IconSize = math.round(13 * Creator.GlobalScale),
+		IconTheme = "StretchButtonIcon",
+	})
+
+	if SearchIcon then
+		SearchIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+		SearchIcon.Position = UDim2.new(0.5, 0, 0.5, 0)
+		SearchIcon.ZIndex = 99999999
+	end
 
 	local SearchButton = Creator:New("TextButton", {
 		Name = "Button",
@@ -792,7 +803,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		Position = UDim2.new(1, 0, 0.5, 0),
 				BackgroundColor3 = Color3.fromRGB(35, 35, 38),
 		BackgroundTransparency = 0.15,
-		Text = "⌕",
+		Text = "",
 		TextColor3 = Color3.fromRGB(255, 255, 255),
 		TextSize = math.round(16 * Creator.GlobalScale),
 		FontFace = Creator:SetFont("Medium"),
@@ -806,9 +817,10 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			Transparency = 0.65,
 			Thickness = 1,
 		}),
-		Creator:New("UIBlur", {
+				Creator:New("UIBlur", {
 			Strength = "Medium",
 		}),
+		SearchIcon,
 	})
 
 	local SearchFrame = Creator:New("Frame", {
