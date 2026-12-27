@@ -1850,7 +1850,9 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 
 		--WindowActivity:Hide()
 
-		Creator.TweenModule:Tween(WindowCanvasGroupHolder, 0.18, { GroupTransparency = 0 }):Play()
+				Creator.TweenModule
+			:Tween(WindowCanvasGroupHolder, 0.32, { GroupTransparency = 0 }, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+			:Play()
 
 		Creator.TweenModule:Tween(WindowHolder.Blur.UIBlur, 0.3, { Transparency = 0 }):Play()
 
@@ -1911,7 +1913,9 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 
 		--WindowActivity:Show()
 
-		Creator.TweenModule:Tween(WindowCanvasGroupHolder, 0.18, { GroupTransparency = 1 }):Play()
+				Creator.TweenModule
+			:Tween(WindowCanvasGroupHolder, 0.25, { GroupTransparency = 1 }, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+			:Play()
 		WindowContentHolder.Parent = WindowCanvasGroupHolder
 
 		Creator.TweenModule:Tween(WindowHolder.Blur.UIBlur, 0.3, { Transparency = 1 }):Play()
