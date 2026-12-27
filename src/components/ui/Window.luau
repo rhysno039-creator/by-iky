@@ -818,7 +818,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			Thickness = 1,
 		}),
 				Creator:New("UIBlur", {
-			Strength = "Medium",
+			Strength = "Heavy",
 		}),
 		SearchIcon,
 	})
@@ -841,7 +841,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 			Thickness = 1,
 		}),
 		Creator:New("UIBlur", {
-			Strength = "Medium",
+			Strength = "Heavy",
 		}),
 		SearchBox,
 		SearchButton,
