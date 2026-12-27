@@ -1772,91 +1772,91 @@ GlobalScale)local w,x=af:New('TextBox',{Name='Input',Size=UDim2.new(1,-v-g.Paddi
 PlaceholderText='Search',PlaceholderColor3=Color3.fromRGB(160,160,160),Text='',TextColor3=Color3.fromRGB(255,255,255),
 TextSize=math.round(11*af.GlobalScale),FontFace=af:SetFont'Medium',TextXAlignment='Left',ClearTextOnFocus=false,ZIndex=
 99999999},{af:New('UIPadding',{PaddingLeft=UDim.new(0,g.Padding*2)})}),af:New('TextButton',{Name='Button',Size=UDim2.
-new(0,v,0,v),AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,0,0.5,0),BackgroundColor3=Color3.fromRGB(255,255,255),
-BackgroundTransparency=0.82,Text='\u{1f50d}',TextSize=math.round(10*af.GlobalScale),ZIndex=99999999},{af:New('UICorner',
-{CornerRadius=UDim.new(1,0)}),af:New('UIStroke',{Color=Color3.fromRGB(255,255,255),Transparency=0.65,Thickness=1}),af:
-New('UIBlur',{Strength='Medium'})})local y=af:New('Frame',{Name='Search',Size=UDim2.new(1,-g.Radius-(g.Padding*2),0,v),
-Position=UDim2.new(0,g.Padding,0,i),BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=0.88,ZIndex=
-99999998,Visible=not g.SidebarOnlyIcon},{af:New('UICorner',{CornerRadius=UDim.new(1,0)}),af:New('UIStroke',{Color=Color3
-.fromRGB(255,255,255),Transparency=0.65,Thickness=1}),af:New('UIBlur',{Strength='Medium'}),w,x})af:AddSignal(w:
-GetPropertyChangedSignal'Text',function()local z,A=string.lower(w.Text),y.Parent and y.Parent:FindFirstChild'Scroll'if
-not A then return end for C,D in next,A:GetChildren()do if D:IsA'GuiObject'then local E=D:FindFirstChildWhichIsA(
-'TextLabel',true)local F=E and string.lower(E.Text)or''D.Visible=z==''or string.find(F,z,1,true)~=nil end end end)af:
-AddSignal(x.MouseButton1Click,function()if w.Text~=''then w.Text=''else w:CaptureFocus()end end)local z,A if not g.
-SidebarOnlyIcon then z=af:DynamicShape(999,'Squircle',{Size=UDim2.new(0,4,0,56*af.GlobalScale),AnchorPoint=Vector2.new(
-0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Indicator',ThemeTag={ImageColor3='IndicatorHidden'}})A=af:New('Frame',{
-Size=UDim2.new(0,g.Padding,0,(64*af.GlobalScale)),BackgroundTransparency=1,Name='Resize',ZIndex=999999999,Active=true},{
-z})end local C,D=af:DynamicShape(g.Radius,'Squircle',{Size=UDim2.fromOffset(g.Size.X,g.Size.Y),ThemeTag={ImageColor3=
-'Background'},Parent=q,Name='Background',Active=true},{af:New('Frame',{Size=UDim2.new(1,0,1,0),ZIndex=999,
-BackgroundTransparency=1,Name='Content'},{af:New('UIListLayout',{FillDirection='Horizontal',Padding=UDim.new(0,-g.
-Padding),VerticalAlignment='Center',HorizontalAlignment='Center'}),af:New('Frame',{Name='Sidebar',Size=UDim2.new(0,g.
-SidebarWidth,1,0),BackgroundTransparency=1,ZIndex=999999},{s,af:New('CanvasGroup',{Size=UDim2.new(1,g.Radius,1,0),Name=
-'TabsHolder',BackgroundTransparency=1},{af:New('Frame',{Size=UDim2.new(1,-g.Radius,0,i),ClipsDescendants=true,
-BackgroundTransparency=1,Name='Mask',Visible=not g.SidebarOnlyIcon,ZIndex=9999999},{af:DynamicShape(g.Radius,
-'Squircle-TL-BL',{Size=UDim2.new(1,0,2,0),Name='Cut',ThemeTag={ImageColor3='Background'}},{af:New('UIGradient',{ThemeTag
-={Color='HeaderHalfGradient'},Rotation=-90})})}),af:New('UICorner',{CornerRadius=UDim.new(0,g.Radius)}),af:New(
-'ScrollingFrame',{Name='Scroll',Size=UDim2.new(1,-g.Radius,1,0),BackgroundTransparency=1,ScrollBarThickness=0,
-ScrollBarImageTransparency=1,ScrollingDirection='Y',AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,0),
-AutomaticCanvasSize='Y'},{af:New('UIListLayout',{FillDirection='Vertical',Padding=UDim.new(0,3*af.GlobalScale)}),af:New(
-'UIPadding',{PaddingTop=UDim.new(0,not g.SidebarOnlyIcon and(i+v+g.Padding)or g.Padding),PaddingLeft=UDim.new(0,g.
-Padding),PaddingRight=UDim.new(0,g.Padding),PaddingBottom=UDim.new(0,g.User and g.User.Enabled and t or g.Padding)})}),y
-,u})}),A,af:New('Frame',{Name='PanelHolder',Size=UDim2.new(1,-g.SidebarWidth+g.Padding,1,0),BackgroundTransparency=1},{
-af:DynamicShape(g.Radius-g.Padding,'Squircle',{Size=UDim2.new(1,-g.Padding*2,1,-g.Padding*2),Position=UDim2.new(0.5,0,
-0.5,0),AnchorPoint=Vector2.new(0.5,0.5),ThemeTag={ImageColor3='Panel'},Name='Panel',ZIndex=-1},{af.EditableSupported and
-af:DynamicShape(g.Radius-g.Padding,'SquircleSubtract',{Size=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Background'},
-ZIndex=999999999})or nil}),af.EditableSupported and af:DynamicShape(g.Radius,'SquircleStroke_Inner_'..g.Padding,{Size=
-UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),ZIndex=999,ThemeTag={ImageColor3=
-'Background'}})or nil})})}),g.User if D and D~={}then function D.SetEnabled(E,F)D.Enabled=F u.Visible=F C.Content.
-Sidebar.TabsHolder.Scroll.UIPadding.PaddingBottom=UDim.new(0,F and t or g.Padding)end function D.SetAnonymous(E,F)D.
-Anonymous=F u.Background.User.Icon.Image=''task.spawn(function()u.Background.User.Icon.Image=af.Services.Players:
-GetUserThumbnailAsync(F and 1 or af.Services.Players.LocalPlayer.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.
-Size180x180)end)u.Background.VStack.UserDisplayName.Text=F and'Anonymous'or af.Services.Players.LocalPlayer.DisplayName
-u.Background.VStack.UserName.Text=F and'@anonymous'or'@'..af.Services.Players.LocalPlayer.Name end end g.User=
-setmetatable({},{__index=function(E,F:string)return D[F]end,__newindex=function(E,F:string,G:any)if F=='Enabled'and
-typeof(G)=='boolean'then D:SetEnabled(G)elseif F=='Anonymous'and typeof(G)=='boolean'then D:SetAnonymous(G)else D[F]=G
-end end,__iter=function()return next,D end})::any local E,F=af:DynamicShape(9999,'Squircle',{Size=UDim2.new(1,0,1,0),
-Name='Background',ThemeTag={ImageColor3='Indicator'}},nil,nil,true,nil,Vector2.new(g.SidebarWidth*2,g.SidebarWidth),
-false),af:DynamicShape(9999,'Squircle',{Size=UDim2.new(1,0,1,0),Name='Background2',ThemeTag={ImageColor3=
-'BackgroundTransparent'}},nil,nil,true,nil,Vector2.new(g.SidebarWidth*2,g.SidebarWidth),false)local G=af:New('Frame',{
-Name='Bottom',Size=UDim2.new(1,0,0,math.round(10*af.GlobalScale)),Position=UDim2.new(0,0,1,0),AutomaticSize='Y',
-BackgroundTransparency=1,Parent=n},{af:New('Frame',{Name='Drag',Size=UDim2.new(0,g.DragWidth+(4.5*af.GlobalScale*2),1,0)
-,BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Active=true},{af:New(
-'TextButton',{Text='',Name='Hitbox',Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Active=true,ZIndex=9999}),af:New(
-'Frame',{Size=UDim2.new(0,g.DragWidth,0,5),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,g.Padding),Name=
-'Indicator',BackgroundTransparency=1},{af:New('Frame',{Name='Blur',Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,
-0.5),Position=UDim2.new(0.5,0,0.5,0),BackgroundTransparency=1},{af:New('UICorner',{CornerRadius=UDim.new(1,0)}),af:New(
-'UIBlur',{Strength='Medium'})}),E,F,af:New('TextButton',{Name='Buttons',Size=UDim2.new(1,0,1,0),BackgroundTransparency=1
-},{af:New('UIListLayout',{FillDirection='Horizontal',Padding=UDim.new(0,g.Padding),VerticalAlignment='Center',
-HorizontalAlignment='Center'}),af:New('UIPadding',{PaddingLeft=UDim.new(0,g.Padding),PaddingRight=UDim.new(0,g.Padding)}
-)})})}),af:New('Frame',{Name='Resize',Size=UDim2.new(0,18,0,18),AnchorPoint=Vector2.new(1,1),Position=UDim2.new(1,math.
-round(7*af.GlobalScale),0,math.round(7*af.GlobalScale)),BackgroundTransparency=1,Active=true},{af:New('ImageLabel',{Name
-='Indicator',Image='rbxassetid://127698418912943',Size=UDim2.new(0,27*af.GlobalScale,0,27*af.GlobalScale),AnchorPoint=
-Vector2.new(1,1),Position=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Indicator'}})})})local function H()s.Content.Left.
-UIPadding.PaddingRight=UDim.new(0,(s.Content.Right.AbsoluteSize.X/af.UIScale))end local function I()af.TweenModule:
-Tween(n,j,{Size=UDim2.new(0,g.Size.X,0,g.Size.Y)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end af:
-AddSignal(s.Content.Right:GetPropertyChangedSignal'AbsoluteSize',H)af:AddSignal(s.Content:GetPropertyChangedSignal
-'AbsoluteSize',H)H()af:AddSignal(C:GetPropertyChangedSignal'AbsoluteSize',I)I()local J,K,L,M=false,false,false,false
-local N,O=af.DragModule:New(n,{G.Drag.Hitbox,s},function(N:Instance)L=false if N==G.Drag.Hitbox then J=true end end,
-function(N:Instance)if N==G.Drag.Hitbox then J=false if K then return end local O=af.ThemeModule:SetThemeTag(E,
-'ImageColor3','Indicator')af.TweenModule:Tween(E,0.22,{ImageColor3=O.Color,ImageTransparency=O.Transparency}):Play()end
-end,function(N:Instance)L=true end,true),am:Init{Holder=G.Drag.Indicator.Buttons,Window=g}do af:AddSignal(G.Drag.Hitbox.
-InputBegan,function(P:InputObject)if af:IsInputMove(P)then K=true if not J and not M then local Q=af.ThemeModule:
-SetThemeTag(E,'ImageColor3','IndicatorHold')af.TweenModule:Tween(E,0.13,{ImageColor3=Q.Color,ImageTransparency=Q.
-Transparency}):Play()end end end)af:AddSignal(G.Drag.Hitbox.InputEnded,function(P:InputObject)if af:IsInputMove(P)then K
-=false if not J then local Q=af.ThemeModule:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:Tween(E,0.22,{
-ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end end)af:AddSignal(G.Drag.Hitbox.MouseButton1Click,
-function()if not L and not M then M=true N:Disable()O.Enabled=true O:Show()G.Drag.Hitbox.Visible=false af.TweenModule:
-Tween(G.Drag.Indicator,0.56,{Size=UDim2.new(0,(G.Drag.Indicator.Buttons.UIListLayout.AbsoluteContentSize.X/af.UIScale)+(
-g.Padding*2),0,O.Size+(g.Padding*2))},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()local P=af.
-ThemeModule:SetThemeTag(F,'ImageColor3','BottomBar')af.TweenModule:Tween(F,0.28,{ImageColor3=P.Color,ImageTransparency=P
-.Transparency}):Play()local Q=af.ThemeModule:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:Tween(E,0.22,{
-ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end)af:AddSignal(af.Services.UserInputService.
-InputEnded,function(P:InputObject)if M and af:IsInputClick(P)and not(af:IsPointInFrame(af:GetCursor(P),G.Drag.Indicator.
-Buttons)or af:IsPointInFrame(af:GetCursor(P),G.Drag))then M=false N:Enable()O.Enabled=false O:Hide()G.Drag.Hitbox.
-Visible=true af.TweenModule:Tween(G.Drag.Indicator,0.5,{Size=UDim2.new(0,g.DragWidth,0,5)},Enum.EasingStyle.Exponential,
-Enum.EasingDirection.Out):Play()local Q=af.ThemeModule:SetThemeTag(F,'ImageColor3','BackgroundTransparent')af.
-TweenModule:Tween(F,0.13,{ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end)end do if A then local P,
-Q,R,S:number,T:number=false,false af:AddSignal(A.MouseEnter,function()Q=true if not P then local U=af.ThemeModule:
+new(0,v,0,v),AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,0,0.5,0),BackgroundColor3=Color3.fromRGB(35,35,38),
+BackgroundTransparency=0.15,Text='\u{2315}',TextColor3=Color3.fromRGB(255,255,255),TextSize=math.round(16*af.GlobalScale
+),FontFace=af:SetFont'Medium',ZIndex=99999999},{af:New('UICorner',{CornerRadius=UDim.new(1,0)}),af:New('UIStroke',{Color
+=Color3.fromRGB(255,255,255),Transparency=0.65,Thickness=1}),af:New('UIBlur',{Strength='Medium'})})local y=af:New(
+'Frame',{Name='Search',Size=UDim2.new(1,-g.Radius-(g.Padding*2),0,v),Position=UDim2.new(0,g.Padding,0,i),
+BackgroundColor3=Color3.fromRGB(35,35,38),BackgroundTransparency=0.15,ZIndex=99999998,Visible=not g.SidebarOnlyIcon},{af
+:New('UICorner',{CornerRadius=UDim.new(1,0)}),af:New('UIStroke',{Color=Color3.fromRGB(255,255,255),Transparency=0.65,
+Thickness=1}),af:New('UIBlur',{Strength='Medium'}),w,x})af:AddSignal(w:GetPropertyChangedSignal'Text',function()local z,
+A=string.lower(w.Text),y.Parent and y.Parent:FindFirstChild'Scroll'if not A then return end for C,D in next,A:
+GetChildren()do if D:IsA'GuiObject'then local E=D:FindFirstChildWhichIsA('TextLabel',true)local F=E and string.lower(E.
+Text)or''D.Visible=z==''or string.find(F,z,1,true)~=nil end end end)af:AddSignal(x.MouseButton1Click,function()if w.Text
+~=''then w.Text=''else w:CaptureFocus()end end)local z,A if not g.SidebarOnlyIcon then z=af:DynamicShape(999,'Squircle',
+{Size=UDim2.new(0,4,0,56*af.GlobalScale),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name=
+'Indicator',ThemeTag={ImageColor3='IndicatorHidden'}})A=af:New('Frame',{Size=UDim2.new(0,g.Padding,0,(64*af.GlobalScale)
+),BackgroundTransparency=1,Name='Resize',ZIndex=999999999,Active=true},{z})end local C,D=af:DynamicShape(g.Radius,
+'Squircle',{Size=UDim2.fromOffset(g.Size.X,g.Size.Y),ThemeTag={ImageColor3='Background'},Parent=q,Name='Background',
+Active=true},{af:New('Frame',{Size=UDim2.new(1,0,1,0),ZIndex=999,BackgroundTransparency=1,Name='Content'},{af:New(
+'UIListLayout',{FillDirection='Horizontal',Padding=UDim.new(0,-g.Padding),VerticalAlignment='Center',HorizontalAlignment
+='Center'}),af:New('Frame',{Name='Sidebar',Size=UDim2.new(0,g.SidebarWidth,1,0),BackgroundTransparency=1,ZIndex=999999},
+{s,af:New('CanvasGroup',{Size=UDim2.new(1,g.Radius,1,0),Name='TabsHolder',BackgroundTransparency=1},{af:New('Frame',{
+Size=UDim2.new(1,-g.Radius,0,i),ClipsDescendants=true,BackgroundTransparency=1,Name='Mask',Visible=not g.SidebarOnlyIcon
+,ZIndex=9999999},{af:DynamicShape(g.Radius,'Squircle-TL-BL',{Size=UDim2.new(1,0,2,0),Name='Cut',ThemeTag={ImageColor3=
+'Background'}},{af:New('UIGradient',{ThemeTag={Color='HeaderHalfGradient'},Rotation=-90})})}),af:New('UICorner',{
+CornerRadius=UDim.new(0,g.Radius)}),af:New('ScrollingFrame',{Name='Scroll',Size=UDim2.new(1,-g.Radius,1,0),
+BackgroundTransparency=1,ScrollBarThickness=0,ScrollBarImageTransparency=1,ScrollingDirection='Y',AnchorPoint=Vector2.
+new(0,1),Position=UDim2.new(0,0,1,0),AutomaticCanvasSize='Y'},{af:New('UIListLayout',{FillDirection='Vertical',Padding=
+UDim.new(0,3*af.GlobalScale)}),af:New('UIPadding',{PaddingTop=UDim.new(0,not g.SidebarOnlyIcon and(i+v+g.Padding)or g.
+Padding),PaddingLeft=UDim.new(0,g.Padding),PaddingRight=UDim.new(0,g.Padding),PaddingBottom=UDim.new(0,g.User and g.User
+.Enabled and t or g.Padding)})}),y,u})}),A,af:New('Frame',{Name='PanelHolder',Size=UDim2.new(1,-g.SidebarWidth+g.Padding
+,1,0),BackgroundTransparency=1},{af:DynamicShape(g.Radius-g.Padding,'Squircle',{Size=UDim2.new(1,-g.Padding*2,1,-g.
+Padding*2),Position=UDim2.new(0.5,0,0.5,0),AnchorPoint=Vector2.new(0.5,0.5),ThemeTag={ImageColor3='Panel'},Name='Panel',
+ZIndex=-1},{af.EditableSupported and af:DynamicShape(g.Radius-g.Padding,'SquircleSubtract',{Size=UDim2.new(1,0,1,0),
+ThemeTag={ImageColor3='Background'},ZIndex=999999999})or nil}),af.EditableSupported and af:DynamicShape(g.Radius,
+'SquircleStroke_Inner_'..g.Padding,{Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,
+0.5,0),ZIndex=999,ThemeTag={ImageColor3='Background'}})or nil})})}),g.User if D and D~={}then function D.SetEnabled(E,F)
+D.Enabled=F u.Visible=F C.Content.Sidebar.TabsHolder.Scroll.UIPadding.PaddingBottom=UDim.new(0,F and t or g.Padding)end
+function D.SetAnonymous(E,F)D.Anonymous=F u.Background.User.Icon.Image=''task.spawn(function()u.Background.User.Icon.
+Image=af.Services.Players:GetUserThumbnailAsync(F and 1 or af.Services.Players.LocalPlayer.UserId,Enum.ThumbnailType.
+HeadShot,Enum.ThumbnailSize.Size180x180)end)u.Background.VStack.UserDisplayName.Text=F and'Anonymous'or af.Services.
+Players.LocalPlayer.DisplayName u.Background.VStack.UserName.Text=F and'@anonymous'or'@'..af.Services.Players.
+LocalPlayer.Name end end g.User=setmetatable({},{__index=function(E,F:string)return D[F]end,__newindex=function(E,F:
+string,G:any)if F=='Enabled'and typeof(G)=='boolean'then D:SetEnabled(G)elseif F=='Anonymous'and typeof(G)=='boolean'
+then D:SetAnonymous(G)else D[F]=G end end,__iter=function()return next,D end})::any local E,F=af:DynamicShape(9999,
+'Squircle',{Size=UDim2.new(1,0,1,0),Name='Background',ThemeTag={ImageColor3='Indicator'}},nil,nil,true,nil,Vector2.new(g
+.SidebarWidth*2,g.SidebarWidth),false),af:DynamicShape(9999,'Squircle',{Size=UDim2.new(1,0,1,0),Name='Background2',
+ThemeTag={ImageColor3='BackgroundTransparent'}},nil,nil,true,nil,Vector2.new(g.SidebarWidth*2,g.SidebarWidth),false)
+local G=af:New('Frame',{Name='Bottom',Size=UDim2.new(1,0,0,math.round(10*af.GlobalScale)),Position=UDim2.new(0,0,1,0),
+AutomaticSize='Y',BackgroundTransparency=1,Parent=n},{af:New('Frame',{Name='Drag',Size=UDim2.new(0,g.DragWidth+(4.5*af.
+GlobalScale*2),1,0),BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Active=
+true},{af:New('TextButton',{Text='',Name='Hitbox',Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Active=true,ZIndex=
+9999}),af:New('Frame',{Size=UDim2.new(0,g.DragWidth,0,5),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,g.
+Padding),Name='Indicator',BackgroundTransparency=1},{af:New('Frame',{Name='Blur',Size=UDim2.new(1,0,1,0),AnchorPoint=
+Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),BackgroundTransparency=1},{af:New('UICorner',{CornerRadius=UDim.
+new(1,0)}),af:New('UIBlur',{Strength='Medium'})}),E,F,af:New('TextButton',{Name='Buttons',Size=UDim2.new(1,0,1,0),
+BackgroundTransparency=1},{af:New('UIListLayout',{FillDirection='Horizontal',Padding=UDim.new(0,g.Padding),
+VerticalAlignment='Center',HorizontalAlignment='Center'}),af:New('UIPadding',{PaddingLeft=UDim.new(0,g.Padding),
+PaddingRight=UDim.new(0,g.Padding)})})})}),af:New('Frame',{Name='Resize',Size=UDim2.new(0,18,0,18),AnchorPoint=Vector2.
+new(1,1),Position=UDim2.new(1,math.round(7*af.GlobalScale),0,math.round(7*af.GlobalScale)),BackgroundTransparency=1,
+Active=true},{af:New('ImageLabel',{Name='Indicator',Image='rbxassetid://127698418912943',Size=UDim2.new(0,27*af.
+GlobalScale,0,27*af.GlobalScale),AnchorPoint=Vector2.new(1,1),Position=UDim2.new(1,0,1,0),ThemeTag={ImageColor3=
+'Indicator'}})})})local function H()s.Content.Left.UIPadding.PaddingRight=UDim.new(0,(s.Content.Right.AbsoluteSize.X/af.
+UIScale))end local function I()af.TweenModule:Tween(n,j,{Size=UDim2.new(0,g.Size.X,0,g.Size.Y)},Enum.EasingStyle.Quint,
+Enum.EasingDirection.Out):Play()end af:AddSignal(s.Content.Right:GetPropertyChangedSignal'AbsoluteSize',H)af:AddSignal(s
+.Content:GetPropertyChangedSignal'AbsoluteSize',H)H()af:AddSignal(C:GetPropertyChangedSignal'AbsoluteSize',I)I()local J,
+K,L,M=false,false,false,false local N,O=af.DragModule:New(n,{G.Drag.Hitbox,s},function(N:Instance)L=false if N==G.Drag.
+Hitbox then J=true end end,function(N:Instance)if N==G.Drag.Hitbox then J=false if K then return end local O=af.
+ThemeModule:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:Tween(E,0.22,{ImageColor3=O.Color,ImageTransparency=O
+.Transparency}):Play()end end,function(N:Instance)L=true end,true),am:Init{Holder=G.Drag.Indicator.Buttons,Window=g}do
+af:AddSignal(G.Drag.Hitbox.InputBegan,function(P:InputObject)if af:IsInputMove(P)then K=true if not J and not M then
+local Q=af.ThemeModule:SetThemeTag(E,'ImageColor3','IndicatorHold')af.TweenModule:Tween(E,0.13,{ImageColor3=Q.Color,
+ImageTransparency=Q.Transparency}):Play()end end end)af:AddSignal(G.Drag.Hitbox.InputEnded,function(P:InputObject)if af:
+IsInputMove(P)then K=false if not J then local Q=af.ThemeModule:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:
+Tween(E,0.22,{ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end end)af:AddSignal(G.Drag.Hitbox.
+MouseButton1Click,function()if not L and not M then M=true N:Disable()O.Enabled=true O:Show()G.Drag.Hitbox.Visible=false
+af.TweenModule:Tween(G.Drag.Indicator,0.56,{Size=UDim2.new(0,(G.Drag.Indicator.Buttons.UIListLayout.AbsoluteContentSize.
+X/af.UIScale)+(g.Padding*2),0,O.Size+(g.Padding*2))},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()local
+P=af.ThemeModule:SetThemeTag(F,'ImageColor3','BottomBar')af.TweenModule:Tween(F,0.28,{ImageColor3=P.Color,
+ImageTransparency=P.Transparency}):Play()local Q=af.ThemeModule:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:
+Tween(E,0.22,{ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end)af:AddSignal(af.Services.
+UserInputService.InputEnded,function(P:InputObject)if M and af:IsInputClick(P)and not(af:IsPointInFrame(af:GetCursor(P),
+G.Drag.Indicator.Buttons)or af:IsPointInFrame(af:GetCursor(P),G.Drag))then M=false N:Enable()O.Enabled=false O:Hide()G.
+Drag.Hitbox.Visible=true af.TweenModule:Tween(G.Drag.Indicator,0.5,{Size=UDim2.new(0,g.DragWidth,0,5)},Enum.EasingStyle.
+Exponential,Enum.EasingDirection.Out):Play()local Q=af.ThemeModule:SetThemeTag(F,'ImageColor3','BackgroundTransparent')
+af.TweenModule:Tween(F,0.13,{ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end)end do if A then local
+P,Q,R,S:number,T:number=false,false af:AddSignal(A.MouseEnter,function()Q=true if not P then local U=af.ThemeModule:
 SetThemeTag(z,'ImageColor3','IndicatorHover')af.TweenModule:Tween(z,0.13,{ImageColor3=U.Color,ImageTransparency=U.
 Transparency}):Play()end end)af:AddSignal(A.InputEnded,function(U:InputObject)if not af:IsInputMove(U)then return end Q=
 false if not P then local V=af.ThemeModule:SetThemeTag(z,'ImageColor3','IndicatorHidden')af.TweenModule:Tween(z,0.22,{
@@ -22439,41 +22439,41 @@ SearchBarType={Width:number,Height:number,Padding:number,MaxHeight:number,Refres
 SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type BottomButtonPropertiesType={Title:string,Icon:string
 ,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={Index:string,Title:string,Icon:string,IconSize:number
 ?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{60,1
-,{'modules'},{{61,1,{'Icons'},{{83,2,{'test'}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'
-}}}},{62,2,{'Main-v2'}},{63,2,{'Main'}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}},{64,1,{'craft'},{{65,1,{
-'dist'},{{66,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'}
-,{{79,2,{'Icons'}}}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}}}},{84,2,{'config'}},{85,2,{'creator'},{{92,
-2,{'Highlighter'}},{91,2,{'FileSystem'}},{86,2,{'CloneRef'}},{88,2,{'DefaultProperties'}},{97,2,{'Signal'}},{94,2,{
-'Language'}},{99,2,{'Theme'}},{98,2,{'Text'}},{96,2,{'Services'}},{95,2,{'New'}},{87,2,{'Color'}},{93,2,{'Icons'}},{89,2
-,{'Drag'}},{100,2,{'Tween'}},{90,2,{'DynamicShape'}}}},{101,2,{'refraction'}},{102,2,{'threed'}}}},{108,2,{'types'}},{2,
-1,{'components'},{{3,1,{'core'},{{8,2,{'search'},{{9,2,{'Filter'}}}},{4,2,{'island'},{{5,2,{'templates'},{{6,2,{
-'Buttons'}},{7,2,{'Title'}}}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}}}},{34,1,{'ui'},{{58,2,{'Viewport'}},{54,2,{
-'Switch'}},{37,2,{'Border'}},{41,2,{'Code'}},{43,2,{'Dropdown'}},{55,2,{'Tab'}},{48,2,{'Modal'}},{49,2,{'Notification'}}
-,{39,2,{'Button'}},{51,2,{'Select'}},{38,2,{'BottomButton'}},{53,2,{'StretchButton'}},{42,2,{'Colorpicker'}},{59,2,{
-'Window'}},{35,2,{'Accordion'}},{57,2,{'Tooltip'}},{47,2,{'KeySystem'}},{56,2,{'Tag'}},{46,2,{'Input'}},{52,2,{'Slider'}
-},{50,2,{'Radial'}},{36,2,{'AdvancedDialog'}},{40,2,{'Checkbox'}},{45,2,{'Image'}},{44,2,{'Element'}}}},{12,2,{
-'elements'},{{21,2,{'Group'}},{22,2,{'HStack'}},{28,2,{'Progress'}},{32,2,{'VStack'}},{31,2,{'Switch'}},{14,2,{'Button'}
-},{29,2,{'Slider'}},{27,2,{'Paragraph'}},{30,2,{'Space'}},{16,2,{'Checkbox'}},{20,2,{'Dropdown'}},{33,2,{'Viewport'}},{
-24,2,{'Input'}},{13,2,{'Accordion'}},{18,2,{'Colorpicker'}},{17,2,{'Code'}},{19,2,{'Divider'}},{23,2,{'Image'}},{15,2,{
-'ButtonGroup'}},{26,2,{'Label'}},{25,2,{'Keybind'}}}}}},{103,2,{'themes'},{{105,2,{'Emerald'}},{107,2,{'Light'}},{106,2,
-{'Fallbacks'}},{104,2,{'Dark'}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine
-,script,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or
-function(av)return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,
-'@lune/task')if aC and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD
-,...)ay(aD)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{}
-,{}local aM,aN={GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent
-end return aN end},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},
-GetDescendants={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)
-end end return aN end},FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.
-Name==aN then return aQ end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},
-FindFirstAncestor={{'string'},function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.
-Parent end end},WaitForChild={{'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM
-do local aQ,aR,aS=aP[1],aP[2],{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=
-function(aT,...)if not aL[aT]then ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW
-in ai,aS do local aX=aU[aV]local aY,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..
-' missing or nil',3)end if aZ~='any'and aY~=aZ and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..
-'", got "'..aY..'"',2)end end return aR(aT,...)end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local 
-function aU(aV)ah(aV..' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
+,{'modules'},{{61,1,{'Icons'},{{74,1,{'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{63,2,{'Main'}},{77,1,{'sfsymbols'
+},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{62,2,{'Main-v2'}},{67,1,{'geist'},{{70,2,{'pascal2kebab'}},{68,1,{'dist'},{{69,
+2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'
+}}}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{83,2,{'test'}}}},{101,2,{'refraction'}},{85,2,{'creator'},
+{{100,2,{'Tween'}},{95,2,{'New'}},{98,2,{'Text'}},{94,2,{'Language'}},{91,2,{'FileSystem'}},{87,2,{'Color'}},{97,2,{
+'Signal'}},{93,2,{'Icons'}},{99,2,{'Theme'}},{90,2,{'DynamicShape'}},{88,2,{'DefaultProperties'}},{86,2,{'CloneRef'}},{
+92,2,{'Highlighter'}},{96,2,{'Services'}},{89,2,{'Drag'}}}},{84,2,{'config'}},{102,2,{'threed'}}}},{108,2,{'types'}},{
+103,2,{'themes'},{{106,2,{'Fallbacks'}},{104,2,{'Dark'}},{107,2,{'Light'}},{105,2,{'Emerald'}}}},{2,1,{'components'},{{3
+,1,{'core'},{{4,2,{'island'},{{5,2,{'templates'},{{6,2,{'Buttons'}},{7,2,{'Title'}}}}}},{8,2,{'search'},{{9,2,{'Filter'}
+}}},{10,2,{'settings'},{{11,2,{'Usage'}}}}}},{12,2,{'elements'},{{26,2,{'Label'}},{16,2,{'Checkbox'}},{20,2,{'Dropdown'}
+},{23,2,{'Image'}},{33,2,{'Viewport'}},{22,2,{'HStack'}},{28,2,{'Progress'}},{17,2,{'Code'}},{32,2,{'VStack'}},{21,2,{
+'Group'}},{13,2,{'Accordion'}},{29,2,{'Slider'}},{30,2,{'Space'}},{18,2,{'Colorpicker'}},{19,2,{'Divider'}},{27,2,{
+'Paragraph'}},{31,2,{'Switch'}},{24,2,{'Input'}},{15,2,{'ButtonGroup'}},{25,2,{'Keybind'}},{14,2,{'Button'}}}},{34,1,{
+'ui'},{{35,2,{'Accordion'}},{47,2,{'KeySystem'}},{54,2,{'Switch'}},{40,2,{'Checkbox'}},{49,2,{'Notification'}},{48,2,{
+'Modal'}},{52,2,{'Slider'}},{36,2,{'AdvancedDialog'}},{46,2,{'Input'}},{44,2,{'Element'}},{57,2,{'Tooltip'}},{51,2,{
+'Select'}},{53,2,{'StretchButton'}},{50,2,{'Radial'}},{41,2,{'Code'}},{45,2,{'Image'}},{37,2,{'Border'}},{56,2,{'Tag'}},
+{55,2,{'Tab'}},{58,2,{'Viewport'}},{39,2,{'Button'}},{38,2,{'BottomButton'}},{59,2,{'Window'}},{42,2,{'Colorpicker'}},{
+43,2,{'Dropdown'}}}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script,
+type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or function(av)
+return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,'@lune/task')if aC
+and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD,...)ay(aD)(...)end
+,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local aM,aN={
+GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent end return aN end
+},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},GetDescendants={{},function(
+aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)end end return aN end},
+FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.Name==aN then return aQ
+end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},FindFirstAncestor={{'string'},
+function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.Parent end end},WaitForChild={{
+'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM do local aQ,aR,aS=aP[1],aP[2],
+{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=function(aT,...)if not aL[aT]then
+ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW in ai,aS do local aX=aU[aV]local aY
+,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..' missing or nil',3)end if aZ~='any'and aY~=aZ
+and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..'", got "'..aY..'"',2)end end return aR(aT,...)
+end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local function aU(aV)ah(aV..
+' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
 'Unable to assign (virtual) property '..aW..'. Property is read only',3)end local aW,aX={},{}aX.__metatable=false aX.
 __index=function(aY,aZ)if aZ=='ClassName'then return aP elseif aZ=='Name'then return aQ elseif aZ=='Parent'then return
 aR elseif aP=='StringValue'and aZ=='Value'then return aT else local a_=aN[aZ]if a_ then return a_ end end for a_ in ai,
