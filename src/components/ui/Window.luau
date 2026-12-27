@@ -764,6 +764,97 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 		})
 	end]]
 	--
+	local SearchHeight = math.round(30 * Creator.GlobalScale)
+
+	local SearchBox = Creator:New("TextBox", {
+		Name = "Input",
+		Size = UDim2.new(1, -SearchHeight - Window.Padding, 1, 0),
+		BackgroundTransparency = 1,
+		PlaceholderText = "Search",
+		PlaceholderColor3 = Color3.fromRGB(160, 160, 160),
+		Text = "",
+		TextColor3 = Color3.fromRGB(255, 255, 255),
+		TextSize = math.round(11 * Creator.GlobalScale),
+		FontFace = Creator:SetFont("Medium"),
+		TextXAlignment = "Left",
+		ClearTextOnFocus = false,
+		ZIndex = 99999999,
+	}, {
+		Creator:New("UIPadding", {
+			PaddingLeft = UDim.new(0, Window.Padding * 2),
+		}),
+	})
+
+	local SearchButton = Creator:New("TextButton", {
+		Name = "Button",
+		Size = UDim2.new(0, SearchHeight, 0, SearchHeight),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, 0, 0.5, 0),
+		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+		BackgroundTransparency = 0.82,
+		Text = "🔍",
+		TextSize = math.round(10 * Creator.GlobalScale),
+		ZIndex = 99999999,
+	}, {
+		Creator:New("UICorner", {
+			CornerRadius = UDim.new(1, 0),
+		}),
+		Creator:New("UIStroke", {
+			Color = Color3.fromRGB(255, 255, 255),
+			Transparency = 0.65,
+			Thickness = 1,
+		}),
+		Creator:New("UIBlur", {
+			Strength = "Medium",
+		}),
+	})
+
+	local SearchFrame = Creator:New("Frame", {
+		Name = "Search",
+		Size = UDim2.new(1, -Window.Radius - (Window.Padding * 2), 0, SearchHeight),
+		Position = UDim2.new(0, Window.Padding, 0, TopbarHeight),
+		BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+		BackgroundTransparency = 0.88,
+		ZIndex = 99999998,
+		Visible = not Window.SidebarOnlyIcon,
+	}, {
+		Creator:New("UICorner", {
+			CornerRadius = UDim.new(1, 0),
+		}),
+		Creator:New("UIStroke", {
+			Color = Color3.fromRGB(255, 255, 255),
+			Transparency = 0.65,
+			Thickness = 1,
+		}),
+		Creator:New("UIBlur", {
+			Strength = "Medium",
+		}),
+		SearchBox,
+		SearchButton,
+	})
+
+	Creator:AddSignal(SearchBox:GetPropertyChangedSignal("Text"), function()
+		local Query = string.lower(SearchBox.Text)
+		local Scroll = SearchFrame.Parent and SearchFrame.Parent:FindFirstChild("Scroll")
+		if not Scroll then
+			return
+		end
+		for _, TabFrame in next, Scroll:GetChildren() do
+			if TabFrame:IsA("GuiObject") then
+				local TitleLabel = TabFrame:FindFirstChildWhichIsA("TextLabel", true)
+				local TitleText = TitleLabel and string.lower(TitleLabel.Text) or ""
+				TabFrame.Visible = Query == "" or string.find(TitleText, Query, 1, true) ~= nil
+			end
+		end
+	end)
+
+	Creator:AddSignal(SearchButton.MouseButton1Click, function()
+		if SearchBox.Text ~= "" then
+			SearchBox.Text = ""
+		else
+			SearchBox:CaptureFocus()
+		end
+	end)
 
 	local SidebarResizeIndicator
 	local SidebarResize
@@ -882,7 +973,7 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 							--VerticalAlignment = Window.SidebarOnlyIcon and "Center" or "Top",
 						}),
 						Creator:New("UIPadding", {
-							PaddingTop = UDim.new(0, not Window.SidebarOnlyIcon and TopbarHeight or Window.Padding),
+							PaddingTop = UDim.new(0, not Window.SidebarOnlyIcon and (TopbarHeight + SearchHeight + Window.Padding) or Window.Padding),
 							PaddingLeft = UDim.new(0, Window.Padding),
 							PaddingRight = UDim.new(0, Window.Padding),
 							PaddingBottom = UDim.new(
@@ -890,7 +981,8 @@ function WindowModule:New(Properties: Types.WindowPropertiesType, Library: Types
 								Window.User and Window.User.Enabled and UserFrameHeight or Window.Padding
 							),
 						}),
-					}),
+										}),
+					SearchFrame,
 					UserFrame,
 				}),
 			}),
