@@ -55,7 +55,8 @@ function TabModule:Init()
 
 		OnSelectFuncs = {},
 	}
-
+	local TabIndicators = {}
+	local TabStrokes = {}
 	function Self:SelectTab(NewIndex)
 		self.CurrentTab = NewIndex
 
@@ -68,7 +69,19 @@ function TabModule:Init()
 				Tab.Selected = false
 
 				Tab.ContentFrame.Visible = false
+				if TabIndicators[Index] then
+					Creator.TweenModule
+						:Tween(TabIndicators[Index], 0.22, {
+							Size = UDim2.new(0, math.round(3 * Creator.GlobalScale), 0, 0),
+						}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+						:Play()
+				end
 
+				if TabStrokes[Index] then
+					Creator.TweenModule
+						:Tween(TabStrokes[Index], 0.22, { Transparency = 1 })
+						:Play()
+				end
 				local TabFrameColor = Creator.ThemeModule:SetThemeTag(Tab.TabFrame, "ImageColor3", Tab.AccentColor)
 				local TitleFrameColor = Creator.ThemeModule:SetThemeTag(Tab.TitleFrame, "TextColor3", Tab.TitleColor)
 
@@ -103,7 +116,19 @@ function TabModule:Init()
 				Tab.Selected = true
 
 				Tab.ContentFrame.Visible = true
+				if TabIndicators[Index] then
+					Creator.TweenModule
+						:Tween(TabIndicators[Index], 0.32, {
+							Size = UDim2.new(0, math.round(3 * Creator.GlobalScale), 0, math.round(14 * Creator.GlobalScale)),
+						}, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out)
+						:Play()
+				end
 
+				if TabStrokes[Index] then
+					Creator.TweenModule
+						:Tween(TabStrokes[Index], 0.32, { Transparency = 0.55 })
+						:Play()
+				end
 				local TabFrameColor =
 					Creator.ThemeModule:SetThemeTag(Tab.TabFrame, "ImageColor3", Tab.SelectedAccentColor)
 				local TitleFrameColor =
@@ -299,7 +324,44 @@ function TabModule:Init()
 			TabFrame,
 			Highlight,
 		})
+		local Indicator = Creator:New("Frame", {
+			Name = "Indicator",
+			Size = UDim2.new(0, math.round(3 * Creator.GlobalScale), 0, 0),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0, math.round(6 * Creator.GlobalScale), 0.5, 0),
+			BackgroundColor3 = Color3.fromRGB(80, 160, 255),
+			BorderSizePixel = 0,
+			Active = false,
+			ZIndex = 10,
+			Parent = HolderFrame,
+		}, {
+			Creator:New("UICorner", {
+				CornerRadius = UDim.new(1, 0),
+			}),
+		})
 
+		local StrokeFrame = Creator:New("Frame", {
+			Name = "GlassStroke",
+			Size = UDim2.new(1, 0, 1, 0),
+			BackgroundTransparency = 1,
+			Active = false,
+			ZIndex = 9,
+			Parent = HolderFrame,
+		}, {
+			Creator:New("UICorner", {
+				CornerRadius = UDim.new(0, Properties.Window.Radius - Properties.Window.Padding),
+			}),
+		})
+
+		local GlassStroke = Creator:New("UIStroke", {
+			Color = Color3.fromRGB(255, 255, 255),
+			Transparency = 1,
+			Thickness = 1,
+			Parent = StrokeFrame,
+		})
+
+		TabIndicators[Tab.Index] = Indicator
+		TabStrokes[Tab.Index] = GlassStroke
 		local ContentTopbar = Tab.IsTopbar
 				and Creator:New("Frame", {
 					Size = UDim2.new(1, 0, 0, Tab.TopbarHeight),
