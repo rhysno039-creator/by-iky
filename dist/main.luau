@@ -1914,52 +1914,53 @@ GetCursor(ao).Y-Y.Y)/af.UIScale),g.MinSize.Y,g.MaxSize.Y),af:GetCursor(ao).X,os.
 4.166666666666667E-3)local au=math.abs(ar-V)/at X=X+(au-X)*0.35 V=ar W=as local av=math.clamp(X/2000,0,1)local aw=(0.3-(
 0.25)*av)j=aw af.TweenModule:Tween(G,aw,{Size=UDim2.fromOffset(ap,aq)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):
 Play()g.Size=Vector2.new(ap,aq)end end)end function g.Open(ao)if ao.ShowingSomething then return end ao.Opened=true h=
-true n.Visible=true af.TweenModule:Tween(p,0.18,{GroupTransparency=0}):Play()af.TweenModule:Tween(n.Blur.UIBlur,0.3,{
-Transparency=0}):Play()local ap=af.ThemeModule:SetThemeTag(I,'ImageColor3','Indicator')af.TweenModule:Tween(I,0.32,{
-ImageColor3=ap.Color,ImageTransparency=ap.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()af.
-TweenModule:Tween(K.Drag.Indicator,0.32,{Size=UDim2.new(0,g.DragWidth,0,5)},Enum.EasingStyle.Quint,Enum.EasingDirection.
-Out):Play()local aq=af.ThemeModule:SetThemeTag(K.Resize.Indicator,'ImageColor3','Indicator')af.TweenModule:Tween(K.
-Resize.Indicator,0.32,{ImageColor3=aq.Color,ImageTransparency=aq.Transparency},Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out):Play()local ar=af.ThemeModule:SetThemeTag(l.Shadow,'Color','Shadow')af.TweenModule:Tween(l.Shadow,
-0.18,{Color=ar.Color,Transparency=ar.Transparency}):Play()task.delay(0.18,function()if g.Opened then q.Parent=o task.
-wait(0.1)h=false end end)end function g.Close(ao,ap)if ao.ShowingSomething then return end ao.Opened=false Q=false S.
-Enabled=false S:Hide()K.Drag.Indicator.Buttons.Active=false K.Drag.Hitbox.Visible=true af.TweenModule:Tween(p,0.18,{
-GroupTransparency=1}):Play()q.Parent=p af.TweenModule:Tween(n.Blur.UIBlur,0.3,{Transparency=1}):Play()local aq=af.
-ThemeModule:SetThemeTag(I,'ImageColor3','IndicatorHidden')af.TweenModule:Tween(I,0.37,{ImageColor3=aq.Color,
-ImageTransparency=aq.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()af.TweenModule:Tween(K.Drag.
-Indicator,0.32,{Size=UDim2.new(0,g.DragWidth-32,0,5)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local ar=af
-.ThemeModule:SetThemeTag(J,'ImageColor3','BackgroundTransparent')af.TweenModule:Tween(J,0.13,{ImageColor3=ar.Color,
-ImageTransparency=ar.Transparency}):Play()local as=af.ThemeModule:SetThemeTag(K.Resize.Indicator,'ImageColor3',
-'IndicatorHidden')af.TweenModule:Tween(K.Resize.Indicator,0.37,{ImageColor3=as.Color,ImageTransparency=as.Transparency},
-Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local at=af.ThemeModule:SetThemeTag(l.Shadow,'Color',
-'ShadowHidden')af.TweenModule:Tween(l.Shadow,0.18,{Color=at.Color,Transparency=at.Transparency}):Play()task.delay(0.18,
-function()if not g.Opened then n.Visible=false if ap then n:Destroy()k:Hide(true)end end end)end function g.Destroy(ao)
-ao:Close(true)end function g.ShowSomething(ao)if ao.Opened then ao.ShowingSomething=true m.Active=true m.Visible=true af
-.TweenModule:Tween(p,0.18,{GroupTransparency=0.75},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()q.Parent
-=p end end function g.HideSomething(ao)if ao.Opened then ao.ShowingSomething=false m.Active=false af.TweenModule:Tween(p
-,0.18,{GroupTransparency=0},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()task.delay(0.18,function()if
-not ao.ShowingSomething then q.Parent=o m.Visible=false end end)end end local ao=ah:Init()function g.Tab(ap,aq)aq.Window
-=ap aq.Library=f aq.Parent=G.Content.Sidebar.TabsHolder.Scroll aq.ContentParent=G.Content.PanelHolder.Panel aq.
-IgnoreFrames={s,u}return ao:New(aq)end function g.Tag(ap,aq)aq.Parent=s.Content.Left aq.Window=ap return al:New(aq)end
-function g.Dialog(ap,aq)local ar:ae.DialogType={Index=af:GenerateGUID(),Title=aq.Title or'Dialog',Icon=aq.Icon,Content=
-aq.Content,Actions=aq.Actions or{},ActionsDirection=aq.ActionsDirection or'Horizontal',IconColor=aq.IconColor or
-'StretchButtonIcon',Width=aq.Width or math.round(150*af.GlobalScale),Padding=math.round(9*af.GlobalScale),Opened=false,
-Close=nil,Open=nil}local as=ai:New{Size=Vector2.new(ar.Width,0),Parent=m,Window=g,DefaultScale=1.28}as.HolderFrame.
-AnchorPoint=Vector2.new(0.5,0.5)as.HolderFrame.Position=UDim2.new(0.5,0,0.5,0)as.HolderFrame.AutomaticSize='Y'as.
-ModalFrame.AutomaticSize='Y'af:New('UIListLayout',{Parent=as.ModalFrame,FillDirection='Vertical',Padding=UDim.new(0,-ar.
-Padding/2)})local at=ar.Icon and af.IconsModule:GetImage{Icon=ar.Icon,IconSize=math.round(12*af.GlobalScale),IconTheme=
-ar.IconColor}or nil local au,av=af:New('TextLabel',{Size=UDim2.new(1,at and(-math.round(12*af.GlobalScale)-(ar.Padding/2
-))or 0,0,0),Text=ar.Title,AutomaticSize='Y',TextSize=16,FontFace=af:SetFont'SemiBold',ThemeTag={TextColor3='DialogTitle'
-},BackgroundTransparency=1,TextXAlignment='Left',Name='Title',TextWrapped=true}),ar.Content and af:New('TextLabel',{Size
-=UDim2.new(1,0,0,0),Text=ar.Content,AutomaticSize='Y',TextSize=15,FontFace=af:SetFont'Regular',ThemeTag={TextColor3=
-'DialogContent'},BackgroundTransparency=1,TextXAlignment='Left',Name='Content',TextWrapped=true})or nil local aw,T=af:
-New('Frame',{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize='Y',Parent=as.ModalFrame,Name='Body'},{af:
-New('UIPadding',{PaddingTop=UDim.new(0,ar.Padding),PaddingLeft=UDim.new(0,ar.Padding),PaddingRight=UDim.new(0,ar.Padding
-),PaddingBottom=UDim.new(0,ar.Padding)}),af:New('UIListLayout',{FillDirection='Vertical',Padding=UDim.new(0,5)}),af:New(
-'Frame',{Size=UDim2.new(1,0,0,0),AutomaticSize='Y',BackgroundTransparency=1},{at,au,af:New('UIListLayout',{FillDirection
-='Horizontal',Padding=UDim.new(0,ar.Padding/2),VerticalAlignment='Center'})}),av}),af:New('Frame',{Size=UDim2.new(1,0,0,
-i),AutomaticSize='Y',BackgroundTransparency=1,Parent=as.ModalFrame,Name='Buttons'},{af:New('UIListLayout',{FillDirection
-=ar.ActionsDirection,HorizontalFlex='Fill',Padding=UDim.new(0,ar.Padding/2)}),af:New('UIPadding',{PaddingTop=UDim.new(0,
+true n.Visible=true af.TweenModule:Tween(p,0.32,{GroupTransparency=0},Enum.EasingStyle.Exponential,Enum.EasingDirection.
+Out):Play()af.TweenModule:Tween(n.Blur.UIBlur,0.3,{Transparency=0}):Play()local ap=af.ThemeModule:SetThemeTag(I,
+'ImageColor3','Indicator')af.TweenModule:Tween(I,0.32,{ImageColor3=ap.Color,ImageTransparency=ap.Transparency},Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out):Play()af.TweenModule:Tween(K.Drag.Indicator,0.32,{Size=UDim2.new(0,g.
+DragWidth,0,5)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local aq=af.ThemeModule:SetThemeTag(K.Resize.
+Indicator,'ImageColor3','Indicator')af.TweenModule:Tween(K.Resize.Indicator,0.32,{ImageColor3=aq.Color,ImageTransparency
+=aq.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local ar=af.ThemeModule:SetThemeTag(l.Shadow,
+'Color','Shadow')af.TweenModule:Tween(l.Shadow,0.18,{Color=ar.Color,Transparency=ar.Transparency}):Play()task.delay(0.18
+,function()if g.Opened then q.Parent=o task.wait(0.1)h=false end end)end function g.Close(ao,ap)if ao.ShowingSomething
+then return end ao.Opened=false Q=false S.Enabled=false S:Hide()K.Drag.Indicator.Buttons.Active=false K.Drag.Hitbox.
+Visible=true af.TweenModule:Tween(p,0.25,{GroupTransparency=1},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):
+Play()q.Parent=p af.TweenModule:Tween(n.Blur.UIBlur,0.3,{Transparency=1}):Play()local aq=af.ThemeModule:SetThemeTag(I,
+'ImageColor3','IndicatorHidden')af.TweenModule:Tween(I,0.37,{ImageColor3=aq.Color,ImageTransparency=aq.Transparency},
+Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()af.TweenModule:Tween(K.Drag.Indicator,0.32,{Size=UDim2.new(0,g.
+DragWidth-32,0,5)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local ar=af.ThemeModule:SetThemeTag(J,
+'ImageColor3','BackgroundTransparent')af.TweenModule:Tween(J,0.13,{ImageColor3=ar.Color,ImageTransparency=ar.
+Transparency}):Play()local as=af.ThemeModule:SetThemeTag(K.Resize.Indicator,'ImageColor3','IndicatorHidden')af.
+TweenModule:Tween(K.Resize.Indicator,0.37,{ImageColor3=as.Color,ImageTransparency=as.Transparency},Enum.EasingStyle.
+Quint,Enum.EasingDirection.Out):Play()local at=af.ThemeModule:SetThemeTag(l.Shadow,'Color','ShadowHidden')af.TweenModule
+:Tween(l.Shadow,0.18,{Color=at.Color,Transparency=at.Transparency}):Play()task.delay(0.18,function()if not g.Opened then
+n.Visible=false if ap then n:Destroy()k:Hide(true)end end end)end function g.Destroy(ao)ao:Close(true)end function g.
+ShowSomething(ao)if ao.Opened then ao.ShowingSomething=true m.Active=true m.Visible=true af.TweenModule:Tween(p,0.18,{
+GroupTransparency=0.75},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()q.Parent=p end end function g.
+HideSomething(ao)if ao.Opened then ao.ShowingSomething=false m.Active=false af.TweenModule:Tween(p,0.18,{
+GroupTransparency=0},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()task.delay(0.18,function()if not ao.
+ShowingSomething then q.Parent=o m.Visible=false end end)end end local ao=ah:Init()function g.Tab(ap,aq)aq.Window=ap aq.
+Library=f aq.Parent=G.Content.Sidebar.TabsHolder.Scroll aq.ContentParent=G.Content.PanelHolder.Panel aq.IgnoreFrames={s,
+u}return ao:New(aq)end function g.Tag(ap,aq)aq.Parent=s.Content.Left aq.Window=ap return al:New(aq)end function g.Dialog
+(ap,aq)local ar:ae.DialogType={Index=af:GenerateGUID(),Title=aq.Title or'Dialog',Icon=aq.Icon,Content=aq.Content,Actions
+=aq.Actions or{},ActionsDirection=aq.ActionsDirection or'Horizontal',IconColor=aq.IconColor or'StretchButtonIcon',Width=
+aq.Width or math.round(150*af.GlobalScale),Padding=math.round(9*af.GlobalScale),Opened=false,Close=nil,Open=nil}local as
+=ai:New{Size=Vector2.new(ar.Width,0),Parent=m,Window=g,DefaultScale=1.28}as.HolderFrame.AnchorPoint=Vector2.new(0.5,0.5)
+as.HolderFrame.Position=UDim2.new(0.5,0,0.5,0)as.HolderFrame.AutomaticSize='Y'as.ModalFrame.AutomaticSize='Y'af:New(
+'UIListLayout',{Parent=as.ModalFrame,FillDirection='Vertical',Padding=UDim.new(0,-ar.Padding/2)})local at=ar.Icon and af
+.IconsModule:GetImage{Icon=ar.Icon,IconSize=math.round(12*af.GlobalScale),IconTheme=ar.IconColor}or nil local au,av=af:
+New('TextLabel',{Size=UDim2.new(1,at and(-math.round(12*af.GlobalScale)-(ar.Padding/2))or 0,0,0),Text=ar.Title,
+AutomaticSize='Y',TextSize=16,FontFace=af:SetFont'SemiBold',ThemeTag={TextColor3='DialogTitle'},BackgroundTransparency=1
+,TextXAlignment='Left',Name='Title',TextWrapped=true}),ar.Content and af:New('TextLabel',{Size=UDim2.new(1,0,0,0),Text=
+ar.Content,AutomaticSize='Y',TextSize=15,FontFace=af:SetFont'Regular',ThemeTag={TextColor3='DialogContent'},
+BackgroundTransparency=1,TextXAlignment='Left',Name='Content',TextWrapped=true})or nil local aw,T=af:New('Frame',{Size=
+UDim2.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize='Y',Parent=as.ModalFrame,Name='Body'},{af:New('UIPadding',{
+PaddingTop=UDim.new(0,ar.Padding),PaddingLeft=UDim.new(0,ar.Padding),PaddingRight=UDim.new(0,ar.Padding),PaddingBottom=
+UDim.new(0,ar.Padding)}),af:New('UIListLayout',{FillDirection='Vertical',Padding=UDim.new(0,5)}),af:New('Frame',{Size=
+UDim2.new(1,0,0,0),AutomaticSize='Y',BackgroundTransparency=1},{at,au,af:New('UIListLayout',{FillDirection='Horizontal',
+Padding=UDim.new(0,ar.Padding/2),VerticalAlignment='Center'})}),av}),af:New('Frame',{Size=UDim2.new(1,0,0,i),
+AutomaticSize='Y',BackgroundTransparency=1,Parent=as.ModalFrame,Name='Buttons'},{af:New('UIListLayout',{FillDirection=ar
+.ActionsDirection,HorizontalFlex='Fill',Padding=UDim.new(0,ar.Padding/2)}),af:New('UIPadding',{PaddingTop=UDim.new(0,
 math.round(6*af.GlobalScale)),PaddingLeft=UDim.new(0,math.round(6*af.GlobalScale)),PaddingRight=UDim.new(0,math.round(6*
 af.GlobalScale)),PaddingBottom=UDim.new(0,math.round(6*af.GlobalScale))})})local function U()for V,W in next,T:
 GetChildren()do if not table.find({'UIListLayout','UIPadding'},W.ClassName)then W:Destroy()end end for V,W in next,ar.
@@ -22459,41 +22460,41 @@ SearchBarType={Width:number,Height:number,Padding:number,MaxHeight:number,Refres
 SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type BottomButtonPropertiesType={Title:string,Icon:string
 ,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={Index:string,Title:string,Icon:string,IconSize:number
 ?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{108,
-2,{'types'}},{2,1,{'components'},{{3,1,{'core'},{{4,2,{'island'},{{5,2,{'templates'},{{6,2,{'Buttons'}},{7,2,{'Title'}}}
-}}},{10,2,{'settings'},{{11,2,{'Usage'}}}},{8,2,{'search'},{{9,2,{'Filter'}}}}}},{34,1,{'ui'},{{59,2,{'Window'}},{47,2,{
-'KeySystem'}},{46,2,{'Input'}},{50,2,{'Radial'}},{53,2,{'StretchButton'}},{42,2,{'Colorpicker'}},{35,2,{'Accordion'}},{
-38,2,{'BottomButton'}},{52,2,{'Slider'}},{58,2,{'Viewport'}},{43,2,{'Dropdown'}},{57,2,{'Tooltip'}},{56,2,{'Tag'}},{54,2
-,{'Switch'}},{45,2,{'Image'}},{55,2,{'Tab'}},{44,2,{'Element'}},{51,2,{'Select'}},{39,2,{'Button'}},{40,2,{'Checkbox'}},
-{37,2,{'Border'}},{41,2,{'Code'}},{48,2,{'Modal'}},{36,2,{'AdvancedDialog'}},{49,2,{'Notification'}}}},{12,2,{'elements'
-},{{21,2,{'Group'}},{16,2,{'Checkbox'}},{17,2,{'Code'}},{24,2,{'Input'}},{15,2,{'ButtonGroup'}},{27,2,{'Paragraph'}},{13
-,2,{'Accordion'}},{25,2,{'Keybind'}},{32,2,{'VStack'}},{19,2,{'Divider'}},{30,2,{'Space'}},{22,2,{'HStack'}},{14,2,{
-'Button'}},{23,2,{'Image'}},{18,2,{'Colorpicker'}},{33,2,{'Viewport'}},{31,2,{'Switch'}},{29,2,{'Slider'}},{28,2,{
-'Progress'}},{26,2,{'Label'}},{20,2,{'Dropdown'}}}}}},{60,1,{'modules'},{{102,2,{'threed'}},{61,1,{'Icons'},{{64,1,{
-'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{62,2,{'Main-v2'}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}
-},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{
-'pascal2kebab'}}}},{63,2,{'Main'}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{'dist'
-},{{76,2,{'Icons'}}}}}},{83,2,{'test'}}}},{101,2,{'refraction'}},{84,2,{'config'}},{85,2,{'creator'},{{87,2,{'Color'}},{
-89,2,{'Drag'}},{97,2,{'Signal'}},{98,2,{'Text'}},{90,2,{'DynamicShape'}},{96,2,{'Services'}},{93,2,{'Icons'}},{99,2,{
-'Theme'}},{91,2,{'FileSystem'}},{88,2,{'DefaultProperties'}},{100,2,{'Tween'}},{86,2,{'CloneRef'}},{95,2,{'New'}},{94,2,
-{'Language'}},{92,2,{'Highlighter'}}}}}},{103,2,{'themes'},{{106,2,{'Fallbacks'}},{104,2,{'Dark'}},{105,2,{'Emerald'}},{
-107,2,{'Light'}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script,type,
-require,pcall,tostring,tonumber,_VERSION local aw,ax,ay,az,aA,aB,aC=aj.insert,aj.remove,aj.freeze or function(aw)return
-aw end,am.wrap,ae.sub,ae.match,ae.gmatch if at and aA(at,1,4)=='Lune'then local aD,aE=aq(ap,'@lune/task')if aD and aE
-then af=aE end end local aD=af and af.defer local aE,aF,aG,aH,aI,aJ,aK,aL,aM=aD or function(aE,...)az(aE)(...)end,{[1]=
-'Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local aN,aO={
-GetFullName={{},function(aN)local aO,aP=aN.Name,aN.Parent while aP do aO=aP.Name..'.'..aO aP=aP.Parent end return aO end
-},GetChildren={{},function(aN)local aO={}for aP in ai,aM[aN]do aw(aO,aP)end return aO end},GetDescendants={{},function(
-aN)local aO={}for aP in ai,aM[aN]do aw(aO,aP)for aQ,aR in ai,aP:GetDescendants()do aw(aO,aR)end end return aO end},
-FindFirstChild={{'string','boolean?'},function(aN,aO,aP)local aQ=aM[aN]for aR in ai,aQ do if aR.Name==aO then return aR
-end end if aP then for aR in ai,aQ do return aR:FindFirstChild(aO,true)end end end},FindFirstAncestor={{'string'},
-function(aN,aO)local aP=aN.Parent while aP do if aP.Name==aO then return aP end aP=aP.Parent end end},WaitForChild={{
-'string','number?'},function(aN,aO)return aN:FindFirstChild(aO)end}},{}for aP,aQ in ai,aN do local aR,aS,aT=aQ[1],aQ[2],
-{}for aU,aV in ai,aR do local aW,aX=aB(aV,'^([^%?]+)(%??)')aT[aU]={aW,aX}end aO[aP]=function(aU,...)if not aM[aU]then
-ah("Expected ':' not '.' calling member function "..aP,2)end local aV={...}for aW,aX in ai,aT do local aY=aV[aW]local aZ
-,a_,a0=ao(aY),aX[1],aX[2]if aY==nil and not a0 then ah('Argument '..aY..' missing or nil',3)end if a_~='any'and aZ~=a_
-and not(aZ=='nil'and a0)then ah('Argument '..aW..' expects type "'..a_..'", got "'..aZ..'"',2)end end return aS(aU,...)
-end end local function aP(aQ,aR,aS)local aT,aU=(ag({},{__mode='k'}))local function aV(aW)ah(aW..
-' is not a valid (virtual) member of '..aQ..' "'..aR..'"',3)end local function aW(aX)ah(
+2,{'types'}},{2,1,{'components'},{{12,2,{'elements'},{{20,2,{'Dropdown'}},{23,2,{'Image'}},{31,2,{'Switch'}},{16,2,{
+'Checkbox'}},{26,2,{'Label'}},{21,2,{'Group'}},{27,2,{'Paragraph'}},{14,2,{'Button'}},{19,2,{'Divider'}},{15,2,{
+'ButtonGroup'}},{13,2,{'Accordion'}},{25,2,{'Keybind'}},{22,2,{'HStack'}},{28,2,{'Progress'}},{29,2,{'Slider'}},{33,2,{
+'Viewport'}},{32,2,{'VStack'}},{30,2,{'Space'}},{24,2,{'Input'}},{18,2,{'Colorpicker'}},{17,2,{'Code'}}}},{3,1,{'core'},
+{{8,2,{'search'},{{9,2,{'Filter'}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}},{4,2,{'island'},{{5,2,{'templates'},{{6,2,{
+'Buttons'}},{7,2,{'Title'}}}}}}}},{34,1,{'ui'},{{52,2,{'Slider'}},{45,2,{'Image'}},{35,2,{'Accordion'}},{51,2,{'Select'}
+},{42,2,{'Colorpicker'}},{59,2,{'Window'}},{58,2,{'Viewport'}},{57,2,{'Tooltip'}},{50,2,{'Radial'}},{46,2,{'Input'}},{39
+,2,{'Button'}},{56,2,{'Tag'}},{48,2,{'Modal'}},{47,2,{'KeySystem'}},{55,2,{'Tab'}},{40,2,{'Checkbox'}},{43,2,{'Dropdown'
+}},{38,2,{'BottomButton'}},{37,2,{'Border'}},{36,2,{'AdvancedDialog'}},{44,2,{'Element'}},{41,2,{'Code'}},{53,2,{
+'StretchButton'}},{49,2,{'Notification'}},{54,2,{'Switch'}}}}}},{103,2,{'themes'},{{104,2,{'Dark'}},{106,2,{'Fallbacks'}
+},{105,2,{'Emerald'}},{107,2,{'Light'}}}},{60,1,{'modules'},{{84,2,{'config'}},{101,2,{'refraction'}},{85,2,{'creator'},
+{{95,2,{'New'}},{91,2,{'FileSystem'}},{100,2,{'Tween'}},{90,2,{'DynamicShape'}},{99,2,{'Theme'}},{98,2,{'Text'}},{97,2,{
+'Signal'}},{86,2,{'CloneRef'}},{94,2,{'Language'}},{88,2,{'DefaultProperties'}},{92,2,{'Highlighter'}},{89,2,{'Drag'}},{
+87,2,{'Color'}},{93,2,{'Icons'}},{96,2,{'Services'}}}},{102,2,{'threed'}},{61,1,{'Icons'},{{63,2,{'Main'}},{74,1,{
+'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{62,2,{'Main-v2'}}
+,{83,2,{'test'}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}}}},{80,1,{'solar'},{{81,1,{
+'dist'},{{82,2,{'Icons'}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{71,1,{'gravity'},{{72,1,{'dist'
+},{{73,2,{'Icons'}}}}}}}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,
+script,type,require,pcall,tostring,tonumber,_VERSION local aw,ax,ay,az,aA,aB,aC=aj.insert,aj.remove,aj.freeze or
+function(aw)return aw end,am.wrap,ae.sub,ae.match,ae.gmatch if at and aA(at,1,4)=='Lune'then local aD,aE=aq(ap,
+'@lune/task')if aD and aE then af=aE end end local aD=af and af.defer local aE,aF,aG,aH,aI,aJ,aK,aL,aM=aD or function(aE
+,...)az(aE)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{}
+,{}local aN,aO={GetFullName={{},function(aN)local aO,aP=aN.Name,aN.Parent while aP do aO=aP.Name..'.'..aO aP=aP.Parent
+end return aO end},GetChildren={{},function(aN)local aO={}for aP in ai,aM[aN]do aw(aO,aP)end return aO end},
+GetDescendants={{},function(aN)local aO={}for aP in ai,aM[aN]do aw(aO,aP)for aQ,aR in ai,aP:GetDescendants()do aw(aO,aR)
+end end return aO end},FindFirstChild={{'string','boolean?'},function(aN,aO,aP)local aQ=aM[aN]for aR in ai,aQ do if aR.
+Name==aO then return aR end end if aP then for aR in ai,aQ do return aR:FindFirstChild(aO,true)end end end},
+FindFirstAncestor={{'string'},function(aN,aO)local aP=aN.Parent while aP do if aP.Name==aO then return aP end aP=aP.
+Parent end end},WaitForChild={{'string','number?'},function(aN,aO)return aN:FindFirstChild(aO)end}},{}for aP,aQ in ai,aN
+do local aR,aS,aT=aQ[1],aQ[2],{}for aU,aV in ai,aR do local aW,aX=aB(aV,'^([^%?]+)(%??)')aT[aU]={aW,aX}end aO[aP]=
+function(aU,...)if not aM[aU]then ah("Expected ':' not '.' calling member function "..aP,2)end local aV={...}for aW,aX
+in ai,aT do local aY=aV[aW]local aZ,a_,a0=ao(aY),aX[1],aX[2]if aY==nil and not a0 then ah('Argument '..aY..
+' missing or nil',3)end if a_~='any'and aZ~=a_ and not(aZ=='nil'and a0)then ah('Argument '..aW..' expects type "'..a_..
+'", got "'..aZ..'"',2)end end return aS(aU,...)end end local function aP(aQ,aR,aS)local aT,aU=(ag({},{__mode='k'}))local 
+function aV(aW)ah(aW..' is not a valid (virtual) member of '..aQ..' "'..aR..'"',3)end local function aW(aX)ah(
 'Unable to assign (virtual) property '..aX..'. Property is read only',3)end local aX,aY={},{}aY.__metatable=false aY.
 __index=function(aZ,a_)if a_=='ClassName'then return aQ elseif a_=='Name'then return aR elseif a_=='Parent'then return
 aS elseif aQ=='StringValue'and a_=='Value'then return aU else local a0=aO[a_]if a0 then return a0 end end for a0 in ai,
