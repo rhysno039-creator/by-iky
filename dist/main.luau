@@ -1767,11 +1767,26 @@ w.Color,ImageTransparency=w.Transparency}):Play()end end)af:AddSignal(u.InputEnd
 IsInputMove(v)then local w=af.ThemeModule:SetThemeTag(u.Background,'ImageColor3','UserFrame')af.TweenModule:Tween(u.
 Background,0.12,{ImageColor3=w.Color,ImageTransparency=w.Transparency}):Play()end end)end task.spawn(function()u.
 Background.User.Icon.Image=af.Services.Players:GetUserThumbnailAsync(g.User and g.User.Anonymous and 1 or af.Services.
-Players.LocalPlayer.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size180x180)end)local v,w if not g.
-SidebarOnlyIcon then v=af:DynamicShape(999,'Squircle',{Size=UDim2.new(0,4,0,56*af.GlobalScale),AnchorPoint=Vector2.new(
-0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Indicator',ThemeTag={ImageColor3='IndicatorHidden'}})w=af:New('Frame',{
+Players.LocalPlayer.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size180x180)end)local v=math.round(30*af.
+GlobalScale)local w,x=af:New('TextBox',{Name='Input',Size=UDim2.new(1,-v-g.Padding,1,0),BackgroundTransparency=1,
+PlaceholderText='Search',PlaceholderColor3=Color3.fromRGB(160,160,160),Text='',TextColor3=Color3.fromRGB(255,255,255),
+TextSize=math.round(11*af.GlobalScale),FontFace=af:SetFont'Medium',TextXAlignment='Left',ClearTextOnFocus=false,ZIndex=
+99999999},{af:New('UIPadding',{PaddingLeft=UDim.new(0,g.Padding*2)})}),af:New('TextButton',{Name='Button',Size=UDim2.
+new(0,v,0,v),AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,0,0.5,0),BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=0.82,Text='\u{1f50d}',TextSize=math.round(10*af.GlobalScale),ZIndex=99999999},{af:New('UICorner',
+{CornerRadius=UDim.new(1,0)}),af:New('UIStroke',{Color=Color3.fromRGB(255,255,255),Transparency=0.65,Thickness=1}),af:
+New('UIBlur',{Strength='Medium'})})local y=af:New('Frame',{Name='Search',Size=UDim2.new(1,-g.Radius-(g.Padding*2),0,v),
+Position=UDim2.new(0,g.Padding,0,i),BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=0.88,ZIndex=
+99999998,Visible=not g.SidebarOnlyIcon},{af:New('UICorner',{CornerRadius=UDim.new(1,0)}),af:New('UIStroke',{Color=Color3
+.fromRGB(255,255,255),Transparency=0.65,Thickness=1}),af:New('UIBlur',{Strength='Medium'}),w,x})af:AddSignal(w:
+GetPropertyChangedSignal'Text',function()local z,A=string.lower(w.Text),y.Parent and y.Parent:FindFirstChild'Scroll'if
+not A then return end for C,D in next,A:GetChildren()do if D:IsA'GuiObject'then local E=D:FindFirstChildWhichIsA(
+'TextLabel',true)local F=E and string.lower(E.Text)or''D.Visible=z==''or string.find(F,z,1,true)~=nil end end end)af:
+AddSignal(x.MouseButton1Click,function()if w.Text~=''then w.Text=''else w:CaptureFocus()end end)local z,A if not g.
+SidebarOnlyIcon then z=af:DynamicShape(999,'Squircle',{Size=UDim2.new(0,4,0,56*af.GlobalScale),AnchorPoint=Vector2.new(
+0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Name='Indicator',ThemeTag={ImageColor3='IndicatorHidden'}})A=af:New('Frame',{
 Size=UDim2.new(0,g.Padding,0,(64*af.GlobalScale)),BackgroundTransparency=1,Name='Resize',ZIndex=999999999,Active=true},{
-v})end local x,y=af:DynamicShape(g.Radius,'Squircle',{Size=UDim2.fromOffset(g.Size.X,g.Size.Y),ThemeTag={ImageColor3=
+z})end local C,D=af:DynamicShape(g.Radius,'Squircle',{Size=UDim2.fromOffset(g.Size.X,g.Size.Y),ThemeTag={ImageColor3=
 'Background'},Parent=q,Name='Background',Active=true},{af:New('Frame',{Size=UDim2.new(1,0,1,0),ZIndex=999,
 BackgroundTransparency=1,Name='Content'},{af:New('UIListLayout',{FillDirection='Horizontal',Padding=UDim.new(0,-g.
 Padding),VerticalAlignment='Center',HorizontalAlignment='Center'}),af:New('Frame',{Name='Sidebar',Size=UDim2.new(0,g.
@@ -1783,26 +1798,26 @@ BackgroundTransparency=1,Name='Mask',Visible=not g.SidebarOnlyIcon,ZIndex=999999
 'ScrollingFrame',{Name='Scroll',Size=UDim2.new(1,-g.Radius,1,0),BackgroundTransparency=1,ScrollBarThickness=0,
 ScrollBarImageTransparency=1,ScrollingDirection='Y',AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,0),
 AutomaticCanvasSize='Y'},{af:New('UIListLayout',{FillDirection='Vertical',Padding=UDim.new(0,3*af.GlobalScale)}),af:New(
-'UIPadding',{PaddingTop=UDim.new(0,not g.SidebarOnlyIcon and i or g.Padding),PaddingLeft=UDim.new(0,g.Padding),
-PaddingRight=UDim.new(0,g.Padding),PaddingBottom=UDim.new(0,g.User and g.User.Enabled and t or g.Padding)})}),u})}),w,af
-:New('Frame',{Name='PanelHolder',Size=UDim2.new(1,-g.SidebarWidth+g.Padding,1,0),BackgroundTransparency=1},{af:
-DynamicShape(g.Radius-g.Padding,'Squircle',{Size=UDim2.new(1,-g.Padding*2,1,-g.Padding*2),Position=UDim2.new(0.5,0,0.5,0
-),AnchorPoint=Vector2.new(0.5,0.5),ThemeTag={ImageColor3='Panel'},Name='Panel',ZIndex=-1},{af.EditableSupported and af:
-DynamicShape(g.Radius-g.Padding,'SquircleSubtract',{Size=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Background'},ZIndex=
-999999999})or nil}),af.EditableSupported and af:DynamicShape(g.Radius,'SquircleStroke_Inner_'..g.Padding,{Size=UDim2.
-new(1,0,1,0),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),ZIndex=999,ThemeTag={ImageColor3=
-'Background'}})or nil})})}),g.User if y and y~={}then function y.SetEnabled(z,A)y.Enabled=A u.Visible=A x.Content.
-Sidebar.TabsHolder.Scroll.UIPadding.PaddingBottom=UDim.new(0,A and t or g.Padding)end function y.SetAnonymous(z,A)y.
-Anonymous=A u.Background.User.Icon.Image=''task.spawn(function()u.Background.User.Icon.Image=af.Services.Players:
-GetUserThumbnailAsync(A and 1 or af.Services.Players.LocalPlayer.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.
-Size180x180)end)u.Background.VStack.UserDisplayName.Text=A and'Anonymous'or af.Services.Players.LocalPlayer.DisplayName
-u.Background.VStack.UserName.Text=A and'@anonymous'or'@'..af.Services.Players.LocalPlayer.Name end end g.User=
-setmetatable({},{__index=function(z,A:string)return y[A]end,__newindex=function(z,A:string,C:any)if A=='Enabled'and
-typeof(C)=='boolean'then y:SetEnabled(C)elseif A=='Anonymous'and typeof(C)=='boolean'then y:SetAnonymous(C)else y[A]=C
-end end,__iter=function()return next,y end})::any local z,A=af:DynamicShape(9999,'Squircle',{Size=UDim2.new(1,0,1,0),
+'UIPadding',{PaddingTop=UDim.new(0,not g.SidebarOnlyIcon and(i+v+g.Padding)or g.Padding),PaddingLeft=UDim.new(0,g.
+Padding),PaddingRight=UDim.new(0,g.Padding),PaddingBottom=UDim.new(0,g.User and g.User.Enabled and t or g.Padding)})}),y
+,u})}),A,af:New('Frame',{Name='PanelHolder',Size=UDim2.new(1,-g.SidebarWidth+g.Padding,1,0),BackgroundTransparency=1},{
+af:DynamicShape(g.Radius-g.Padding,'Squircle',{Size=UDim2.new(1,-g.Padding*2,1,-g.Padding*2),Position=UDim2.new(0.5,0,
+0.5,0),AnchorPoint=Vector2.new(0.5,0.5),ThemeTag={ImageColor3='Panel'},Name='Panel',ZIndex=-1},{af.EditableSupported and
+af:DynamicShape(g.Radius-g.Padding,'SquircleSubtract',{Size=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Background'},
+ZIndex=999999999})or nil}),af.EditableSupported and af:DynamicShape(g.Radius,'SquircleStroke_Inner_'..g.Padding,{Size=
+UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),ZIndex=999,ThemeTag={ImageColor3=
+'Background'}})or nil})})}),g.User if D and D~={}then function D.SetEnabled(E,F)D.Enabled=F u.Visible=F C.Content.
+Sidebar.TabsHolder.Scroll.UIPadding.PaddingBottom=UDim.new(0,F and t or g.Padding)end function D.SetAnonymous(E,F)D.
+Anonymous=F u.Background.User.Icon.Image=''task.spawn(function()u.Background.User.Icon.Image=af.Services.Players:
+GetUserThumbnailAsync(F and 1 or af.Services.Players.LocalPlayer.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.
+Size180x180)end)u.Background.VStack.UserDisplayName.Text=F and'Anonymous'or af.Services.Players.LocalPlayer.DisplayName
+u.Background.VStack.UserName.Text=F and'@anonymous'or'@'..af.Services.Players.LocalPlayer.Name end end g.User=
+setmetatable({},{__index=function(E,F:string)return D[F]end,__newindex=function(E,F:string,G:any)if F=='Enabled'and
+typeof(G)=='boolean'then D:SetEnabled(G)elseif F=='Anonymous'and typeof(G)=='boolean'then D:SetAnonymous(G)else D[F]=G
+end end,__iter=function()return next,D end})::any local E,F=af:DynamicShape(9999,'Squircle',{Size=UDim2.new(1,0,1,0),
 Name='Background',ThemeTag={ImageColor3='Indicator'}},nil,nil,true,nil,Vector2.new(g.SidebarWidth*2,g.SidebarWidth),
 false),af:DynamicShape(9999,'Squircle',{Size=UDim2.new(1,0,1,0),Name='Background2',ThemeTag={ImageColor3=
-'BackgroundTransparent'}},nil,nil,true,nil,Vector2.new(g.SidebarWidth*2,g.SidebarWidth),false)local C=af:New('Frame',{
+'BackgroundTransparent'}},nil,nil,true,nil,Vector2.new(g.SidebarWidth*2,g.SidebarWidth),false)local G=af:New('Frame',{
 Name='Bottom',Size=UDim2.new(1,0,0,math.round(10*af.GlobalScale)),Position=UDim2.new(0,0,1,0),AutomaticSize='Y',
 BackgroundTransparency=1,Parent=n},{af:New('Frame',{Name='Drag',Size=UDim2.new(0,g.DragWidth+(4.5*af.GlobalScale*2),1,0)
 ,BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,0),Active=true},{af:New(
@@ -1810,137 +1825,138 @@ BackgroundTransparency=1,Parent=n},{af:New('Frame',{Name='Drag',Size=UDim2.new(0
 'Frame',{Size=UDim2.new(0,g.DragWidth,0,5),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,g.Padding),Name=
 'Indicator',BackgroundTransparency=1},{af:New('Frame',{Name='Blur',Size=UDim2.new(1,0,1,0),AnchorPoint=Vector2.new(0.5,
 0.5),Position=UDim2.new(0.5,0,0.5,0),BackgroundTransparency=1},{af:New('UICorner',{CornerRadius=UDim.new(1,0)}),af:New(
-'UIBlur',{Strength='Medium'})}),z,A,af:New('TextButton',{Name='Buttons',Size=UDim2.new(1,0,1,0),BackgroundTransparency=1
+'UIBlur',{Strength='Medium'})}),E,F,af:New('TextButton',{Name='Buttons',Size=UDim2.new(1,0,1,0),BackgroundTransparency=1
 },{af:New('UIListLayout',{FillDirection='Horizontal',Padding=UDim.new(0,g.Padding),VerticalAlignment='Center',
 HorizontalAlignment='Center'}),af:New('UIPadding',{PaddingLeft=UDim.new(0,g.Padding),PaddingRight=UDim.new(0,g.Padding)}
 )})})}),af:New('Frame',{Name='Resize',Size=UDim2.new(0,18,0,18),AnchorPoint=Vector2.new(1,1),Position=UDim2.new(1,math.
 round(7*af.GlobalScale),0,math.round(7*af.GlobalScale)),BackgroundTransparency=1,Active=true},{af:New('ImageLabel',{Name
 ='Indicator',Image='rbxassetid://127698418912943',Size=UDim2.new(0,27*af.GlobalScale,0,27*af.GlobalScale),AnchorPoint=
-Vector2.new(1,1),Position=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Indicator'}})})})local function D()s.Content.Left.
-UIPadding.PaddingRight=UDim.new(0,(s.Content.Right.AbsoluteSize.X/af.UIScale))end local function E()af.TweenModule:
+Vector2.new(1,1),Position=UDim2.new(1,0,1,0),ThemeTag={ImageColor3='Indicator'}})})})local function H()s.Content.Left.
+UIPadding.PaddingRight=UDim.new(0,(s.Content.Right.AbsoluteSize.X/af.UIScale))end local function I()af.TweenModule:
 Tween(n,j,{Size=UDim2.new(0,g.Size.X,0,g.Size.Y)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end af:
-AddSignal(s.Content.Right:GetPropertyChangedSignal'AbsoluteSize',D)af:AddSignal(s.Content:GetPropertyChangedSignal
-'AbsoluteSize',D)D()af:AddSignal(x:GetPropertyChangedSignal'AbsoluteSize',E)E()local F,G,H,I=false,false,false,false
-local J,K=af.DragModule:New(n,{C.Drag.Hitbox,s},function(J:Instance)H=false if J==C.Drag.Hitbox then F=true end end,
-function(J:Instance)if J==C.Drag.Hitbox then F=false if G then return end local K=af.ThemeModule:SetThemeTag(z,
-'ImageColor3','Indicator')af.TweenModule:Tween(z,0.22,{ImageColor3=K.Color,ImageTransparency=K.Transparency}):Play()end
-end,function(J:Instance)H=true end,true),am:Init{Holder=C.Drag.Indicator.Buttons,Window=g}do af:AddSignal(C.Drag.Hitbox.
-InputBegan,function(L:InputObject)if af:IsInputMove(L)then G=true if not F and not I then local M=af.ThemeModule:
-SetThemeTag(z,'ImageColor3','IndicatorHold')af.TweenModule:Tween(z,0.13,{ImageColor3=M.Color,ImageTransparency=M.
-Transparency}):Play()end end end)af:AddSignal(C.Drag.Hitbox.InputEnded,function(L:InputObject)if af:IsInputMove(L)then G
-=false if not F then local M=af.ThemeModule:SetThemeTag(z,'ImageColor3','Indicator')af.TweenModule:Tween(z,0.22,{
-ImageColor3=M.Color,ImageTransparency=M.Transparency}):Play()end end end)af:AddSignal(C.Drag.Hitbox.MouseButton1Click,
-function()if not H and not I then I=true J:Disable()K.Enabled=true K:Show()C.Drag.Hitbox.Visible=false af.TweenModule:
-Tween(C.Drag.Indicator,0.56,{Size=UDim2.new(0,(C.Drag.Indicator.Buttons.UIListLayout.AbsoluteContentSize.X/af.UIScale)+(
-g.Padding*2),0,K.Size+(g.Padding*2))},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()local L=af.
-ThemeModule:SetThemeTag(A,'ImageColor3','BottomBar')af.TweenModule:Tween(A,0.28,{ImageColor3=L.Color,ImageTransparency=L
-.Transparency}):Play()local M=af.ThemeModule:SetThemeTag(z,'ImageColor3','Indicator')af.TweenModule:Tween(z,0.22,{
-ImageColor3=M.Color,ImageTransparency=M.Transparency}):Play()end end)af:AddSignal(af.Services.UserInputService.
-InputEnded,function(L:InputObject)if I and af:IsInputClick(L)and not(af:IsPointInFrame(af:GetCursor(L),C.Drag.Indicator.
-Buttons)or af:IsPointInFrame(af:GetCursor(L),C.Drag))then I=false J:Enable()K.Enabled=false K:Hide()C.Drag.Hitbox.
-Visible=true af.TweenModule:Tween(C.Drag.Indicator,0.5,{Size=UDim2.new(0,g.DragWidth,0,5)},Enum.EasingStyle.Exponential,
-Enum.EasingDirection.Out):Play()local M=af.ThemeModule:SetThemeTag(A,'ImageColor3','BackgroundTransparent')af.
-TweenModule:Tween(A,0.13,{ImageColor3=M.Color,ImageTransparency=M.Transparency}):Play()end end)end do if w then local L,
-M,N,O:number,P:number=false,false af:AddSignal(w.MouseEnter,function()M=true if not L then local Q=af.ThemeModule:
-SetThemeTag(v,'ImageColor3','IndicatorHover')af.TweenModule:Tween(v,0.13,{ImageColor3=Q.Color,ImageTransparency=Q.
-Transparency}):Play()end end)af:AddSignal(w.InputEnded,function(Q:InputObject)if not af:IsInputMove(Q)then return end M=
-false if not L then local R=af.ThemeModule:SetThemeTag(v,'ImageColor3','IndicatorHidden')af.TweenModule:Tween(v,0.22,{
-ImageColor3=R.Color,ImageTransparency=R.Transparency}):Play()end end)af:AddSignal(w.InputBegan,function(Q:InputObject)if
-af:IsInputClick(Q)and not af:IsInputExist(Q)and not N then L=true N=af:AddInput(Q)O=af.Services.UserInputService.
-MouseEnabled and af.Services.UserInputService:GetMouseLocation().X or Q.Position.X P=g.SidebarWidth local R=af.
-ThemeModule:SetThemeTag(v,'ImageColor3','Indicator')af.TweenModule:Tween(v,0.16,{ImageColor3=R.Color,ImageTransparency=R
+AddSignal(s.Content.Right:GetPropertyChangedSignal'AbsoluteSize',H)af:AddSignal(s.Content:GetPropertyChangedSignal
+'AbsoluteSize',H)H()af:AddSignal(C:GetPropertyChangedSignal'AbsoluteSize',I)I()local J,K,L,M=false,false,false,false
+local N,O=af.DragModule:New(n,{G.Drag.Hitbox,s},function(N:Instance)L=false if N==G.Drag.Hitbox then J=true end end,
+function(N:Instance)if N==G.Drag.Hitbox then J=false if K then return end local O=af.ThemeModule:SetThemeTag(E,
+'ImageColor3','Indicator')af.TweenModule:Tween(E,0.22,{ImageColor3=O.Color,ImageTransparency=O.Transparency}):Play()end
+end,function(N:Instance)L=true end,true),am:Init{Holder=G.Drag.Indicator.Buttons,Window=g}do af:AddSignal(G.Drag.Hitbox.
+InputBegan,function(P:InputObject)if af:IsInputMove(P)then K=true if not J and not M then local Q=af.ThemeModule:
+SetThemeTag(E,'ImageColor3','IndicatorHold')af.TweenModule:Tween(E,0.13,{ImageColor3=Q.Color,ImageTransparency=Q.
+Transparency}):Play()end end end)af:AddSignal(G.Drag.Hitbox.InputEnded,function(P:InputObject)if af:IsInputMove(P)then K
+=false if not J then local Q=af.ThemeModule:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:Tween(E,0.22,{
+ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end end)af:AddSignal(G.Drag.Hitbox.MouseButton1Click,
+function()if not L and not M then M=true N:Disable()O.Enabled=true O:Show()G.Drag.Hitbox.Visible=false af.TweenModule:
+Tween(G.Drag.Indicator,0.56,{Size=UDim2.new(0,(G.Drag.Indicator.Buttons.UIListLayout.AbsoluteContentSize.X/af.UIScale)+(
+g.Padding*2),0,O.Size+(g.Padding*2))},Enum.EasingStyle.Exponential,Enum.EasingDirection.Out):Play()local P=af.
+ThemeModule:SetThemeTag(F,'ImageColor3','BottomBar')af.TweenModule:Tween(F,0.28,{ImageColor3=P.Color,ImageTransparency=P
+.Transparency}):Play()local Q=af.ThemeModule:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:Tween(E,0.22,{
+ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end)af:AddSignal(af.Services.UserInputService.
+InputEnded,function(P:InputObject)if M and af:IsInputClick(P)and not(af:IsPointInFrame(af:GetCursor(P),G.Drag.Indicator.
+Buttons)or af:IsPointInFrame(af:GetCursor(P),G.Drag))then M=false N:Enable()O.Enabled=false O:Hide()G.Drag.Hitbox.
+Visible=true af.TweenModule:Tween(G.Drag.Indicator,0.5,{Size=UDim2.new(0,g.DragWidth,0,5)},Enum.EasingStyle.Exponential,
+Enum.EasingDirection.Out):Play()local Q=af.ThemeModule:SetThemeTag(F,'ImageColor3','BackgroundTransparent')af.
+TweenModule:Tween(F,0.13,{ImageColor3=Q.Color,ImageTransparency=Q.Transparency}):Play()end end)end do if A then local P,
+Q,R,S:number,T:number=false,false af:AddSignal(A.MouseEnter,function()Q=true if not P then local U=af.ThemeModule:
+SetThemeTag(z,'ImageColor3','IndicatorHover')af.TweenModule:Tween(z,0.13,{ImageColor3=U.Color,ImageTransparency=U.
+Transparency}):Play()end end)af:AddSignal(A.InputEnded,function(U:InputObject)if not af:IsInputMove(U)then return end Q=
+false if not P then local V=af.ThemeModule:SetThemeTag(z,'ImageColor3','IndicatorHidden')af.TweenModule:Tween(z,0.22,{
+ImageColor3=V.Color,ImageTransparency=V.Transparency}):Play()end end)af:AddSignal(A.InputBegan,function(U:InputObject)if
+af:IsInputClick(U)and not af:IsInputExist(U)and not R then P=true R=af:AddInput(U)S=af.Services.UserInputService.
+MouseEnabled and af.Services.UserInputService:GetMouseLocation().X or U.Position.X T=g.SidebarWidth local V=af.
+ThemeModule:SetThemeTag(z,'ImageColor3','Indicator')af.TweenModule:Tween(z,0.16,{ImageColor3=V.Color,ImageTransparency=V
 .Transparency,Size=UDim2.new(0,4,0,64*af.GlobalScale)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end end)af
-:AddSignal(af.Services.UserInputService.InputEnded,function(Q:InputObject)if af:IsInputClick(Q)and af:IsInputExist(Q)and
-af:CompareInputs(N,Q)then if not L then return end L=false N=af:RemoveInput(Q)local R=af.ThemeModule:SetThemeTag(v,
-'ImageColor3','IndicatorHidden')if M then R=af.ThemeModule:SetThemeTag(v,'ImageColor3','IndicatorHover')end af.
-TweenModule:Tween(v,0.22,{ImageColor3=R.Color,ImageTransparency=R.Transparency,Size=UDim2.new(0,4,0,56*af.GlobalScale)},
+:AddSignal(af.Services.UserInputService.InputEnded,function(U:InputObject)if af:IsInputClick(U)and af:IsInputExist(U)and
+af:CompareInputs(R,U)then if not P then return end P=false R=af:RemoveInput(U)local V=af.ThemeModule:SetThemeTag(z,
+'ImageColor3','IndicatorHidden')if Q then V=af.ThemeModule:SetThemeTag(z,'ImageColor3','IndicatorHover')end af.
+TweenModule:Tween(z,0.22,{ImageColor3=V.Color,ImageTransparency=V.Transparency,Size=UDim2.new(0,4,0,56*af.GlobalScale)},
 Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end end)af:AddSignal(af.Services.UserInputService.InputChanged,
-function(Q:InputObject)if af:IsInputMove(Q)and af:IsInputExist(Q)and af:CompareInputs(N,Q)then if not L then return end
-local R=af.Services.UserInputService.MouseEnabled and af.Services.UserInputService:GetMouseLocation().X or Q.Position.X
-local S=math.clamp(math.round(P+(R-O)/af.UIScale),140,300)if S==g.SidebarWidth then return end g.SidebarWidth=S af.
-TweenModule:Tween(x.Content.Sidebar,0.18,{Size=UDim2.new(0,S,1,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):
-Play()af.TweenModule:Tween(x.Content.PanelHolder,0.18,{Size=UDim2.new(1,-S+g.Padding,1,0)},Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out):Play()end end)end end do local L,M,N,O,P,Q,R,S=false,false,0,os.clock(),0 af:AddSignal(C.Resize.
-MouseEnter,function()M=true if not L then local T=af.ThemeModule:SetThemeTag(C.Resize.Indicator,'ImageColor3',
-'IndicatorHold')af.TweenModule:Tween(C.Resize.Indicator,0.13,{ImageColor3=T.Color,ImageTransparency=T.Transparency}):
-Play()end end)af:AddSignal(C.Resize.InputEnded,function(T:InputObject)if not af:IsInputMove(T)then return end M=false if
-not L then local U=af.ThemeModule:SetThemeTag(C.Resize.Indicator,'ImageColor3','Indicator')af.TweenModule:Tween(C.Resize
-.Indicator,0.22,{ImageColor3=U.Color,ImageTransparency=U.Transparency}):Play()end end)af:AddSignal(C.Resize.InputBegan,
-function(T:InputObject)if af:IsInputClick(T)and not af:IsInputExist(T)and not S then L=true S=af:AddInput(T)Q=af:
-GetCursor(T)R=g.Size N=af:GetCursor(T).X O=os.clock()P=0 end end)af:AddSignal(af.Services.UserInputService.InputEnded,
-function(T:InputObject)if af:IsInputClick(T)and af:IsInputExist(T)and af:CompareInputs(S,T)then if not L then return end
-L=false S=af:RemoveInput(T)local U=af.ThemeModule:SetThemeTag(C.Resize.Indicator,'ImageColor3','Indicator')if M then U=
-af.ThemeModule:SetThemeTag(C.Resize.Indicator,'ImageColor3','IndicatorHold')end af.TweenModule:Tween(C.Resize.Indicator,
-0.22,{ImageColor3=U.Color,ImageTransparency=U.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end
-end)af:AddSignal(af.Services.UserInputService.InputChanged,function(T:InputObject)if af:IsInputMove(T)and af:
-IsInputExist(T)and af:CompareInputs(S,T)then if not S then return end local U,V,W,X=math.clamp(math.round(R.X+(af:
-GetCursor(T).X-Q.X)/af.UIScale),g.MinSize.X,g.MaxSize.X),math.clamp(math.round(R.Y+(af:GetCursor(T).Y-Q.Y)/af.UIScale),g
-.MinSize.Y,g.MaxSize.Y),af:GetCursor(T).X,os.clock()local Y=math.max(X-O,4.166666666666667E-3)local Z=math.abs(W-N)/Y P=
-P+(Z-P)*0.35 N=W O=X local _=math.clamp(P/2000,0,1)local ao=(0.3-(0.25)*_)j=ao af.TweenModule:Tween(x,ao,{Size=UDim2.
-fromOffset(U,V)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()g.Size=Vector2.new(U,V)end end)end function g.
-Open(ao)if ao.ShowingSomething then return end ao.Opened=true h=true n.Visible=true af.TweenModule:Tween(p,0.18,{
-GroupTransparency=0}):Play()af.TweenModule:Tween(n.Blur.UIBlur,0.3,{Transparency=0}):Play()local L=af.ThemeModule:
-SetThemeTag(z,'ImageColor3','Indicator')af.TweenModule:Tween(z,0.32,{ImageColor3=L.Color,ImageTransparency=L.
-Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()af.TweenModule:Tween(C.Drag.Indicator,0.32,{Size=
-UDim2.new(0,g.DragWidth,0,5)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local M=af.ThemeModule:SetThemeTag(
-C.Resize.Indicator,'ImageColor3','Indicator')af.TweenModule:Tween(C.Resize.Indicator,0.32,{ImageColor3=M.Color,
-ImageTransparency=M.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local N=af.ThemeModule:
-SetThemeTag(l.Shadow,'Color','Shadow')af.TweenModule:Tween(l.Shadow,0.18,{Color=N.Color,Transparency=N.Transparency}):
-Play()task.delay(0.18,function()if g.Opened then q.Parent=o task.wait(0.1)h=false end end)end function g.Close(ao,L)if
-ao.ShowingSomething then return end ao.Opened=false I=false K.Enabled=false K:Hide()C.Drag.Indicator.Buttons.Active=
-false C.Drag.Hitbox.Visible=true af.TweenModule:Tween(p,0.18,{GroupTransparency=1}):Play()q.Parent=p af.TweenModule:
-Tween(n.Blur.UIBlur,0.3,{Transparency=1}):Play()local M=af.ThemeModule:SetThemeTag(z,'ImageColor3','IndicatorHidden')af.
-TweenModule:Tween(z,0.37,{ImageColor3=M.Color,ImageTransparency=M.Transparency},Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out):Play()af.TweenModule:Tween(C.Drag.Indicator,0.32,{Size=UDim2.new(0,g.DragWidth-32,0,5)},Enum.
-EasingStyle.Quint,Enum.EasingDirection.Out):Play()local N=af.ThemeModule:SetThemeTag(A,'ImageColor3',
-'BackgroundTransparent')af.TweenModule:Tween(A,0.13,{ImageColor3=N.Color,ImageTransparency=N.Transparency}):Play()local
-O=af.ThemeModule:SetThemeTag(C.Resize.Indicator,'ImageColor3','IndicatorHidden')af.TweenModule:Tween(C.Resize.Indicator,
-0.37,{ImageColor3=O.Color,ImageTransparency=O.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local
-P=af.ThemeModule:SetThemeTag(l.Shadow,'Color','ShadowHidden')af.TweenModule:Tween(l.Shadow,0.18,{Color=P.Color,
-Transparency=P.Transparency}):Play()task.delay(0.18,function()if not g.Opened then n.Visible=false if L then n:Destroy()
-k:Hide(true)end end end)end function g.Destroy(ao)ao:Close(true)end function g.ShowSomething(ao)if ao.Opened then ao.
-ShowingSomething=true m.Active=true m.Visible=true af.TweenModule:Tween(p,0.18,{GroupTransparency=0.75},Enum.EasingStyle
-.Exponential,Enum.EasingDirection.Out):Play()q.Parent=p end end function g.HideSomething(ao)if ao.Opened then ao.
-ShowingSomething=false m.Active=false af.TweenModule:Tween(p,0.18,{GroupTransparency=0},Enum.EasingStyle.Exponential,
+function(U:InputObject)if af:IsInputMove(U)and af:IsInputExist(U)and af:CompareInputs(R,U)then if not P then return end
+local V=af.Services.UserInputService.MouseEnabled and af.Services.UserInputService:GetMouseLocation().X or U.Position.X
+local W=math.clamp(math.round(T+(V-S)/af.UIScale),140,300)if W==g.SidebarWidth then return end g.SidebarWidth=W af.
+TweenModule:Tween(C.Content.Sidebar,0.18,{Size=UDim2.new(0,W,1,0)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):
+Play()af.TweenModule:Tween(C.Content.PanelHolder,0.18,{Size=UDim2.new(1,-W+g.Padding,1,0)},Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out):Play()end end)end end do local P,Q,R,S,T,U,V,W=false,false,0,os.clock(),0 af:AddSignal(G.Resize.
+MouseEnter,function()Q=true if not P then local X=af.ThemeModule:SetThemeTag(G.Resize.Indicator,'ImageColor3',
+'IndicatorHold')af.TweenModule:Tween(G.Resize.Indicator,0.13,{ImageColor3=X.Color,ImageTransparency=X.Transparency}):
+Play()end end)af:AddSignal(G.Resize.InputEnded,function(X:InputObject)if not af:IsInputMove(X)then return end Q=false if
+not P then local Y=af.ThemeModule:SetThemeTag(G.Resize.Indicator,'ImageColor3','Indicator')af.TweenModule:Tween(G.Resize
+.Indicator,0.22,{ImageColor3=Y.Color,ImageTransparency=Y.Transparency}):Play()end end)af:AddSignal(G.Resize.InputBegan,
+function(X:InputObject)if af:IsInputClick(X)and not af:IsInputExist(X)and not W then P=true W=af:AddInput(X)U=af:
+GetCursor(X)V=g.Size R=af:GetCursor(X).X S=os.clock()T=0 end end)af:AddSignal(af.Services.UserInputService.InputEnded,
+function(X:InputObject)if af:IsInputClick(X)and af:IsInputExist(X)and af:CompareInputs(W,X)then if not P then return end
+P=false W=af:RemoveInput(X)local Y=af.ThemeModule:SetThemeTag(G.Resize.Indicator,'ImageColor3','Indicator')if Q then Y=
+af.ThemeModule:SetThemeTag(G.Resize.Indicator,'ImageColor3','IndicatorHold')end af.TweenModule:Tween(G.Resize.Indicator,
+0.22,{ImageColor3=Y.Color,ImageTransparency=Y.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()end
+end)af:AddSignal(af.Services.UserInputService.InputChanged,function(X:InputObject)if af:IsInputMove(X)and af:
+IsInputExist(X)and af:CompareInputs(W,X)then if not W then return end local Y,Z,_,ao=math.clamp(math.round(V.X+(af:
+GetCursor(X).X-U.X)/af.UIScale),g.MinSize.X,g.MaxSize.X),math.clamp(math.round(V.Y+(af:GetCursor(X).Y-U.Y)/af.UIScale),g
+.MinSize.Y,g.MaxSize.Y),af:GetCursor(X).X,os.clock()local ap=math.max(ao-S,4.166666666666667E-3)local aq=math.abs(_-R)/
+ap T=T+(aq-T)*0.35 R=_ S=ao local ar=math.clamp(T/2000,0,1)local as=(0.3-(0.25)*ar)j=as af.TweenModule:Tween(C,as,{Size=
+UDim2.fromOffset(Y,Z)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()g.Size=Vector2.new(Y,Z)end end)end
+function g.Open(ao)if ao.ShowingSomething then return end ao.Opened=true h=true n.Visible=true af.TweenModule:Tween(p,
+0.18,{GroupTransparency=0}):Play()af.TweenModule:Tween(n.Blur.UIBlur,0.3,{Transparency=0}):Play()local ap=af.ThemeModule
+:SetThemeTag(E,'ImageColor3','Indicator')af.TweenModule:Tween(E,0.32,{ImageColor3=ap.Color,ImageTransparency=ap.
+Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()af.TweenModule:Tween(G.Drag.Indicator,0.32,{Size=
+UDim2.new(0,g.DragWidth,0,5)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local aq=af.ThemeModule:
+SetThemeTag(G.Resize.Indicator,'ImageColor3','Indicator')af.TweenModule:Tween(G.Resize.Indicator,0.32,{ImageColor3=aq.
+Color,ImageTransparency=aq.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()local ar=af.ThemeModule:
+SetThemeTag(l.Shadow,'Color','Shadow')af.TweenModule:Tween(l.Shadow,0.18,{Color=ar.Color,Transparency=ar.Transparency}):
+Play()task.delay(0.18,function()if g.Opened then q.Parent=o task.wait(0.1)h=false end end)end function g.Close(ao,ap)if
+ao.ShowingSomething then return end ao.Opened=false M=false O.Enabled=false O:Hide()G.Drag.Indicator.Buttons.Active=
+false G.Drag.Hitbox.Visible=true af.TweenModule:Tween(p,0.18,{GroupTransparency=1}):Play()q.Parent=p af.TweenModule:
+Tween(n.Blur.UIBlur,0.3,{Transparency=1}):Play()local aq=af.ThemeModule:SetThemeTag(E,'ImageColor3','IndicatorHidden')af
+.TweenModule:Tween(E,0.37,{ImageColor3=aq.Color,ImageTransparency=aq.Transparency},Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out):Play()af.TweenModule:Tween(G.Drag.Indicator,0.32,{Size=UDim2.new(0,g.DragWidth-32,0,5)},Enum.
+EasingStyle.Quint,Enum.EasingDirection.Out):Play()local ar=af.ThemeModule:SetThemeTag(F,'ImageColor3',
+'BackgroundTransparent')af.TweenModule:Tween(F,0.13,{ImageColor3=ar.Color,ImageTransparency=ar.Transparency}):Play()
+local as=af.ThemeModule:SetThemeTag(G.Resize.Indicator,'ImageColor3','IndicatorHidden')af.TweenModule:Tween(G.Resize.
+Indicator,0.37,{ImageColor3=as.Color,ImageTransparency=as.Transparency},Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
+:Play()local P=af.ThemeModule:SetThemeTag(l.Shadow,'Color','ShadowHidden')af.TweenModule:Tween(l.Shadow,0.18,{Color=P.
+Color,Transparency=P.Transparency}):Play()task.delay(0.18,function()if not g.Opened then n.Visible=false if ap then n:
+Destroy()k:Hide(true)end end end)end function g.Destroy(ao)ao:Close(true)end function g.ShowSomething(ao)if ao.Opened
+then ao.ShowingSomething=true m.Active=true m.Visible=true af.TweenModule:Tween(p,0.18,{GroupTransparency=0.75},Enum.
+EasingStyle.Exponential,Enum.EasingDirection.Out):Play()q.Parent=p end end function g.HideSomething(ao)if ao.Opened then
+ao.ShowingSomething=false m.Active=false af.TweenModule:Tween(p,0.18,{GroupTransparency=0},Enum.EasingStyle.Exponential,
 Enum.EasingDirection.Out):Play()task.delay(0.18,function()if not ao.ShowingSomething then q.Parent=o m.Visible=false end
-end)end end local ao=ah:Init()function g.Tab(L,M)M.Window=L M.Library=f M.Parent=x.Content.Sidebar.TabsHolder.Scroll M.
-ContentParent=x.Content.PanelHolder.Panel M.IgnoreFrames={s,u}return ao:New(M)end function g.Tag(L,M)M.Parent=s.Content.
-Left M.Window=L return al:New(M)end function g.Dialog(L,M)local N:ae.DialogType={Index=af:GenerateGUID(),Title=M.Title
-or'Dialog',Icon=M.Icon,Content=M.Content,Actions=M.Actions or{},ActionsDirection=M.ActionsDirection or'Horizontal',
-IconColor=M.IconColor or'StretchButtonIcon',Width=M.Width or math.round(150*af.GlobalScale),Padding=math.round(9*af.
-GlobalScale),Opened=false,Close=nil,Open=nil}local O=ai:New{Size=Vector2.new(N.Width,0),Parent=m,Window=g,DefaultScale=
-1.28}O.HolderFrame.AnchorPoint=Vector2.new(0.5,0.5)O.HolderFrame.Position=UDim2.new(0.5,0,0.5,0)O.HolderFrame.
-AutomaticSize='Y'O.ModalFrame.AutomaticSize='Y'af:New('UIListLayout',{Parent=O.ModalFrame,FillDirection='Vertical',
-Padding=UDim.new(0,-N.Padding/2)})local P=N.Icon and af.IconsModule:GetImage{Icon=N.Icon,IconSize=math.round(12*af.
-GlobalScale),IconTheme=N.IconColor}or nil local Q,R=af:New('TextLabel',{Size=UDim2.new(1,P and(-math.round(12*af.
-GlobalScale)-(N.Padding/2))or 0,0,0),Text=N.Title,AutomaticSize='Y',TextSize=16,FontFace=af:SetFont'SemiBold',ThemeTag={
-TextColor3='DialogTitle'},BackgroundTransparency=1,TextXAlignment='Left',Name='Title',TextWrapped=true}),N.Content and
-af:New('TextLabel',{Size=UDim2.new(1,0,0,0),Text=N.Content,AutomaticSize='Y',TextSize=15,FontFace=af:SetFont'Regular',
-ThemeTag={TextColor3='DialogContent'},BackgroundTransparency=1,TextXAlignment='Left',Name='Content',TextWrapped=true})or
-nil local S,T=af:New('Frame',{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1,AutomaticSize='Y',Parent=O.ModalFrame,
-Name='Body'},{af:New('UIPadding',{PaddingTop=UDim.new(0,N.Padding),PaddingLeft=UDim.new(0,N.Padding),PaddingRight=UDim.
-new(0,N.Padding),PaddingBottom=UDim.new(0,N.Padding)}),af:New('UIListLayout',{FillDirection='Vertical',Padding=UDim.new(
-0,5)}),af:New('Frame',{Size=UDim2.new(1,0,0,0),AutomaticSize='Y',BackgroundTransparency=1},{P,Q,af:New('UIListLayout',{
-FillDirection='Horizontal',Padding=UDim.new(0,N.Padding/2),VerticalAlignment='Center'})}),R}),af:New('Frame',{Size=UDim2
-.new(1,0,0,i),AutomaticSize='Y',BackgroundTransparency=1,Parent=O.ModalFrame,Name='Buttons'},{af:New('UIListLayout',{
-FillDirection=N.ActionsDirection,HorizontalFlex='Fill',Padding=UDim.new(0,N.Padding/2)}),af:New('UIPadding',{PaddingTop=
-UDim.new(0,math.round(6*af.GlobalScale)),PaddingLeft=UDim.new(0,math.round(6*af.GlobalScale)),PaddingRight=UDim.new(0,
-math.round(6*af.GlobalScale)),PaddingBottom=UDim.new(0,math.round(6*af.GlobalScale))})})local function U()for V,W in
-next,T:GetChildren()do if not table.find({'UIListLayout','UIPadding'},W.ClassName)then W:Destroy()end end for V,W in
-next,N.Actions do W.Parent=T W.Window=g W.AccentColor=W.AccentColor or'Button'W.FullWidth=true W.Radius=g.Radius-math.
-round(3*af.GlobalScale)local X=W.OnClick if X then W.OnClick=function()X(N)end end local Y=aj:New(W)Y.ButtonFrame.Size=
-UDim2.new(1,0,0,i-(math.round(6*af.GlobalScale)*2))Y.HolderFrame.Size=UDim2.new(1,0,0,i-(math.round(6*af.GlobalScale)*2)
-)Y.ButtonFrame.Highlight.TextLabel.TextSize=math.round(10*af.GlobalScale)end end U()function N.Open(V)task.spawn(
-function()repeat task.wait()until not h N.Opened=true g.ActiveDialogs[N.Index]=N g:ShowSomething()O:Open()end)return V
-end function N.Close(V)N.Opened=false g.ActiveDialogs[V.Index]=nil if next(g.ActiveDialogs)==nil then g:HideSomething()
-end O:Close()return V end return N end function g.AdvancedDialog(L,M)M.Window=g M.Config=g.Config M.Library=f return b:
-New(M)end function g.BottomButton(L,M)M.Self=K return K:New(M)end function g.SetTitle(L,M:string)L.Title=M if r then r.
-Text=M end end local L=setmetatable({},{__index=function(L,M:string)return g[M]end,__newindex=function(L,M:string,N:any)
-if M=='Title'and typeof(N)=='string'then g:SetTitle(N)else g[M]=N end for O,P in next,g.OnValueChangeFuncs or{}do task.
-spawn(function()local Q,R=pcall(function(...)return P(M,N)end)end)end end,__iter=function()return next,g end})local M=an
-:Init({},L,f)L:BottomButton{Title='Destroy',Icon='lucide:x',OnClick=function()J:Enable()L:HideSomething()L:Destroy()end}
-L:BottomButton{Title='Minimize',Icon='lucide:minus',OnClick=function()J:Enable()L:HideSomething()L:Close()end}L:
-BottomButton{Title='Settings',Icon='lucide:cog',OnClick=function()M:Open()end}return L end return ag end)()end,[62]=
+end)end end local ao=ah:Init()function g.Tab(ap,aq)aq.Window=ap aq.Library=f aq.Parent=C.Content.Sidebar.TabsHolder.
+Scroll aq.ContentParent=C.Content.PanelHolder.Panel aq.IgnoreFrames={s,u}return ao:New(aq)end function g.Tag(ap,aq)aq.
+Parent=s.Content.Left aq.Window=ap return al:New(aq)end function g.Dialog(ap,aq)local ar:ae.DialogType={Index=af:
+GenerateGUID(),Title=aq.Title or'Dialog',Icon=aq.Icon,Content=aq.Content,Actions=aq.Actions or{},ActionsDirection=aq.
+ActionsDirection or'Horizontal',IconColor=aq.IconColor or'StretchButtonIcon',Width=aq.Width or math.round(150*af.
+GlobalScale),Padding=math.round(9*af.GlobalScale),Opened=false,Close=nil,Open=nil}local as=ai:New{Size=Vector2.new(ar.
+Width,0),Parent=m,Window=g,DefaultScale=1.28}as.HolderFrame.AnchorPoint=Vector2.new(0.5,0.5)as.HolderFrame.Position=
+UDim2.new(0.5,0,0.5,0)as.HolderFrame.AutomaticSize='Y'as.ModalFrame.AutomaticSize='Y'af:New('UIListLayout',{Parent=as.
+ModalFrame,FillDirection='Vertical',Padding=UDim.new(0,-ar.Padding/2)})local P=ar.Icon and af.IconsModule:GetImage{Icon=
+ar.Icon,IconSize=math.round(12*af.GlobalScale),IconTheme=ar.IconColor}or nil local Q,R=af:New('TextLabel',{Size=UDim2.
+new(1,P and(-math.round(12*af.GlobalScale)-(ar.Padding/2))or 0,0,0),Text=ar.Title,AutomaticSize='Y',TextSize=16,FontFace
+=af:SetFont'SemiBold',ThemeTag={TextColor3='DialogTitle'},BackgroundTransparency=1,TextXAlignment='Left',Name='Title',
+TextWrapped=true}),ar.Content and af:New('TextLabel',{Size=UDim2.new(1,0,0,0),Text=ar.Content,AutomaticSize='Y',TextSize
+=15,FontFace=af:SetFont'Regular',ThemeTag={TextColor3='DialogContent'},BackgroundTransparency=1,TextXAlignment='Left',
+Name='Content',TextWrapped=true})or nil local S,T=af:New('Frame',{Size=UDim2.new(1,0,0,0),BackgroundTransparency=1,
+AutomaticSize='Y',Parent=as.ModalFrame,Name='Body'},{af:New('UIPadding',{PaddingTop=UDim.new(0,ar.Padding),PaddingLeft=
+UDim.new(0,ar.Padding),PaddingRight=UDim.new(0,ar.Padding),PaddingBottom=UDim.new(0,ar.Padding)}),af:New('UIListLayout',
+{FillDirection='Vertical',Padding=UDim.new(0,5)}),af:New('Frame',{Size=UDim2.new(1,0,0,0),AutomaticSize='Y',
+BackgroundTransparency=1},{P,Q,af:New('UIListLayout',{FillDirection='Horizontal',Padding=UDim.new(0,ar.Padding/2),
+VerticalAlignment='Center'})}),R}),af:New('Frame',{Size=UDim2.new(1,0,0,i),AutomaticSize='Y',BackgroundTransparency=1,
+Parent=as.ModalFrame,Name='Buttons'},{af:New('UIListLayout',{FillDirection=ar.ActionsDirection,HorizontalFlex='Fill',
+Padding=UDim.new(0,ar.Padding/2)}),af:New('UIPadding',{PaddingTop=UDim.new(0,math.round(6*af.GlobalScale)),PaddingLeft=
+UDim.new(0,math.round(6*af.GlobalScale)),PaddingRight=UDim.new(0,math.round(6*af.GlobalScale)),PaddingBottom=UDim.new(0,
+math.round(6*af.GlobalScale))})})local function U()for V,W in next,T:GetChildren()do if not table.find({'UIListLayout',
+'UIPadding'},W.ClassName)then W:Destroy()end end for V,W in next,ar.Actions do W.Parent=T W.Window=g W.AccentColor=W.
+AccentColor or'Button'W.FullWidth=true W.Radius=g.Radius-math.round(3*af.GlobalScale)local X=W.OnClick if X then W.
+OnClick=function()X(ar)end end local Y=aj:New(W)Y.ButtonFrame.Size=UDim2.new(1,0,0,i-(math.round(6*af.GlobalScale)*2))Y.
+HolderFrame.Size=UDim2.new(1,0,0,i-(math.round(6*af.GlobalScale)*2))Y.ButtonFrame.Highlight.TextLabel.TextSize=math.
+round(10*af.GlobalScale)end end U()function ar.Open(V)task.spawn(function()repeat task.wait()until not h ar.Opened=true
+g.ActiveDialogs[ar.Index]=ar g:ShowSomething()as:Open()end)return V end function ar.Close(V)ar.Opened=false g.
+ActiveDialogs[V.Index]=nil if next(g.ActiveDialogs)==nil then g:HideSomething()end as:Close()return V end return ar end
+function g.AdvancedDialog(ap,aq)aq.Window=g aq.Config=g.Config aq.Library=f return b:New(aq)end function g.BottomButton(
+ap,aq)aq.Self=O return O:New(aq)end function g.SetTitle(ap,aq:string)ap.Title=aq if r then r.Text=aq end end local ap=
+setmetatable({},{__index=function(ap,aq:string)return g[aq]end,__newindex=function(ap,aq:string,ar:any)if aq=='Title'and
+typeof(ar)=='string'then g:SetTitle(ar)else g[aq]=ar end for as,P in next,g.OnValueChangeFuncs or{}do task.spawn(
+function()local Q,R=pcall(function(...)return P(aq,ar)end)end)end end,__iter=function()return next,g end})local aq=an:
+Init({},ap,f)ap:BottomButton{Title='Destroy',Icon='lucide:x',OnClick=function()N:Enable()ap:HideSomething()ap:Destroy()
+end}ap:BottomButton{Title='Minimize',Icon='lucide:minus',OnClick=function()N:Enable()ap:HideSomething()ap:Close()end}ap:
+BottomButton{Title='Settings',Icon='lucide:cog',OnClick=function()aq:Open()end}return ap end return ag end)()end,[62]=
 function()local aa,ab,ac=a(62)local ad return(function(...)local ae=(cloneref or clonereference or function(ae)return ae
 end)local af,ag,ah=ae(game:GetService'RunService'),ae(game:GetService'HttpService'),ae(game:GetService
 'ReplicatedStorage')local function ai()return request and true or false end local function aj(ak)if ai()then return game
@@ -1957,54 +1973,55 @@ craft=ai()and ak(aj[[https://raw.githubusercontent.com/Footagesus/Icons/refs/hea
 sfsymbols=ai()and ak(aj[[https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/sfsymbols/dist/Icons.lua]])(
 )or ac'./sfsymbols/dist/Icons',gravity=ai()and ak(aj
 [[https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/gravity/dist/Icons.lua]])()or ac
-'./gravity/dist/Icons'}}local function am(an)if type(an)=='string'then local ao=an:find':'if ao then local b,c=an:sub(1,
-ao-1),an:sub(ao+1)return b,c end end return nil,an end function al.AddIcons(an,ao)if type(an)~='string'or type(ao)~=
+'./gravity/dist/Icons'}}local function am(an)if type(an)=='string'then local ao=an:find':'if ao then local ap,aq=an:sub(
+1,ao-1),an:sub(ao+1)return ap,aq end end return nil,an end function al.AddIcons(an,ao)if type(an)~='string'or type(ao)~=
 'table'then error'AddIcons: packName must be string, iconsData must be table'return end if not al.Icons[an]then al.Icons
-[an]={Icons={},Spritesheets={}}end for b,c in pairs(ao)do if type(c)=='number'or(type(c)=='string'and c:match
-'^rbxassetid://')then local d=c if type(c)=='number'then d='rbxassetid://'..tostring(c)end al.Icons[an].Icons[b]={Image=
-d,ImageRectSize=Vector2.new(0,0),ImageRectPosition=Vector2.new(0,0),Parts=nil}al.Icons[an].Spritesheets[d]=d elseif
-type(c)=='table'then if c.Image and c.ImageRectSize and c.ImageRectPosition then local d=c.Image if type(d)=='number'
-then d='rbxassetid://'..tostring(d)end al.Icons[an].Icons[b]={Image=d,ImageRectSize=c.ImageRectSize,ImageRectPosition=c.
-ImageRectPosition,Parts=c.Parts}if not al.Icons[an].Spritesheets[d]then al.Icons[an].Spritesheets[d]=d end else warn(
-"AddIcons: Invalid spritesheet data format for icon '"..b.."'")end else warn(
-"AddIcons: Unsupported data type for icon '"..b.."': "..type(c))end end end function al.SetIconsType(an)al.IconsType=an
-end function al.Init(an,ao)al.New=an al.IconThemeTag=ao return al end function al.Icon(an,ao,b)b=b~=false local c,d=am(
-an)local e,f=c or ao or al.IconsType,d local g=al.Icons[e]if g and g.Icons and g.Icons[f]then return{g.Spritesheets[
-tostring(g.Icons[f].Image)],g.Icons[f]}elseif g and g[f]and string.find(g[f],'rbxassetid://')then return b and{g[f],{
-ImageRectSize=Vector2.new(0,0),ImageRectPosition=Vector2.new(0,0)}}or g[f]end return nil end function al.GetIcon(an,ao)
-return al.Icon(an,ao,false)end function al.Icon2(an,ao,b)return al.Icon(an,ao,true)end function al.Image(an)local ao,b={
-Icon=an.Icon or nil,Type=an.Type,Colors=an.Colors or{(al.IconThemeTag or Color3.new(1,1,1)),Color3.new(1,1,1)},Size=an.
-Size or UDim2.new(0,24,0,24),IconFrame=nil},{}for c,d in next,ao.Colors do b[c]={ThemeTag=typeof(d)=='string'and d,Color
-=typeof(d)=='Color3'and d}end local c=al.Icon2(ao.Icon,ao.Type)local d=typeof(c)=='string'and string.find(c,
-'rbxassetid://')if al.New then local e=al.New local f=e('ImageLabel',{Size=ao.Size,BackgroundTransparency=1,ImageColor3=
-b[1].Color or nil,ThemeTag=b[1].ThemeTag and{ImageColor3=b[1].ThemeTag},Image=d and c or c[1],ImageRectSize=d and nil or
-c[2].ImageRectSize,ImageRectOffset=d and nil or c[2].ImageRectPosition})if not d and c[2].Parts then for g,h in next,c[2
-].Parts do local i=al.Icon(h,ao.Type)local j=e('ImageLabel',{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,
-ImageColor3=b[1+g].Color or nil,ThemeTag=b[1+g].ThemeTag and{ImageColor3=b[1+g].ThemeTag},Image=i[1],ImageRectSize=i[2].
-ImageRectSize,ImageRectOffset=i[2].ImageRectPosition,Parent=f})end end ao.IconFrame=f else local e=Instance.new
-'ImageLabel'e.Size=ao.Size e.BackgroundTransparency=1 e.ImageColor3=b[1].Color e.Image=d and c or c[1]e.ImageRectSize=d
-and nil or c[2].ImageRectSize e.ImageRectOffset=d and nil or c[2].ImageRectPosition if not d and c[2].Parts then for f,g
-in next,c[2].Parts do local h,i=al.Icon(g,ao.Type),Instance.New'ImageLabel'i.Size=UDim2.new(1,0,1,0)i.
-BackgroundTransparency=1 i.ImageColor3=b[1+f].Color i.Image=h[1]i.ImageRectSize=h[2].ImageRectSize i.ImageRectOffset=h[2
-].ImageRectPosition i.Parent=e end end ao.IconFrame=e end return ao end return al end)()end,[63]=function()local aa,ab,
-ac=a(63)local ad return(function(...)local ae,af={lucide=loadstring(game:HttpGetAsync
-[[https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/lucide/dist/Icons.lua]])(),craft=loadstring(game:
-HttpGetAsync[[https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/craft/dist/Icons.lua]])()},{IconsType=
-'lucide'}function af.SetIconsType(ag)af.IconsType=ag end function af.Icon(ag,ah,ai)ai=ai~=false local aj,ak=
-parseIconString(ag)local al,am=aj or ah or af.IconsType,ak local an=af.Icons[al]if an and an.Icons and an.Icons[am]then
-return{an.Spritesheets[tostring(an.Icons[am].Image)],an.Icons[am]}elseif an and an[am]and string.find(an[am],
-'rbxassetid://')then return ai and{an[am],{ImageRectSize=Vector2.new(0,0),ImageRectPosition=Vector2.new(0,0)}}or an[am]
-end return nil end function af.GetIcon(ag,ah)return af.Icon(ag,ah,false)end return af end)()end,[66]=function()local aa,
-ab,ac=a(66)local ad return(function(...)return{Spritesheets={['1']='rbxassetid://70631241282259',['2']=
-'rbxassetid://90196769916139',['3']='rbxassetid://77139486329738',['4']='rbxassetid://116504596652500',['5']=
-'rbxassetid://122943914188262',['6']='rbxassetid://91799809699230',['7']='rbxassetid://98948000058600',['8']=
-'rbxassetid://130202200859762',['9']='rbxassetid://107947096000444',['10']='rbxassetid://74032637954135'},Icons={[
-'2d-axis-stroke']={ImageRectPosition=Vector2.new(0,0),ImageRectSize=Vector2.new(96,96),Image=1},['3d-axis-stroke']={
-ImageRectPosition=Vector2.new(96,0),ImageRectSize=Vector2.new(96,96),Image=1},['Allah-stroke-1']={ImageRectPosition=
-Vector2.new(192,0),ImageRectSize=Vector2.new(96,96),Image=1},['Allah-stroke']={ImageRectPosition=Vector2.new(288,0),
-ImageRectSize=Vector2.new(96,96),Image=1},['accessibility-stroke']={ImageRectPosition=Vector2.new(384,0),ImageRectSize=
-Vector2.new(96,96),Image=1},['add-bottom-stroke']={ImageRectPosition=Vector2.new(480,0),ImageRectSize=Vector2.new(96,96)
-,Image=1},['add-plus-circle-stroke']={ImageRectPosition=Vector2.new(576,0),ImageRectSize=Vector2.new(96,96),Image=1},[
+[an]={Icons={},Spritesheets={}}end for ap,aq in pairs(ao)do if type(aq)=='number'or(type(aq)=='string'and aq:match
+'^rbxassetid://')then local ar=aq if type(aq)=='number'then ar='rbxassetid://'..tostring(aq)end al.Icons[an].Icons[ap]={
+Image=ar,ImageRectSize=Vector2.new(0,0),ImageRectPosition=Vector2.new(0,0),Parts=nil}al.Icons[an].Spritesheets[ar]=ar
+elseif type(aq)=='table'then if aq.Image and aq.ImageRectSize and aq.ImageRectPosition then local ar=aq.Image if type(ar
+)=='number'then ar='rbxassetid://'..tostring(ar)end al.Icons[an].Icons[ap]={Image=ar,ImageRectSize=aq.ImageRectSize,
+ImageRectPosition=aq.ImageRectPosition,Parts=aq.Parts}if not al.Icons[an].Spritesheets[ar]then al.Icons[an].Spritesheets
+[ar]=ar end else warn("AddIcons: Invalid spritesheet data format for icon '"..ap.."'")end else warn(
+"AddIcons: Unsupported data type for icon '"..ap.."': "..type(aq))end end end function al.SetIconsType(an)al.IconsType=
+an end function al.Init(an,ao)al.New=an al.IconThemeTag=ao return al end function al.Icon(an,ao,ap)ap=ap~=false local aq
+,ar=am(an)local as,b=aq or ao or al.IconsType,ar local c=al.Icons[as]if c and c.Icons and c.Icons[b]then return{c.
+Spritesheets[tostring(c.Icons[b].Image)],c.Icons[b]}elseif c and c[b]and string.find(c[b],'rbxassetid://')then return ap
+and{c[b],{ImageRectSize=Vector2.new(0,0),ImageRectPosition=Vector2.new(0,0)}}or c[b]end return nil end function al.
+GetIcon(an,ao)return al.Icon(an,ao,false)end function al.Icon2(an,ao,ap)return al.Icon(an,ao,true)end function al.Image(
+an)local ao,ap={Icon=an.Icon or nil,Type=an.Type,Colors=an.Colors or{(al.IconThemeTag or Color3.new(1,1,1)),Color3.new(1
+,1,1)},Size=an.Size or UDim2.new(0,24,0,24),IconFrame=nil},{}for aq,ar in next,ao.Colors do ap[aq]={ThemeTag=typeof(ar)
+=='string'and ar,Color=typeof(ar)=='Color3'and ar}end local aq=al.Icon2(ao.Icon,ao.Type)local ar=typeof(aq)=='string'and
+string.find(aq,'rbxassetid://')if al.New then local as=al.New local b=as('ImageLabel',{Size=ao.Size,
+BackgroundTransparency=1,ImageColor3=ap[1].Color or nil,ThemeTag=ap[1].ThemeTag and{ImageColor3=ap[1].ThemeTag},Image=ar
+and aq or aq[1],ImageRectSize=ar and nil or aq[2].ImageRectSize,ImageRectOffset=ar and nil or aq[2].ImageRectPosition})
+if not ar and aq[2].Parts then for c,d in next,aq[2].Parts do local e=al.Icon(d,ao.Type)local f=as('ImageLabel',{Size=
+UDim2.new(1,0,1,0),BackgroundTransparency=1,ImageColor3=ap[1+c].Color or nil,ThemeTag=ap[1+c].ThemeTag and{ImageColor3=
+ap[1+c].ThemeTag},Image=e[1],ImageRectSize=e[2].ImageRectSize,ImageRectOffset=e[2].ImageRectPosition,Parent=b})end end
+ao.IconFrame=b else local as=Instance.new'ImageLabel'as.Size=ao.Size as.BackgroundTransparency=1 as.ImageColor3=ap[1].
+Color as.Image=ar and aq or aq[1]as.ImageRectSize=ar and nil or aq[2].ImageRectSize as.ImageRectOffset=ar and nil or aq[
+2].ImageRectPosition if not ar and aq[2].Parts then for b,c in next,aq[2].Parts do local d,e=al.Icon(c,ao.Type),Instance
+.New'ImageLabel'e.Size=UDim2.new(1,0,1,0)e.BackgroundTransparency=1 e.ImageColor3=ap[1+b].Color e.Image=d[1]e.
+ImageRectSize=d[2].ImageRectSize e.ImageRectOffset=d[2].ImageRectPosition e.Parent=as end end ao.IconFrame=as end return
+ao end return al end)()end,[63]=function()local aa,ab,ac=a(63)local ad return(function(...)local ae,af={lucide=
+loadstring(game:HttpGetAsync[[https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/lucide/dist/Icons.lua]]
+)(),craft=loadstring(game:HttpGetAsync
+[[https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/craft/dist/Icons.lua]])()},{IconsType='lucide'}
+function af.SetIconsType(ag)af.IconsType=ag end function af.Icon(ag,ah,ai)ai=ai~=false local aj,ak=parseIconString(ag)
+local al,am=aj or ah or af.IconsType,ak local an=af.Icons[al]if an and an.Icons and an.Icons[am]then return{an.
+Spritesheets[tostring(an.Icons[am].Image)],an.Icons[am]}elseif an and an[am]and string.find(an[am],'rbxassetid://')then
+return ai and{an[am],{ImageRectSize=Vector2.new(0,0),ImageRectPosition=Vector2.new(0,0)}}or an[am]end return nil end
+function af.GetIcon(ag,ah)return af.Icon(ag,ah,false)end return af end)()end,[66]=function()local aa,ab,ac=a(66)local ad
+return(function(...)return{Spritesheets={['1']='rbxassetid://70631241282259',['2']='rbxassetid://90196769916139',['3']=
+'rbxassetid://77139486329738',['4']='rbxassetid://116504596652500',['5']='rbxassetid://122943914188262',['6']=
+'rbxassetid://91799809699230',['7']='rbxassetid://98948000058600',['8']='rbxassetid://130202200859762',['9']=
+'rbxassetid://107947096000444',['10']='rbxassetid://74032637954135'},Icons={['2d-axis-stroke']={ImageRectPosition=
+Vector2.new(0,0),ImageRectSize=Vector2.new(96,96),Image=1},['3d-axis-stroke']={ImageRectPosition=Vector2.new(96,0),
+ImageRectSize=Vector2.new(96,96),Image=1},['Allah-stroke-1']={ImageRectPosition=Vector2.new(192,0),ImageRectSize=Vector2
+.new(96,96),Image=1},['Allah-stroke']={ImageRectPosition=Vector2.new(288,0),ImageRectSize=Vector2.new(96,96),Image=1},[
+'accessibility-stroke']={ImageRectPosition=Vector2.new(384,0),ImageRectSize=Vector2.new(96,96),Image=1},[
+'add-bottom-stroke']={ImageRectPosition=Vector2.new(480,0),ImageRectSize=Vector2.new(96,96),Image=1},[
+'add-plus-circle-stroke']={ImageRectPosition=Vector2.new(576,0),ImageRectSize=Vector2.new(96,96),Image=1},[
 'add-plus-square-stroke']={ImageRectPosition=Vector2.new(672,0),ImageRectSize=Vector2.new(96,96),Image=1},[
 'add-plus-stroke']={ImageRectPosition=Vector2.new(768,0),ImageRectSize=Vector2.new(96,96),Image=1},['add-top-stroke']={
 ImageRectPosition=Vector2.new(864,0),ImageRectSize=Vector2.new(96,96),Image=1},['air-conditionar-ac-off-stroke']={
@@ -3345,29 +3362,30 @@ Vector2.new(0,256),ImageRectSize=Vector2.new(128,128)}}}end)()end,[70]=function(
 function(...)Vector2={}function Vector2.new(ae,af)return{X=ae,Y=af,__vector2=true}end local function ae(af)return af:
 gsub('(%u)',function(ag)return'-'..ag:lower()end):gsub('^-','')end local function af(ag)local ah=0 for ai in pairs(ag)do
 ah=ah+1 if ag[ah]==nil then return false end end return true end local function ag(ah)local ai={}for aj,ak in pairs(ah.
-Icons)do local al,am=ae(aj),{}for an,ao in pairs(ak)do if an=='Parts'and type(ao)=='table'then if af(ao)then local b={}
-for c,d in ipairs(ao)do if type(d)=='string'then b[#b+1]=ae(d)end end am[an]=b else local b={}for c,d in pairs(ao)do if
-type(c)=='string'then b[ae(c)]=d end end am[an]=b end else am[an]=ao end end ai[al]=am end return{Spritesheets=ah.
-Spritesheets,Icons=ai}end local ah={['and']=true,['break']=true,['do']=true,['else']=true,['elseif']=true,['end']=true,[
-'false']=true,['for']=true,['function']=true,goto=true,['if']=true,['in']=true,['local']=true,['nil']=true,['not']=true,
-['or']=true,['repeat']=true,['return']=true,['then']=true,['true']=true,['until']=true,['while']=true}local function ai(
-aj)return aj:match'^[a-zA-Z_][a-zA-Z0-9_]*$'and not ah[aj]end local function aj(ak)local al={}for am in pairs(ak)do
-table.insert(al,am)end table.sort(al,function(am,an)return tostring(am)<tostring(an)end)return al end local function ak(
-al,am)am=am or 0 local an,ao={},string.rep(' ',am)if type(al)~='table'then if type(al)=='string'then return string.
-format('%q',al)else return tostring(al)end end if al.__vector2 then return string.format('Vector2.new(%d, %d)',al.X,al.Y
-)end table.insert(an,'{')for b,c in ipairs(aj(al))do if c~='__vector2'then local d,e=al[c]if type(c)=='string'and ai(c)
-then e=c else e='['..string.format('%q',c)..']'end local f=ak(d,am+4)table.insert(an,string.rep(' ',am+4)..e..' = '..f..
-',')end end table.insert(an,ao..'}')return table.concat(an,'\n')end local al=assert(loadfile'dist/Icons.lua')local am=
-al()local an,ao=ag(am),[[-- Generated by .ftgs 
+Icons)do local al,am=ae(aj),{}for an,ao in pairs(ak)do if an=='Parts'and type(ao)=='table'then if af(ao)then local ap={}
+for aq,ar in ipairs(ao)do if type(ar)=='string'then ap[#ap+1]=ae(ar)end end am[an]=ap else local ap={}for aq,ar in
+pairs(ao)do if type(aq)=='string'then ap[ae(aq)]=ar end end am[an]=ap end else am[an]=ao end end ai[al]=am end return{
+Spritesheets=ah.Spritesheets,Icons=ai}end local ah={['and']=true,['break']=true,['do']=true,['else']=true,['elseif']=
+true,['end']=true,['false']=true,['for']=true,['function']=true,goto=true,['if']=true,['in']=true,['local']=true,['nil']
+=true,['not']=true,['or']=true,['repeat']=true,['return']=true,['then']=true,['true']=true,['until']=true,['while']=true
+}local function ai(aj)return aj:match'^[a-zA-Z_][a-zA-Z0-9_]*$'and not ah[aj]end local function aj(ak)local al={}for am
+in pairs(ak)do table.insert(al,am)end table.sort(al,function(am,an)return tostring(am)<tostring(an)end)return al end
+local function ak(al,am)am=am or 0 local an,ao={},string.rep(' ',am)if type(al)~='table'then if type(al)=='string'then
+return string.format('%q',al)else return tostring(al)end end if al.__vector2 then return string.format(
+'Vector2.new(%d, %d)',al.X,al.Y)end table.insert(an,'{')for ap,aq in ipairs(aj(al))do if aq~='__vector2'then local ar,as
+=al[aq]if type(aq)=='string'and ai(aq)then as=aq else as='['..string.format('%q',aq)..']'end local b=ak(ar,am+4)table.
+insert(an,string.rep(' ',am+4)..as..' = '..b..',')end end table.insert(an,ao..'}')return table.concat(an,'\n')end local
+al=assert(loadfile'dist/Icons.lua')local am=al()local an,ao=ag(am),
+[[-- Generated by .ftgs 
 -- Github: https://github.com/Footagesus
 
 return {
-]]ao=ao..
-'    Spritesheets = '..ak(an.Spritesheets,4)..',\n'ao=ao..'    Icons = '..ak(an.Icons,4)..'\n'ao=ao..'}\n'local b=
-assert(io.open('dist/Icons.lua','w'))b:write(ao)b:close()end)()end,[73]=function()local aa,ab,ac=a(73)local ad return(
-function(...)return{['abbr-api']='rbxassetid://135442589868056',['abbr-ml']='rbxassetid://137903102602332',['abbr-ql']=
-'rbxassetid://110049046211149',['abbr-sql']='rbxassetid://103476362200814',['abbr-zip']='rbxassetid://120035177960621',
-alarm='rbxassetid://103714651740365',['alarm-fill']='rbxassetid://134908962222196',['almost-equal']=
+]]ao=ao..'    Spritesheets = '..ak(an.
+Spritesheets,4)..',\n'ao=ao..'    Icons = '..ak(an.Icons,4)..'\n'ao=ao..'}\n'local ap=assert(io.open('dist/Icons.lua',
+'w'))ap:write(ao)ap:close()end)()end,[73]=function()local aa,ab,ac=a(73)local ad return(function(...)return{['abbr-api']
+='rbxassetid://135442589868056',['abbr-ml']='rbxassetid://137903102602332',['abbr-ql']='rbxassetid://110049046211149',[
+'abbr-sql']='rbxassetid://103476362200814',['abbr-zip']='rbxassetid://120035177960621',alarm=
+'rbxassetid://103714651740365',['alarm-fill']='rbxassetid://134908962222196',['almost-equal']=
 'rbxassetid://137719956647405',['antenna-signal']='rbxassetid://104559571857549',aperture='rbxassetid://71507557113696',
 archive='rbxassetid://138648712889342',['arrow-chevron-down']='rbxassetid://90698670707878',['arrow-chevron-left']=
 'rbxassetid://97609998912425',['arrow-chevron-right']='rbxassetid://108948582252594',['arrow-chevron-up']=
@@ -21266,38 +21284,38 @@ ThemeTag=typeof(ak)=='string'and ak,Color=typeof(ak)=='Color3'and ak}end local a
 typeof(aj)=='string'and string.find(aj,'rbxassetid://')if ae.New then local al=ae.New local am=al('ImageLabel',{Size=ah.
 Size,BackgroundTransparency=1,ImageColor3=ai[1].Color or nil,ThemeTag=ai[1].ThemeTag and{ImageColor3=ai[1].ThemeTag},
 Image=ak and aj or aj[1],ImageRectSize=ak and nil or aj[2].ImageRectSize,ImageRectOffset=ak and nil or aj[2].
-ImageRectPosition})if not ak and aj[2].Parts then for an,ao in next,aj[2].Parts do local b=ae.Icon(ao,ah.Type)local c=
+ImageRectPosition})if not ak and aj[2].Parts then for an,ao in next,aj[2].Parts do local ap=ae.Icon(ao,ah.Type)local aq=
 al('ImageLabel',{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ImageColor3=ai[1+an].Color or nil,ThemeTag=ai[1+an].
-ThemeTag and{ImageColor3=ai[1+an].ThemeTag},Image=b[1],ImageRectSize=b[2].ImageRectSize,ImageRectOffset=b[2].
+ThemeTag and{ImageColor3=ai[1+an].ThemeTag},Image=ap[1],ImageRectSize=ap[2].ImageRectSize,ImageRectOffset=ap[2].
 ImageRectPosition,Parent=am})end end ah.IconFrame=am else local al=Instance.new'ImageLabel'al.Size=ah.Size al.
 BackgroundTransparency=1 al.ImageColor3=ai[1].Color al.Image=ak and aj or aj[1]al.ImageRectSize=ak and nil or aj[2].
 ImageRectSize al.ImageRectOffset=ak and nil or aj[2].ImageRectPosition if not ak and aj[2].Parts then for am,an in next,
-aj[2].Parts do local ao,b=ae.Icon(an,ah.Type),Instance.New'ImageLabel'b.Size=UDim2.new(1,0,1,0)b.BackgroundTransparency=
-1 b.ImageColor3=ai[1+am].Color b.Image=ao[1]b.ImageRectSize=ao[2].ImageRectSize b.ImageRectOffset=ao[2].
-ImageRectPosition b.Parent=al end end ah.IconFrame=al end return ah end return ae end)()end,[84]=function()local aa,ab,
-ac=a(84)local ad return(function(...)local ae,af,ag=ac(ab.Parent.Parent.types),{Folder=nil,Path=nil,Configs={},Parser={
-Colorpicker={Save=function(ae)return{__type=ae.__type,value=ae.Default:ToHex(),transparency=ae.Transparency or nil}end,
-Load=function(ae,af)if ae and ae.Update then ae:Set(Color3.fromHex(af.value),af.transparency or nil)end end},Dropdown={
-Save=function(ae)return{__type=ae.__type,value=ae.Value}end,Load=function(ae,af)if ae and ae.Select then ae:Select(af.
-value)end end},Input={Save=function(ae)return{__type=ae.__type,value=ae.Value}end,Load=function(ae,af)if ae and ae.Set
-then ae:Set(af.value)end end},Keybind={Save=function(ae)return{__type=ae.__type,value=ae.Value}end,Load=function(ae,af)
-if ae and ae.Set then ae:Set(af.value)end end},Slider={Save=function(ae)return{__type=ae.__type,value=ae.Value.Default}
-end,Load=function(ae,af)if ae and ae.Set then ae:Set(tonumber(af.value))end end},Toggle={Save=function(ae)return{__type=
-ae.__type,value=ae.Value}end,Load=function(ae,af)if ae and ae.Set then ae:Set(af.value)end end}}}function af.Init(ah,ai:
-ae.WindowType,aj:ae.CreatorType)if not ai.Config.Path then return end ag=aj local ak:ae.ConfigType,al={AutoSave=ai.
-Config.AutoSave or false,AutoLoad=ai.Config.AutoLoad or false,Path=string.sub(ai.Config.Path,-5)=='.json'and ai.Config.
-Path or ai.Config.Path..'.json',Save=nil,Load=nil,SaveChanges=nil,SetPath=nil},{}local function am()al={}for an,ao in
-next,ai.AllElementsWithFlag do al[an]=ao.Value end end function ak.SetPath(an,ao)an.Path=string.sub(ai.Config.Path,-5)==
-'.json'and ai.Config.Path or ai.Config.Path..'.json'return an end function ak.Save(an,ao)ao=ao or ak.Path am()ag.
-FileSystemModule:WriteFile(ao,ag.Services.HttpService:JSONEncode(al))return an end function ak.Load(an,ao)ao=ao or ak.
-Path local b,c=pcall(function()return ag.FileSystemModule:ReadFile(ao)end)if b then for d,e in next,ag.Services.
-HttpService:JSONDecode(c)do ai.Flags[d]=e end else an:Save(ao)return an:Load(ao)end return an end function ak.
-SaveChanges(an,ao)if not ak.AutoSave then return end if ao.Flag and ai.AllElementsWithFlag[ao.Flag]~=nil then an:Save()
-end return an end if not ag.FileSystemModule:IsFile(ak.Path)then am()ag.FileSystemModule:WriteFile(ak.Path,ag.Services.
-HttpService:JSONEncode(ai.Flags))end if ak.AutoLoad then ak:Load()end return ak end return af end)()end,[85]=function()
-local aa,ab,ac=a(85)local ad return(function(...)local ae,af:Types.LibraryType,ag:Types.CreatorType=(ac(ab.Parent.Parent
-.types))ag={CurrentFont='rbxassetid://12187365364',UIScale=1,UIScaleObject=nil,FontObjects={},SetUIScale=nil,
-GenerateGUID=nil,EditableSupported=false,IsLoaded=false,New=nil,SetFont=nil,CloneRef=nil,AddSignal=nil,SetColor=nil,
+aj[2].Parts do local ao,ap=ae.Icon(an,ah.Type),Instance.New'ImageLabel'ap.Size=UDim2.new(1,0,1,0)ap.
+BackgroundTransparency=1 ap.ImageColor3=ai[1+am].Color ap.Image=ao[1]ap.ImageRectSize=ao[2].ImageRectSize ap.
+ImageRectOffset=ao[2].ImageRectPosition ap.Parent=al end end ah.IconFrame=al end return ah end return ae end)()end,[84]=
+function()local aa,ab,ac=a(84)local ad return(function(...)local ae,af,ag=ac(ab.Parent.Parent.types),{Folder=nil,Path=
+nil,Configs={},Parser={Colorpicker={Save=function(ae)return{__type=ae.__type,value=ae.Default:ToHex(),transparency=ae.
+Transparency or nil}end,Load=function(ae,af)if ae and ae.Update then ae:Set(Color3.fromHex(af.value),af.transparency or
+nil)end end},Dropdown={Save=function(ae)return{__type=ae.__type,value=ae.Value}end,Load=function(ae,af)if ae and ae.
+Select then ae:Select(af.value)end end},Input={Save=function(ae)return{__type=ae.__type,value=ae.Value}end,Load=function
+(ae,af)if ae and ae.Set then ae:Set(af.value)end end},Keybind={Save=function(ae)return{__type=ae.__type,value=ae.Value}
+end,Load=function(ae,af)if ae and ae.Set then ae:Set(af.value)end end},Slider={Save=function(ae)return{__type=ae.__type,
+value=ae.Value.Default}end,Load=function(ae,af)if ae and ae.Set then ae:Set(tonumber(af.value))end end},Toggle={Save=
+function(ae)return{__type=ae.__type,value=ae.Value}end,Load=function(ae,af)if ae and ae.Set then ae:Set(af.value)end end
+}}}function af.Init(ah,ai:ae.WindowType,aj:ae.CreatorType)if not ai.Config.Path then return end ag=aj local ak:ae.
+ConfigType,al={AutoSave=ai.Config.AutoSave or false,AutoLoad=ai.Config.AutoLoad or false,Path=string.sub(ai.Config.Path,
+-5)=='.json'and ai.Config.Path or ai.Config.Path..'.json',Save=nil,Load=nil,SaveChanges=nil,SetPath=nil},{}local 
+function am()al={}for an,ao in next,ai.AllElementsWithFlag do al[an]=ao.Value end end function ak.SetPath(an,ao)an.Path=
+string.sub(ai.Config.Path,-5)=='.json'and ai.Config.Path or ai.Config.Path..'.json'return an end function ak.Save(an,ao)
+ao=ao or ak.Path am()ag.FileSystemModule:WriteFile(ao,ag.Services.HttpService:JSONEncode(al))return an end function ak.
+Load(an,ao)ao=ao or ak.Path local ap,aq=pcall(function()return ag.FileSystemModule:ReadFile(ao)end)if ap then for ar,as
+in next,ag.Services.HttpService:JSONDecode(aq)do ai.Flags[ar]=as end else an:Save(ao)return an:Load(ao)end return an end
+function ak.SaveChanges(an,ao)if not ak.AutoSave then return end if ao.Flag and ai.AllElementsWithFlag[ao.Flag]~=nil
+then an:Save()end return an end if not ag.FileSystemModule:IsFile(ak.Path)then am()ag.FileSystemModule:WriteFile(ak.Path
+,ag.Services.HttpService:JSONEncode(ai.Flags))end if ak.AutoLoad then ak:Load()end return ak end return af end)()end,[85
+]=function()local aa,ab,ac=a(85)local ad return(function(...)local ae,af:Types.LibraryType,ag:Types.CreatorType=(ac(ab.
+Parent.Parent.types))ag={CurrentFont='rbxassetid://12187365364',UIScale=1,UIScaleObject=nil,FontObjects={},SetUIScale=
+nil,GenerateGUID=nil,EditableSupported=false,IsLoaded=false,New=nil,SetFont=nil,CloneRef=nil,AddSignal=nil,SetColor=nil,
 SetGradient=nil,UpdateFont=nil,IsExploit=nil,GetCursor=nil,GetOverflow=nil,GetOverflowMultiplier=nil,GetStretch=nil,
 HashString=nil,LoadAsset=nil,ThemeModule=nil,LanguageModule=nil,TweenModule=nil,IconsModule=nil,DragModule=nil,
 ColorModule=nil,FileSystemModule=nil,SignalModule=nil,TextModule=nil,DefaultProperties=nil,DynamicShape=nil,Services=nil
@@ -21377,160 +21395,159 @@ ImageButton={BackgroundColor3=Color3.new(1,1,1),BorderSizePixel=0,AutoButtonColo
 0,0,0,0)},VideoFrame={BorderSizePixel=0}}end end)()end,[89]=function()local aa,ab,ac=a(89)local ad return(function(...)
 local ae,af:Types.DragModuleType,ag:Types.CreatorType=ac(ab.Parent.Parent.Parent.types),{Init=nil,New=nil}function af.
 Init(ah,ai:ae.CreatorType)ag=ai return ah end function af.New(ah,ai,aj,ak,al,am,an)local ao:ae.DragType={CurrentMoving=
-nil,Disable=nil,Enable=nil,Allowed=true}for b,c in next,aj do local d,e,f,g,h,i=os.clock(),0 ag:AddSignal(c.InputBegan,
-function(j:InputObject)if ao.Allowed then if ag:IsInputClick(j)and not ag:IsInputExist(j)and not f then if ao.
-CurrentMoving and ao.CurrentMoving~=c then return end ao.CurrentMoving=c f=ag:AddInput(j)i=ag:GetCursor(j)i=Vector2.new(
-i.X,i.Y)d=os.clock()e=0 g=ag.Services.UserInputService.MouseEnabled and ag.Services.UserInputService:GetMouseLocation()
-or j.Position h=ai.Position ak(c)end end end)ag:AddSignal(ag.Services.UserInputService.InputEnded,function(j:InputObject
-)if ag:IsInputClick(j)and ag:IsInputExist(j)and ag:CompareInputs(f,j)then if ao.CurrentMoving~=c then return end ao.
-CurrentMoving=nil f=ag:RemoveInput(j)g=nil h=nil i=nil al(c)end end)ag:AddSignal(ag.Services.UserInputService.
-InputChanged,function(j:InputObject)if ao.Allowed then if ag:IsInputMove(j)and ag:IsInputExist(j)and ag:CompareInputs(f,
-j)then if ao.CurrentMoving~=c then return end local k=ag.Services.UserInputService.MouseEnabled and ag.Services.
-UserInputService:GetMouseLocation()or j.Position local l=h+(UDim2.fromOffset(k.X,k.Y)-UDim2.fromOffset(g.X,g.Y))if l==h
-then return end am(c)local m,n=ag:GetCursor(j),os.clock()local o=math.max(n-d,4.166666666666667E-3)local p=math.abs(
-Vector2.new(m.X,m.Y).Magnitude-i.Magnitude)/o e=e+(p-e)*0.35 i=Vector2.new(m.X,m.Y)d=n local q=math.clamp(e/2000,0,1)
-local r=(0.3-(0.25)*q)if an then ag.TweenModule:Tween(ai,r,{Position=l},Enum.EasingStyle.Quint,Enum.EasingDirection.Out)
-:Play()else ai.Position=l end end end end)end function ao.Enable(b)b.Allowed=true return b end function ao.Disable(b)b.
-Allowed=false return b end return ao end return af end)()end,[90]=function()local aa,ab,ac=a(90)local ad return(function
-(...)local ae,af,ag,ah,ai,aj,ak,al,am,an,ao,b,c,d,e,f,g,h:Types.DynamicShapeModuleType,i:Types.CreatorType=game:
-GetService'AssetService',ac(ab.Parent.Parent.Parent.types),{{Vector2.new(1.528665,0),Vector2.new(1.088493,0),Vector2.
-new(0.868407,0),Vector2.new(0.669934,0.065496)},{Vector2.new(0.631494,0.074911),Vector2.new(0.502159,0.121985),Vector2.
-new(0.38655,0.196463),Vector2.new(0.291507,0.291507)}},{{Vector2.new(1,0),Vector2.new(0.87162,0),Vector2.new(0.744425,
-0.024727),Vector2.new(0.625393,0.072816)},{Vector2.new(0.625393,0.072816),Vector2.new(0.500897,0.123116),Vector2.new(
-0.387834,0.197949),Vector2.new(0.292893,0.292893)}},0.528665,4,6,12,4,0,{16,32,64},2,0,500,{},{},{Image=
-'rbxassetid://111665032676235',Rect=Rect.new(512,512,512,512),Radius=512},{New=nil,Init=nil,Shapes={[
+nil,Disable=nil,Enable=nil,Allowed=true}for ap,aq in next,aj do local ar,as,b,c,d,e=os.clock(),0 ag:AddSignal(aq.
+InputBegan,function(f:InputObject)if ao.Allowed then if ag:IsInputClick(f)and not ag:IsInputExist(f)and not b then if ao
+.CurrentMoving and ao.CurrentMoving~=aq then return end ao.CurrentMoving=aq b=ag:AddInput(f)e=ag:GetCursor(f)e=Vector2.
+new(e.X,e.Y)ar=os.clock()as=0 c=ag.Services.UserInputService.MouseEnabled and ag.Services.UserInputService:
+GetMouseLocation()or f.Position d=ai.Position ak(aq)end end end)ag:AddSignal(ag.Services.UserInputService.InputEnded,
+function(f:InputObject)if ag:IsInputClick(f)and ag:IsInputExist(f)and ag:CompareInputs(b,f)then if ao.CurrentMoving~=aq
+then return end ao.CurrentMoving=nil b=ag:RemoveInput(f)c=nil d=nil e=nil al(aq)end end)ag:AddSignal(ag.Services.
+UserInputService.InputChanged,function(f:InputObject)if ao.Allowed then if ag:IsInputMove(f)and ag:IsInputExist(f)and ag
+:CompareInputs(b,f)then if ao.CurrentMoving~=aq then return end local g=ag.Services.UserInputService.MouseEnabled and ag
+.Services.UserInputService:GetMouseLocation()or f.Position local h=d+(UDim2.fromOffset(g.X,g.Y)-UDim2.fromOffset(c.X,c.Y
+))if h==d then return end am(aq)local i,j=ag:GetCursor(f),os.clock()local k=math.max(j-ar,4.166666666666667E-3)local l=
+math.abs(Vector2.new(i.X,i.Y).Magnitude-e.Magnitude)/k as=as+(l-as)*0.35 e=Vector2.new(i.X,i.Y)ar=j local m=math.clamp(
+as/2000,0,1)local n=(0.3-(0.25)*m)if an then ag.TweenModule:Tween(ai,n,{Position=h},Enum.EasingStyle.Quint,Enum.
+EasingDirection.Out):Play()else ai.Position=h end end end end)end function ao.Enable(ap)ap.Allowed=true return ap end
+function ao.Disable(ap)ap.Allowed=false return ap end return ao end return af end)()end,[90]=function()local aa,ab,ac=a(
+90)local ad return(function(...)local ae,af,ag,ah,ai,aj,ak,al,am,an,ao,ap,aq,ar,as,b,c,d:Types.DynamicShapeModuleType,e:
+Types.CreatorType=game:GetService'AssetService',ac(ab.Parent.Parent.Parent.types),{{Vector2.new(1.528665,0),Vector2.new(
+1.088493,0),Vector2.new(0.868407,0),Vector2.new(0.669934,0.065496)},{Vector2.new(0.631494,0.074911),Vector2.new(0.502159
+,0.121985),Vector2.new(0.38655,0.196463),Vector2.new(0.291507,0.291507)}},{{Vector2.new(1,0),Vector2.new(0.87162,0),
+Vector2.new(0.744425,0.024727),Vector2.new(0.625393,0.072816)},{Vector2.new(0.625393,0.072816),Vector2.new(0.500897,
+0.123116),Vector2.new(0.387834,0.197949),Vector2.new(0.292893,0.292893)}},0.528665,4,6,12,4,0,{16,32,64},2,0,500,{},{},{
+Image='rbxassetid://111665032676235',Rect=Rect.new(512,512,512,512),Radius=512},{New=nil,Init=nil,Shapes={[
 'SquircleH-BorderWhite']={Image='rbxassetid://130825644148273',Rect=Rect.new(512,325,512,325),Radius=325},[
 'SquircleH-BorderBlack']={Image='rbxassetid://115360344805540',Rect=Rect.new(512,325,512,325),Radius=325},
 SquircleStroke32={Image='rbxassetid://85917276065240',Rect=Rect.new(116,116,116,116),Radius=80},SquircleStroke42={Image=
 'rbxassetid://89860288089529',Rect=Rect.new(116,116,116,116),Radius=80},SquircleStroke56={Image=
-'rbxassetid://95750855079222',Rect=Rect.new(116,116,116,116),Radius=80}}}local function j(k)local l,m=string.match(k,
-'Stroke_(%a+)_([%d%.]+)')m=tonumber(m)local n=string.find(k,'Subtract')and'Subtract'or string.find(k,'Outline')and
-'Outline'or string.find(k,'Glass')and'Glass'or'Fill'if m and(l=='Outer'or l=='Inner')then n=l else m=nil end if k==
-'Square'then return n,{TL=false,TR=false,BL=false,BR=false},m end local o,p=string.find(k,'-[TB][LR]')~=nil,{}for q,r in
-next,{'TL','TR','BL','BR'}do p[r]=not o or string.find(k,'-'..r,1,true)~=nil end return n,p,m end local function k(l)
-local m=f[l]if not m then m={j(l)}f[l]=m end return m[1],m[2],m[3]end local function l(m,n,o,p)local function q(r)local
-s={}for t=1,2 do local u={}for v=1,4 do u[v]=ah[t][v]:Lerp(ag[t][v],r)*m end for v=0,p do local w=v/p local x=1-w table.
-insert(s,u[1]*(x^3)+u[2]*(3*x*x*w)+u[3]*(3*x*w*w)+u[4]*(w^3))end end return s end local r,s=q(n),q(o)for t=#s-1,1,-1 do
-table.insert(r,Vector2.new(s[t].Y,s[t].X))end return r end local function m(n,o)local p=table.create(#n)for q,r in next,
-n do local s=n[math.min(q+1,#n)]-n[math.max(q-1,1)]local t=Vector2.new(s.Y,-s.X).Unit p[q]=r+t*o end return p end local 
-function n(o,p)local q=math.huge for r=1,#p-1 do local s,t=p[r],p[r+1]local u,v=t.X-s.X,t.Y-s.Y local w=u*u+v*v local x=
-w>0 and math.clamp(((o.X-s.X)*u+(o.Y-s.Y)*v)/w,0,1)or 0 local y,z=o.X-s.X-u*x,o.Y-s.Y-v*x q=math.min(q,math.sqrt(y*y+z*z
-))end return q end local function o(p,q)local r={}for s,t in next,m(p,q)do local u=r[#r]local v=not u or(q<0)or(t.X<=u.X
-and t.Y>=u.Y)if v and n(t,p)>=math.abs(q)*0.998-0.02 then table.insert(r,t)end end return r end local function p(q,r)
-local s,t,u,v=table.create(r*am,0),q[1],q[#q],1 for w=1,r*am do local x=(w-0.5)/am if x<t.Y then s[w]=math.huge elseif x
->=u.Y then s[w]=u.X else while v<#q-1 and q[v+1].Y<x do v+=1 end local y,z=q[v],q[v+1]local A=z.Y~=y.Y and(x-y.Y)/(z.Y-y
-.Y)or 1 s[w]=y.X+(z.X-y.X)*A end end return s end local q,r=0 local function s(t)if q<t then local u=buffer.create(t)
-buffer.writeu32(u,0,0xffffff)local v=4 while v<t do local w=math.min(v,t-v)buffer.copy(u,v,u,0,w)v+=w end r,q=u,t end
-return r end local function t(u,v,w,x,y,z)local A,C,D=math.ceil(w*(1+ai*x)),math.ceil(w*(1+ai*y)),math.ceil(z)+1 if u==
-'Outer'then A=math.ceil(w*(1+ai*x)+z)C=math.ceil(w*(1+ai*y)+z)elseif u=='Inner'then A=math.max(A,D)C=math.max(C,D)end
-local E,F,G,H=(v.TL or v.BL)and A or D,(v.TR or v.BR)and A or D,(v.TL or v.TR)and C or D,(v.BL or v.BR)and C or D local
-I,J,K,L=E+F+2,G+H+2,math.max(G,H)+1,u=='Outer'or u=='Inner'local M=(u=='Subtract'or L)and al or ak local N,O=l(w,x,y,M),
-{Vector2.zero,Vector2.zero}local P,R,S,T=p(N,K),(p(O,K))if u=='Subtract'then P=p(l(w,0,0,M),K)S=p(N,K)T=R elseif u==
-'Outer'then local U,V=Vector2.new(z,z),table.create(#N)for W,X in next,N do V[W]=X+U end P=p(o(V,-z),K)S=p(V,K)T=p({U,U}
-,K)elseif u=='Inner'then local U,V=Vector2.new(z,z),z<w*0.9 and o(N,z)or{}if#V<2 then V={U,U}end S=p(V,K)T=p({U,U},K)
-elseif u~='Fill'then S=p(m(N,z),K)T=p({Vector2.new(z,z),Vector2.new(z,z)},K)end local U,V=u=='Fill',buffer.create(I*J*4)
-local W=s(U and I*4 or I*J*4)if U then buffer.fill(V,0,255)else buffer.copy(V,0,W,0,I*J*4)end local X,Y={{IsRight=false,
+'rbxassetid://95750855079222',Rect=Rect.new(116,116,116,116),Radius=80}}}local function f(g)local h,i=string.match(g,
+'Stroke_(%a+)_([%d%.]+)')i=tonumber(i)local j=string.find(g,'Subtract')and'Subtract'or string.find(g,'Outline')and
+'Outline'or string.find(g,'Glass')and'Glass'or'Fill'if i and(h=='Outer'or h=='Inner')then j=h else i=nil end if g==
+'Square'then return j,{TL=false,TR=false,BL=false,BR=false},i end local k,l=string.find(g,'-[TB][LR]')~=nil,{}for m,n in
+next,{'TL','TR','BL','BR'}do l[n]=not k or string.find(g,'-'..n,1,true)~=nil end return j,l,i end local function g(h)
+local i=b[h]if not i then i={f(h)}b[h]=i end return i[1],i[2],i[3]end local function h(i,j,k,l)local function m(n)local
+o={}for p=1,2 do local q={}for r=1,4 do q[r]=ah[p][r]:Lerp(ag[p][r],n)*i end for r=0,l do local s=r/l local t=1-s table.
+insert(o,q[1]*(t^3)+q[2]*(3*t*t*s)+q[3]*(3*t*s*s)+q[4]*(s^3))end end return o end local n,o=m(j),m(k)for p=#o-1,1,-1 do
+table.insert(n,Vector2.new(o[p].Y,o[p].X))end return n end local function i(j,k)local l=table.create(#j)for m,n in next,
+j do local o=j[math.min(m+1,#j)]-j[math.max(m-1,1)]local p=Vector2.new(o.Y,-o.X).Unit l[m]=n+p*k end return l end local 
+function j(k,l)local m=math.huge for n=1,#l-1 do local o,p=l[n],l[n+1]local q,r=p.X-o.X,p.Y-o.Y local s=q*q+r*r local t=
+s>0 and math.clamp(((k.X-o.X)*q+(k.Y-o.Y)*r)/s,0,1)or 0 local u,v=k.X-o.X-q*t,k.Y-o.Y-r*t m=math.min(m,math.sqrt(u*u+v*v
+))end return m end local function k(l,m)local n={}for o,p in next,i(l,m)do local q=n[#n]local r=not q or(m<0)or(p.X<=q.X
+and p.Y>=q.Y)if r and j(p,l)>=math.abs(m)*0.998-0.02 then table.insert(n,p)end end return n end local function l(m,n)
+local o,p,q,r=table.create(n*am,0),m[1],m[#m],1 for s=1,n*am do local t=(s-0.5)/am if t<p.Y then o[s]=math.huge elseif t
+>=q.Y then o[s]=q.X else while r<#m-1 and m[r+1].Y<t do r+=1 end local u,v=m[r],m[r+1]local w=v.Y~=u.Y and(t-u.Y)/(v.Y-u
+.Y)or 1 o[s]=u.X+(v.X-u.X)*w end end return o end local m,n=0 local function o(p)if m<p then local q=buffer.create(p)
+buffer.writeu32(q,0,0xffffff)local r=4 while r<p do local s=math.min(r,p-r)buffer.copy(q,r,q,0,s)r+=s end n,m=q,p end
+return n end local function p(q,r,s,t,u,v)local w,x,y=math.ceil(s*(1+ai*t)),math.ceil(s*(1+ai*u)),math.ceil(v)+1 if q==
+'Outer'then w=math.ceil(s*(1+ai*t)+v)x=math.ceil(s*(1+ai*u)+v)elseif q=='Inner'then w=math.max(w,y)x=math.max(x,y)end
+local z,A,C,D=(r.TL or r.BL)and w or y,(r.TR or r.BR)and w or y,(r.TL or r.TR)and x or y,(r.BL or r.BR)and x or y local
+E,F,G,H=z+A+2,C+D+2,math.max(C,D)+1,q=='Outer'or q=='Inner'local I=(q=='Subtract'or H)and al or ak local J,K=h(s,t,u,I),
+{Vector2.zero,Vector2.zero}local L,M,N,O=l(J,G),(l(K,G))if q=='Subtract'then L=l(h(s,0,0,I),G)N=l(J,G)O=M elseif q==
+'Outer'then local P,R=Vector2.new(v,v),table.create(#J)for S,T in next,J do R[S]=T+P end L=l(k(R,-v),G)N=l(R,G)O=l({P,P}
+,G)elseif q=='Inner'then local P,R=Vector2.new(v,v),v<s*0.9 and k(J,v)or{}if#R<2 then R={P,P}end N=l(R,G)O=l({P,P},G)
+elseif q~='Fill'then N=l(i(J,v),G)O=l({Vector2.new(v,v),Vector2.new(v,v)},G)end local P,R=q=='Fill',buffer.create(E*F*4)
+local S=o(P and E*4 or E*F*4)if P then buffer.fill(R,0,255)else buffer.copy(R,0,S,0,E*F*4)end local T,U={{IsRight=false,
 IsBottom=false,Corner='TL'},{IsRight=true,IsBottom=false,Corner='TR'},{IsRight=false,IsBottom=true,Corner='BL'},{IsRight
-=true,IsBottom=true,Corner='BR'}},0 for Z,_ in next,X do _.Outer=v[_.Corner]and P or R _.Inner=v[_.Corner]and S or T _.
-SizeX=(_.IsRight and F or E)+1 _.SizeY=(_.IsBottom and H or G)+1 Y=math.max(Y,_.SizeY)end local Z=table.create(math.max(
-E,F)+2,0)for _=0,Y-1 do local ap,aq,ar,as,at for au,av in next,X do if _<av.SizeY then local aw,ax,ay=av.Outer,av.Inner,
-av.SizeX if aw~=ap or ax~=aq or ay~=ar then ap,aq,ar=aw,ax,ay local az,aA,aB,aC,aD=_*am,math.huge,0,0,math.huge for aE=1
-,am do local aF=aw[az+aE]aA=math.min(aA,aF)aC=math.max(aC,aF)aB=math.max(aB,aF,ax and ax[az+aE]or 0)if ax then aD=math.
-min(aD,ax[az+aE])end end as=math.clamp(math.floor(aA),0,ay)at=math.clamp(math.ceil(aB),as,ay)local aE,aF=math.huge,-1 if
-ax and u~='Glass'then aE,aF=math.ceil(aC),math.floor(aD)-1 end for aG=as,at-1 do if aG>=aE and aG<=aF then Z[aG]=255
-continue end local aH=0 for aI=1,am do local aJ=math.clamp(aG+1-aw[az+aI],0,1)if ax then aJ=math.max(aJ-math.clamp(aG+1-
-ax[az+aI],0,1),0)end aH+=aJ end local aI=math.clamp(aH/am,0,1)if u=='Glass'then aI*=c+(1-c)*(aG/math.max(aG+_,1))end Z[
-aG]=math.floor(aI*255+0.5)end end local az,aA=av.IsRight,av.IsBottom and J-1-_ or _ local aB=aA*I*4 if U and as>0 then
-buffer.copy(V,az and aB+(I-as)*4 or aB,W,0,as*4)end for aC=as,at-1 do buffer.writeu8(V,aB+(az and I-1-aC or aC)*4+3,Z[aC
-])end end end end local ap=Vector2.new(I,J)local aq,ar=pcall(function()return ae:CreateEditableImage{Size=ap}end)if not
-aq or not ar then return nil end ar:WritePixelsBuffer(Vector2.zero,ap,V)return{Content=Content.fromObject(ar),Rect=Rect.
-new(E,G,E+2,G+2),Radius=w}end local function ap(aq,ar,as,at)if h.Shapes[aq]then return h.Shapes[aq]end local au,av,aw=k(
-aq)if au=='Inner'and aw*2>=math.min(as,at)then au,aw='Fill',nil end if au=='Outer'then as-=aw*2 at-=aw*2 end ar=math.
-max(ar,1)local ax=ao[#ao]for ay,az in next,ao do if az>=ar*b then ax=az break end end if aw then local ay=ar*(1+ai)+aw
-ax=math.max(math.min(ax,math.floor(ar*d/ay)),1)end local function ay(az,aA)local aB=aA and az/2 or az local aC=math.
-clamp((aB/ar-1)/ai,0,1)return math.floor(aC*aj+0.001)/aj end local az,aA,aB=ay(as,(av.TL or av.BL)and(av.TR or av.BR)),
-ay(at,(av.TL or av.TR)and(av.BL or av.BR)),0 if au=='Outline'or au=='Glass'then aB=math.min(math.round(an*ax/ar*2)/2,ax/
-2)aB=math.max(aB,0.5)elseif aw then aB=math.round(aw*ax/ar*4)/4 end local aC=(av.TL and'1'or'0')..(av.TR and'1'or'0')..(
-av.BL and'1'or'0')..(av.BR and'1'or'0')local aD=table.concat({au,aC,ax,az,aA,aB},'_')if not e[aD]then e[aD]=t(au,av,ax,
-az,aA,aB)if not e[aD]then warn'[ DynamicShape ] Failed to create EditableImage'return g end end return e[aD]end function
-h.Init(aq,ar)i=ar return aq.New end function h.New(aq,ar,as,at,au,av,aw,ax,ay,az)az=az~=false local aA:af.WrapperType,aB
-,aC,aD={Radius=ar or 0,Type=as or'Circle',GetRadius=nil,GetType=nil,SetRadius=nil,SetType=nil},false,0 if not i.
-EditableSupported and at and at.ThemeTag then at.ThemeTag.BackgroundColor3=at.ThemeTag.ImageColor3 at.ThemeTag.
-BackgroundTransparency=at.ThemeTag.ImageTransparency at.ThemeTag.ImageColor3=nil at.ThemeTag.ImageTransparency=nil end
-if not i.EditableSupported and at then at.BackgroundColor3=at.ImageColor3 at.BackgroundTransparency=at.ImageTransparency
-at.ImageColor3=nil at.ImageTransparency=nil end local aE,aF=(i:New(i.EditableSupported and(av and'ImageButton'or
-'ImageLabel')or(av and'TextButton'or'Frame'),{Image=i.EditableSupported and''or nil,ScaleType=i.EditableSupported and(aw
-~=false and'Slice'or nil)or nil,SliceScale=i.EditableSupported and 1 or nil,ThemeTag=at and at.ThemeTag or nil,
-BackgroundTransparency=i.EditableSupported and 1 or nil},au))if not i.EditableSupported then aF=i:New('UICorner',{
-CornerRadius=UDim.new(0,aA.Radius),Parent=aE})end local function aG(aH)if aH==aD then return end aD=aH if aH.Content
-then aE.ImageContent=aH.Content else aE.Image=aH.Image end if aw~=false then aE.SliceCenter=aH.Rect end end function aA.
-SetRadius(aH,aI,aJ,u,v)aA.Radius=aI aA.Type=v or aA.Type if not i.EditableSupported then if aJ then if not aB then i.
-TweenModule:Tween(aF,u,{CornerRadius=UDim.new(0,aH.Radius)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.
-spawn(function()task.wait(u)aB=false end)end aB=true else if not aB then if aA.Type=='Squircle-TL-BL'then aF.
-TopLeftRadius=UDim.new(0,aH.Radius)aF.TopRightRadius=UDim.new(0,0)aF.BottomLeftRadius=UDim.new(0,aH.Radius)aF.
-BottomRightRadius=UDim.new(0,0)elseif aA.Type=='Squircle-TL-TR'then aF.TopLeftRadius=UDim.new(0,aH.Radius)aF.
-TopRightRadius=UDim.new(0,aH.Radius)aF.BottomLeftRadius=UDim.new(0,0)aF.BottomRightRadius=UDim.new(0,0)elseif aA.Type==
-'Squircle-TR-BR'then aF.TopLeftRadius=UDim.new(0,0)aF.TopRightRadius=UDim.new(0,aH.Radius)aF.BottomLeftRadius=UDim.new(0
-,0)aF.BottomRightRadius=UDim.new(0,aH.Radius)elseif aA.Type=='Squircle-BL-BR'then aF.TopLeftRadius=UDim.new(0,0)aF.
-TopRightRadius=UDim.new(0,0)aF.BottomLeftRadius=UDim.new(0,aH.Radius)aF.BottomRightRadius=UDim.new(0,aH.Radius)else aF.
-CornerRadius=UDim.new(0,aH.Radius)end end end else local w=i.UIScale*(ax and ax.Scale or 1)local x,y=ay and ay.X or math
-.round(aE.AbsoluteSize.X/w),ay and ay.Y or math.round(aE.AbsoluteSize.Y/w)if x<=0 or y<=0 or(aB and not aJ)then return
-aA end local z,A,C=k(aA.Type)local D=z=='Outer'and C*2 or 0 if x<=D or y<=D then return aA end local E=math.min(x-D,y-D)
-/2 local F=math.min(aI,E)if C then F=math.max(F,1)end local G,H=aD and aE.SliceScale*aD.Radius if aw~=false then H=ap(aA
-.Type,F,x,y)else H=ap(aA.Type,aI>0 and math.min(aI,E)or E,x,y)end aG(H)local I=math.max(F/H.Radius,0.0001)if aJ then if
-G then aE.SliceScale=math.max(G/H.Radius,0.0001)end i.TweenModule:Tween(aE,u,{SliceScale=I},Enum.EasingStyle.Quint,Enum.
-EasingDirection.Out):Play()aB=true aC+=1 local J=aC task.delay(u,function()if J==aC then aB=false aA:SetRadius(aA.Radius
-)end end)else aE.SliceScale=I end end return aA end function aA.SetType(aH,aI)aA.Type=aI or'Circle'aA:SetRadius(aA.
-Radius)return aA end function aA.GetRadius(aH)return aA.Radius end function aA.GetType(aH)return aA.Type end if az then
-i:AddSignal(aE:GetPropertyChangedSignal'AbsoluteSize',function()aA:SetRadius(aA.Radius)end)end for aH,aI in next,at or{}
-do if not table.find({'ThemeTag'},aH)then aE[aH]=aI end end task.spawn(function()aA:SetRadius(aA.Radius)end)local aH aH=
-setmetatable({},{__index=function(aI,aJ:string)if aJ=='_Instance'then return aE._Instance end if aJ=='_IsDynamicShape'
-then return true end local u=aE[aJ]if typeof(u)=='function'then return function(...)local v=table.pack(...)local w=v[1]
-==aH and 2 or 1 return u(aE,table.unpack(v,w,v.n))end end return u end,__newindex=function(aI,aJ:string,u:any)if not i.
-EditableSupported then if aJ=='ImageColor3'and typeof(u)=='Color3'then aE.BackgroundColor3=u elseif aJ==
-'ImageTransparency'and typeof(u)=='number'then aE.BackgroundTransparency=u elseif aJ=='Parent'and typeof(u)=='table'and
-u._Instance then aE.Parent=u._Instance else aE[aJ]=u end elseif aJ=='Parent'and typeof(u)=='table'and u._Instance then
-aE.Parent=u._Instance else aE[aJ]=u end end,__iter=function()return next,aE end})return aH,aA end return h end)()end,[91
-]=function()local aa,ab,ac=a(91)local ad return(function(...)local ae,af:Types.FileSystemType,ag:Types.LibraryType=ac(ab
-.Parent.Parent.Parent.types),{Path=nil,CurrentFilename=nil,Init=nil,IsFolder=nil,MakeFolder=nil,IsFile=nil,ReadFile=nil,
-WriteFile=nil,DeleteFile=nil,DeleteFolder=nil,ListFiles=nil,FixFilename=nil,MaxLength=100,ReservedNames={CON=true,PRN=
-true,AUX=true,NUL=true,COM1=true,COM2=true,COM3=true,COM4=true,COM5=true,COM6=true,COM7=true,COM8=true,COM9=true,LPT1=
-true,LPT2=true,LPT3=true,LPT4=true,LPT5=true,LPT6=true,LPT7=true,LPT8=true,LPT9=true}}function af.FixFilename(ah,ai,aj)
-local ak,al=aj or'_',ai al=string.gsub(al,'[\\/:*?"<>|%c]',' ')al=string.gsub(al,'^%s+','')al=string.gsub(al,'%s+$','')
-al=string.gsub(al,'%s+',ak)al=string.gsub(al,'^[%.'..ak..']+','')al=string.gsub(al,'[%.'..ak..']+$','')local am=utf8.
-len(al)if am and am>af.MaxLength then local an=utf8.offset(al,af.MaxLength+1)if an then al=string.sub(al,1,an-1)end end
-if af.ReservedNames[string.upper(al)]then al=ak..al end if al==''then return'Untitled'end return al end local function 
-ah(ai)ai=ai:gsub('/+$','')local aj={}for ak in ai:gmatch'[^/]+'do table.insert(aj,ak)end return aj end local function ai
-(aj)local ak=ag.Creator.Services.ReplicatedStorage:FindFirstChild'Workspace'for al,am in next,aj do ak=ak:
-FindFirstChild(am)if not ak then return nil end end return ak end local function aj(ak)local al=ah(ak)local am=table.
-remove(al)if not am then return nil,nil end return ai(al),am end function af.IsFolder(ak,al)if not ag then return end if
-ag.Creator:IsExploit()then return isfolder(al)else local am=ai(ah(al))return am and am:IsA'Folder'end end function af.
-IsFile(ak,al)if not ag then return end if ag.Creator:IsExploit()then return isfile(al)else local am=ai(ah(al))return am
-and am:IsA'StringValue'end end function af.MakeFolder(ak,al)if not ag then return end if ag.Creator:IsExploit()then
-return makefolder(al)else local am,an=ah(al),ag.Creator.Services.ReplicatedStorage:FindFirstChild'Workspace'for ao,ap in
-next,am do local aq=an:FindFirstChild(ap)if aq then if not aq:IsA'Folder'then error((
-"'%s' already exists and is not a folder"):format(ap))end else aq=Instance.new'Folder'aq.Name=ap aq.Parent=an end an=aq
-end return an end end function af.WriteFile(ak,al,am)if not ag then return end if ag.Creator:IsExploit()then return
-writefile(al,am)else local an,ao=aj(al)if not an then local ap=ah(al)ao=table.remove(ap)an=ak:MakeFolder(table.concat(ap
-,'/'))end local ap=an:FindFirstChild(ao)if ap then if not ap:IsA'StringValue'then error((
-"'%s' already exists and is not a file"):format(al))end else ap=Instance.new'StringValue'ap.Name=ao ap.Parent=an end ap.
-Value=tostring(am)return ap end end function af.ReadFile(ak,al)if not ag then return end if ag.Creator:IsExploit()then
-return readfile(al)else local am=ai(ah(al))if am and am:IsA'StringValue'then return am.Value end return nil end end
-function af.DeleteFile(ak,al)if not ag then return end if ag.Creator:IsExploit()then return delfile(al)else local am=ai(
-ah(al))if am and am:IsA'StringValue'then am:Destroy()return true end return false end end function af.DeleteFolder(ak,al
-)if not ag then return end if ag.Creator:IsExploit()then return delfolder(al)else local am=ai(ah(al))if am and am:IsA
-'Folder'then am:Destroy()return true end return false end end function af.ListFiles(ak,al)if not ag then return{}end if
-ag.Creator:IsExploit()then return listfiles(al)else local am=ai(ah(al))if not am or not am:IsA'Folder'then return{}end
-local an={}for ao,ap in ipairs(am:GetChildren())do table.insert(an,ap.Name)end return an end end function af.Init(ak,al,
-am,an)ag=al if not am:IsExploit()then am:New('Folder',{Name='Workspace',Parent=am.Services.ReplicatedStorage})end return
-ak end return af end)()end,[92]=function()local aa,ab,ac=a(92)local ad return(function(...)local ae={Keywords={Lua={
-'and','break','or','else','elseif','if','then','until','repeat','while','do','for','in','end','local','return',
-'function','export'},Rbx={'game','workspace','script','math','string','table','task','wait','select','next','Enum',
-'tick','assert','shared','loadstring','tonumber','tostring','type','typeof','unpack','Instance','CFrame','Vector3',
-'Vector2','Color3','UDim','UDim2','Ray','BrickColor','OverlapParams','RaycastParams','Axes','Random','Region3','Rect',
-'TweenInfo','collectgarbage','not','utf8','pcall','xpcall','_G','setmetatable','getmetatable','os','pairs','ipairs'},
-Operators={'#','+','-','*','%','/','^','=','~','<','>'}},DefaultColors={Default='CatpucciniMocha_Default',Numbers=
-'CatpucciniMocha_Numbers',Boolean='CatpucciniMocha_Boolean',Operator='CatpucciniMocha_Operator',Lua=
+=true,IsBottom=true,Corner='BR'}},0 for V,W in next,T do W.Outer=r[W.Corner]and L or M W.Inner=r[W.Corner]and N or O W.
+SizeX=(W.IsRight and A or z)+1 W.SizeY=(W.IsBottom and D or C)+1 U=math.max(U,W.SizeY)end local V=table.create(math.max(
+z,A)+2,0)for W=0,U-1 do local X,Y,Z,_,at for au,av in next,T do if W<av.SizeY then local aw,ax,ay=av.Outer,av.Inner,av.
+SizeX if aw~=X or ax~=Y or ay~=Z then X,Y,Z=aw,ax,ay local az,aA,aB,aC,aD=W*am,math.huge,0,0,math.huge for aE=1,am do
+local aF=aw[az+aE]aA=math.min(aA,aF)aC=math.max(aC,aF)aB=math.max(aB,aF,ax and ax[az+aE]or 0)if ax then aD=math.min(aD,
+ax[az+aE])end end _=math.clamp(math.floor(aA),0,ay)at=math.clamp(math.ceil(aB),_,ay)local aE,aF=math.huge,-1 if ax and q
+~='Glass'then aE,aF=math.ceil(aC),math.floor(aD)-1 end for aG=_,at-1 do if aG>=aE and aG<=aF then V[aG]=255 continue end
+local aH=0 for aI=1,am do local aJ=math.clamp(aG+1-aw[az+aI],0,1)if ax then aJ=math.max(aJ-math.clamp(aG+1-ax[az+aI],0,1
+),0)end aH+=aJ end local aI=math.clamp(aH/am,0,1)if q=='Glass'then aI*=aq+(1-aq)*(aG/math.max(aG+W,1))end V[aG]=math.
+floor(aI*255+0.5)end end local az,aA=av.IsRight,av.IsBottom and F-1-W or W local aB=aA*E*4 if P and _>0 then buffer.
+copy(R,az and aB+(E-_)*4 or aB,S,0,_*4)end for aC=_,at-1 do buffer.writeu8(R,aB+(az and E-1-aC or aC)*4+3,V[aC])end end
+end end local at=Vector2.new(E,F)local au,av=pcall(function()return ae:CreateEditableImage{Size=at}end)if not au or not
+av then return nil end av:WritePixelsBuffer(Vector2.zero,at,R)return{Content=Content.fromObject(av),Rect=Rect.new(z,C,z+
+2,C+2),Radius=s}end local function at(au,av,aw,ax)if d.Shapes[au]then return d.Shapes[au]end local ay,az,aA=g(au)if ay==
+'Inner'and aA*2>=math.min(aw,ax)then ay,aA='Fill',nil end if ay=='Outer'then aw-=aA*2 ax-=aA*2 end av=math.max(av,1)
+local aB=ao[#ao]for aC,aD in next,ao do if aD>=av*ap then aB=aD break end end if aA then local aC=av*(1+ai)+aA aB=math.
+max(math.min(aB,math.floor(av*ar/aC)),1)end local function aC(aD,aE)local aF=aE and aD/2 or aD local aG=math.clamp((aF/
+av-1)/ai,0,1)return math.floor(aG*aj+0.001)/aj end local aD,aE,aF=aC(aw,(az.TL or az.BL)and(az.TR or az.BR)),aC(ax,(az.
+TL or az.TR)and(az.BL or az.BR)),0 if ay=='Outline'or ay=='Glass'then aF=math.min(math.round(an*aB/av*2)/2,aB/2)aF=math.
+max(aF,0.5)elseif aA then aF=math.round(aA*aB/av*4)/4 end local aG=(az.TL and'1'or'0')..(az.TR and'1'or'0')..(az.BL and
+'1'or'0')..(az.BR and'1'or'0')local aH=table.concat({ay,aG,aB,aD,aE,aF},'_')if not as[aH]then as[aH]=p(ay,az,aB,aD,aE,aF
+)if not as[aH]then warn'[ DynamicShape ] Failed to create EditableImage'return c end end return as[aH]end function d.
+Init(au,av)e=av return au.New end function d.New(au,av,aw,ax,ay,az,aA,aB,aC,aD)aD=aD~=false local aE:af.WrapperType,aF,
+aG,aH={Radius=av or 0,Type=aw or'Circle',GetRadius=nil,GetType=nil,SetRadius=nil,SetType=nil},false,0 if not e.
+EditableSupported and ax and ax.ThemeTag then ax.ThemeTag.BackgroundColor3=ax.ThemeTag.ImageColor3 ax.ThemeTag.
+BackgroundTransparency=ax.ThemeTag.ImageTransparency ax.ThemeTag.ImageColor3=nil ax.ThemeTag.ImageTransparency=nil end
+if not e.EditableSupported and ax then ax.BackgroundColor3=ax.ImageColor3 ax.BackgroundTransparency=ax.ImageTransparency
+ax.ImageColor3=nil ax.ImageTransparency=nil end local aI,aJ=(e:New(e.EditableSupported and(az and'ImageButton'or
+'ImageLabel')or(az and'TextButton'or'Frame'),{Image=e.EditableSupported and''or nil,ScaleType=e.EditableSupported and(aA
+~=false and'Slice'or nil)or nil,SliceScale=e.EditableSupported and 1 or nil,ThemeTag=ax and ax.ThemeTag or nil,
+BackgroundTransparency=e.EditableSupported and 1 or nil},ay))if not e.EditableSupported then aJ=e:New('UICorner',{
+CornerRadius=UDim.new(0,aE.Radius),Parent=aI})end local function q(r)if r==aH then return end aH=r if r.Content then aI.
+ImageContent=r.Content else aI.Image=r.Image end if aA~=false then aI.SliceCenter=r.Rect end end function aE.SetRadius(r
+,s,t,u,v)aE.Radius=s aE.Type=v or aE.Type if not e.EditableSupported then if t then if not aF then e.TweenModule:Tween(
+aJ,u,{CornerRadius=UDim.new(0,r.Radius)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()task.spawn(function()
+task.wait(u)aF=false end)end aF=true else if not aF then if aE.Type=='Squircle-TL-BL'then aJ.TopLeftRadius=UDim.new(0,r.
+Radius)aJ.TopRightRadius=UDim.new(0,0)aJ.BottomLeftRadius=UDim.new(0,r.Radius)aJ.BottomRightRadius=UDim.new(0,0)elseif
+aE.Type=='Squircle-TL-TR'then aJ.TopLeftRadius=UDim.new(0,r.Radius)aJ.TopRightRadius=UDim.new(0,r.Radius)aJ.
+BottomLeftRadius=UDim.new(0,0)aJ.BottomRightRadius=UDim.new(0,0)elseif aE.Type=='Squircle-TR-BR'then aJ.TopLeftRadius=
+UDim.new(0,0)aJ.TopRightRadius=UDim.new(0,r.Radius)aJ.BottomLeftRadius=UDim.new(0,0)aJ.BottomRightRadius=UDim.new(0,r.
+Radius)elseif aE.Type=='Squircle-BL-BR'then aJ.TopLeftRadius=UDim.new(0,0)aJ.TopRightRadius=UDim.new(0,0)aJ.
+BottomLeftRadius=UDim.new(0,r.Radius)aJ.BottomRightRadius=UDim.new(0,r.Radius)else aJ.CornerRadius=UDim.new(0,r.Radius)
+end end end else local w=e.UIScale*(aB and aB.Scale or 1)local x,y=aC and aC.X or math.round(aI.AbsoluteSize.X/w),aC and
+aC.Y or math.round(aI.AbsoluteSize.Y/w)if x<=0 or y<=0 or(aF and not t)then return aE end local z,A,C=g(aE.Type)local D=
+z=='Outer'and C*2 or 0 if x<=D or y<=D then return aE end local E=math.min(x-D,y-D)/2 local F=math.min(s,E)if C then F=
+math.max(F,1)end local G,H=aH and aI.SliceScale*aH.Radius if aA~=false then H=at(aE.Type,F,x,y)else H=at(aE.Type,s>0 and
+math.min(s,E)or E,x,y)end q(H)local I=math.max(F/H.Radius,0.0001)if t then if G then aI.SliceScale=math.max(G/H.Radius,
+0.0001)end e.TweenModule:Tween(aI,u,{SliceScale=I},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()aF=true aG+=1
+local J=aG task.delay(u,function()if J==aG then aF=false aE:SetRadius(aE.Radius)end end)else aI.SliceScale=I end end
+return aE end function aE.SetType(r,s)aE.Type=s or'Circle'aE:SetRadius(aE.Radius)return aE end function aE.GetRadius(r)
+return aE.Radius end function aE.GetType(r)return aE.Type end if aD then e:AddSignal(aI:GetPropertyChangedSignal
+'AbsoluteSize',function()aE:SetRadius(aE.Radius)end)end for r,s in next,ax or{}do if not table.find({'ThemeTag'},r)then
+aI[r]=s end end task.spawn(function()aE:SetRadius(aE.Radius)end)local r r=setmetatable({},{__index=function(s,t:string)
+if t=='_Instance'then return aI._Instance end if t=='_IsDynamicShape'then return true end local u=aI[t]if typeof(u)==
+'function'then return function(...)local v=table.pack(...)local w=v[1]==r and 2 or 1 return u(aI,table.unpack(v,w,v.n))
+end end return u end,__newindex=function(s,t:string,u:any)if not e.EditableSupported then if t=='ImageColor3'and typeof(
+u)=='Color3'then aI.BackgroundColor3=u elseif t=='ImageTransparency'and typeof(u)=='number'then aI.
+BackgroundTransparency=u elseif t=='Parent'and typeof(u)=='table'and u._Instance then aI.Parent=u._Instance else aI[t]=u
+end elseif t=='Parent'and typeof(u)=='table'and u._Instance then aI.Parent=u._Instance else aI[t]=u end end,__iter=
+function()return next,aI end})return r,aE end return d end)()end,[91]=function()local aa,ab,ac=a(91)local ad return(
+function(...)local ae,af:Types.FileSystemType,ag:Types.LibraryType=ac(ab.Parent.Parent.Parent.types),{Path=nil,
+CurrentFilename=nil,Init=nil,IsFolder=nil,MakeFolder=nil,IsFile=nil,ReadFile=nil,WriteFile=nil,DeleteFile=nil,
+DeleteFolder=nil,ListFiles=nil,FixFilename=nil,MaxLength=100,ReservedNames={CON=true,PRN=true,AUX=true,NUL=true,COM1=
+true,COM2=true,COM3=true,COM4=true,COM5=true,COM6=true,COM7=true,COM8=true,COM9=true,LPT1=true,LPT2=true,LPT3=true,LPT4=
+true,LPT5=true,LPT6=true,LPT7=true,LPT8=true,LPT9=true}}function af.FixFilename(ah,ai,aj)local ak,al=aj or'_',ai al=
+string.gsub(al,'[\\/:*?"<>|%c]',' ')al=string.gsub(al,'^%s+','')al=string.gsub(al,'%s+$','')al=string.gsub(al,'%s+',ak)
+al=string.gsub(al,'^[%.'..ak..']+','')al=string.gsub(al,'[%.'..ak..']+$','')local am=utf8.len(al)if am and am>af.
+MaxLength then local an=utf8.offset(al,af.MaxLength+1)if an then al=string.sub(al,1,an-1)end end if af.ReservedNames[
+string.upper(al)]then al=ak..al end if al==''then return'Untitled'end return al end local function ah(ai)ai=ai:gsub(
+'/+$','')local aj={}for ak in ai:gmatch'[^/]+'do table.insert(aj,ak)end return aj end local function ai(aj)local ak=ag.
+Creator.Services.ReplicatedStorage:FindFirstChild'Workspace'for al,am in next,aj do ak=ak:FindFirstChild(am)if not ak
+then return nil end end return ak end local function aj(ak)local al=ah(ak)local am=table.remove(al)if not am then return
+nil,nil end return ai(al),am end function af.IsFolder(ak,al)if not ag then return end if ag.Creator:IsExploit()then
+return isfolder(al)else local am=ai(ah(al))return am and am:IsA'Folder'end end function af.IsFile(ak,al)if not ag then
+return end if ag.Creator:IsExploit()then return isfile(al)else local am=ai(ah(al))return am and am:IsA'StringValue'end
+end function af.MakeFolder(ak,al)if not ag then return end if ag.Creator:IsExploit()then return makefolder(al)else local
+am,an=ah(al),ag.Creator.Services.ReplicatedStorage:FindFirstChild'Workspace'for ao,ap in next,am do local aq=an:
+FindFirstChild(ap)if aq then if not aq:IsA'Folder'then error(("'%s' already exists and is not a folder"):format(ap))end
+else aq=Instance.new'Folder'aq.Name=ap aq.Parent=an end an=aq end return an end end function af.WriteFile(ak,al,am)if
+not ag then return end if ag.Creator:IsExploit()then return writefile(al,am)else local an,ao=aj(al)if not an then local
+ap=ah(al)ao=table.remove(ap)an=ak:MakeFolder(table.concat(ap,'/'))end local ap=an:FindFirstChild(ao)if ap then if not ap
+:IsA'StringValue'then error(("'%s' already exists and is not a file"):format(al))end else ap=Instance.new'StringValue'ap
+.Name=ao ap.Parent=an end ap.Value=tostring(am)return ap end end function af.ReadFile(ak,al)if not ag then return end if
+ag.Creator:IsExploit()then return readfile(al)else local am=ai(ah(al))if am and am:IsA'StringValue'then return am.Value
+end return nil end end function af.DeleteFile(ak,al)if not ag then return end if ag.Creator:IsExploit()then return
+delfile(al)else local am=ai(ah(al))if am and am:IsA'StringValue'then am:Destroy()return true end return false end end
+function af.DeleteFolder(ak,al)if not ag then return end if ag.Creator:IsExploit()then return delfolder(al)else local am
+=ai(ah(al))if am and am:IsA'Folder'then am:Destroy()return true end return false end end function af.ListFiles(ak,al)if
+not ag then return{}end if ag.Creator:IsExploit()then return listfiles(al)else local am=ai(ah(al))if not am or not am:
+IsA'Folder'then return{}end local an={}for ao,ap in ipairs(am:GetChildren())do table.insert(an,ap.Name)end return an end
+end function af.Init(ak,al,am,an)ag=al if not am:IsExploit()then am:New('Folder',{Name='Workspace',Parent=am.Services.
+ReplicatedStorage})end return ak end return af end)()end,[92]=function()local aa,ab,ac=a(92)local ad return(function(...
+)local ae={Keywords={Lua={'and','break','or','else','elseif','if','then','until','repeat','while','do','for','in','end',
+'local','return','function','export'},Rbx={'game','workspace','script','math','string','table','task','wait','select',
+'next','Enum','tick','assert','shared','loadstring','tonumber','tostring','type','typeof','unpack','Instance','CFrame',
+'Vector3','Vector2','Color3','UDim','UDim2','Ray','BrickColor','OverlapParams','RaycastParams','Axes','Random','Region3'
+,'Rect','TweenInfo','collectgarbage','not','utf8','pcall','xpcall','_G','setmetatable','getmetatable','os','pairs',
+'ipairs'},Operators={'#','+','-','*','%','/','^','=','~','<','>'}},DefaultColors={Default='CatpucciniMocha_Default',
+Numbers='CatpucciniMocha_Numbers',Boolean='CatpucciniMocha_Boolean',Operator='CatpucciniMocha_Operator',Lua=
 'CatpucciniMocha_Lua',Rbx='CatpucciniMocha_Rbx',String='CatpucciniMocha_String',Comment='CatpucciniMocha_Comment',Null=
 'CatpucciniMocha_Null',Call='CatpucciniMocha_Call',SelfCall='CatpucciniMocha_SelfCall',LocalProperty=
 'CatpucciniMocha_LocalProperty'}}local function af(ag)local ah={}for ai,aj in ipairs(ag)do ah[aj]=true end return ah end
@@ -22421,42 +22438,42 @@ boolean?)->ActivityType}export type SearchBarPropertiesType={Width:number?,MaxHe
 SearchBarType={Width:number,Height:number,Padding:number,MaxHeight:number,Refresh:(self:SearchBarType,Query:string)->
 SearchBarType,Close:(self:SearchBarType)->SearchBarType}export type BottomButtonPropertiesType={Title:string,Icon:string
 ,IconSize:number?,OnClick:(()->any)?}export type BottomButtonType={Index:string,Title:string,Icon:string,IconSize:number
-?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{103,
-2,{'themes'},{{107,2,{'Light'}},{106,2,{'Fallbacks'}},{105,2,{'Emerald'}},{104,2,{'Dark'}}}},{60,1,{'modules'},{{102,2,{
-'threed'}},{61,1,{'Icons'},{{64,1,{'craft'},{{65,1,{'dist'},{{66,2,{'Icons'}}}}}},{83,2,{'test'}},{71,1,{'gravity'},{{72
-,1,{'dist'},{{73,2,{'Icons'}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'},{{79,2,{'Icons'}}}}}},{67,1,{'geist'},{{68,1,{
-'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'}}}},{62,2,{'Main-v2'}},{63,2,{'Main'}},{74,1,{'lucide'},{{75,1,{'dist'
-},{{76,2,{'Icons'}}}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}}}},{85,2,{'creator'},{{100,2,{'Tween'}},{99
-,2,{'Theme'}},{94,2,{'Language'}},{86,2,{'CloneRef'}},{91,2,{'FileSystem'}},{96,2,{'Services'}},{92,2,{'Highlighter'}},{
-95,2,{'New'}},{88,2,{'DefaultProperties'}},{87,2,{'Color'}},{89,2,{'Drag'}},{90,2,{'DynamicShape'}},{98,2,{'Text'}},{93,
-2,{'Icons'}},{97,2,{'Signal'}}}},{84,2,{'config'}},{101,2,{'refraction'}}}},{108,2,{'types'}},{2,1,{'components'},{{34,1
-,{'ui'},{{52,2,{'Slider'}},{41,2,{'Code'}},{47,2,{'KeySystem'}},{59,2,{'Window'}},{48,2,{'Modal'}},{37,2,{'Border'}},{36
-,2,{'AdvancedDialog'}},{35,2,{'Accordion'}},{38,2,{'BottomButton'}},{55,2,{'Tab'}},{42,2,{'Colorpicker'}},{58,2,{
-'Viewport'}},{56,2,{'Tag'}},{57,2,{'Tooltip'}},{54,2,{'Switch'}},{44,2,{'Element'}},{46,2,{'Input'}},{51,2,{'Select'}},{
-50,2,{'Radial'}},{39,2,{'Button'}},{49,2,{'Notification'}},{40,2,{'Checkbox'}},{43,2,{'Dropdown'}},{53,2,{
-'StretchButton'}},{45,2,{'Image'}}}},{12,2,{'elements'},{{20,2,{'Dropdown'}},{33,2,{'Viewport'}},{14,2,{'Button'}},{21,2
-,{'Group'}},{28,2,{'Progress'}},{13,2,{'Accordion'}},{18,2,{'Colorpicker'}},{23,2,{'Image'}},{16,2,{'Checkbox'}},{32,2,{
-'VStack'}},{31,2,{'Switch'}},{27,2,{'Paragraph'}},{19,2,{'Divider'}},{30,2,{'Space'}},{26,2,{'Label'}},{29,2,{'Slider'}}
-,{22,2,{'HStack'}},{17,2,{'Code'}},{25,2,{'Keybind'}},{24,2,{'Input'}},{15,2,{'ButtonGroup'}}}},{3,1,{'core'},{{10,2,{
-'settings'},{{11,2,{'Usage'}}}},{8,2,{'search'},{{9,2,{'Filter'}}}},{4,2,{'island'},{{5,2,{'templates'},{{6,2,{'Buttons'
-}},{7,2,{'Title'}}}}}}}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine,script
-,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or function(av)
-return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,'@lune/task')if aC
-and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD,...)ay(aD)(...)end
-,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{},{}local aM,aN={
-GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent end return aN end
-},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},GetDescendants={{},function(
-aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)end end return aN end},
-FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.Name==aN then return aQ
-end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},FindFirstAncestor={{'string'},
-function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.Parent end end},WaitForChild={{
-'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM do local aQ,aR,aS=aP[1],aP[2],
-{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=function(aT,...)if not aL[aT]then
-ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW in ai,aS do local aX=aU[aV]local aY
-,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..' missing or nil',3)end if aZ~='any'and aY~=aZ
-and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..'", got "'..aY..'"',2)end end return aR(aT,...)
-end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local function aU(aV)ah(aV..
-' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
+?,Frame:Frame,IconFrame:ImageLabel,TitleFrame:TextLabel,OnClick:(()->any)?}return{}end)()end},{{1,2,{'windui-v2'},{{60,1
+,{'modules'},{{61,1,{'Icons'},{{83,2,{'test'}},{67,1,{'geist'},{{68,1,{'dist'},{{69,2,{'Icons'}}}},{70,2,{'pascal2kebab'
+}}}},{62,2,{'Main-v2'}},{63,2,{'Main'}},{71,1,{'gravity'},{{72,1,{'dist'},{{73,2,{'Icons'}}}}}},{64,1,{'craft'},{{65,1,{
+'dist'},{{66,2,{'Icons'}}}}}},{74,1,{'lucide'},{{75,1,{'dist'},{{76,2,{'Icons'}}}}}},{77,1,{'sfsymbols'},{{78,1,{'dist'}
+,{{79,2,{'Icons'}}}}}},{80,1,{'solar'},{{81,1,{'dist'},{{82,2,{'Icons'}}}}}}}},{84,2,{'config'}},{85,2,{'creator'},{{92,
+2,{'Highlighter'}},{91,2,{'FileSystem'}},{86,2,{'CloneRef'}},{88,2,{'DefaultProperties'}},{97,2,{'Signal'}},{94,2,{
+'Language'}},{99,2,{'Theme'}},{98,2,{'Text'}},{96,2,{'Services'}},{95,2,{'New'}},{87,2,{'Color'}},{93,2,{'Icons'}},{89,2
+,{'Drag'}},{100,2,{'Tween'}},{90,2,{'DynamicShape'}}}},{101,2,{'refraction'}},{102,2,{'threed'}}}},{108,2,{'types'}},{2,
+1,{'components'},{{3,1,{'core'},{{8,2,{'search'},{{9,2,{'Filter'}}}},{4,2,{'island'},{{5,2,{'templates'},{{6,2,{
+'Buttons'}},{7,2,{'Title'}}}}}},{10,2,{'settings'},{{11,2,{'Usage'}}}}}},{34,1,{'ui'},{{58,2,{'Viewport'}},{54,2,{
+'Switch'}},{37,2,{'Border'}},{41,2,{'Code'}},{43,2,{'Dropdown'}},{55,2,{'Tab'}},{48,2,{'Modal'}},{49,2,{'Notification'}}
+,{39,2,{'Button'}},{51,2,{'Select'}},{38,2,{'BottomButton'}},{53,2,{'StretchButton'}},{42,2,{'Colorpicker'}},{59,2,{
+'Window'}},{35,2,{'Accordion'}},{57,2,{'Tooltip'}},{47,2,{'KeySystem'}},{56,2,{'Tag'}},{46,2,{'Input'}},{52,2,{'Slider'}
+},{50,2,{'Radial'}},{36,2,{'AdvancedDialog'}},{40,2,{'Checkbox'}},{45,2,{'Image'}},{44,2,{'Element'}}}},{12,2,{
+'elements'},{{21,2,{'Group'}},{22,2,{'HStack'}},{28,2,{'Progress'}},{32,2,{'VStack'}},{31,2,{'Switch'}},{14,2,{'Button'}
+},{29,2,{'Slider'}},{27,2,{'Paragraph'}},{30,2,{'Space'}},{16,2,{'Checkbox'}},{20,2,{'Dropdown'}},{33,2,{'Viewport'}},{
+24,2,{'Input'}},{13,2,{'Accordion'}},{18,2,{'Colorpicker'}},{17,2,{'Code'}},{19,2,{'Divider'}},{23,2,{'Image'}},{15,2,{
+'ButtonGroup'}},{26,2,{'Label'}},{25,2,{'Keybind'}}}}}},{103,2,{'themes'},{{105,2,{'Emerald'}},{107,2,{'Light'}},{106,2,
+{'Fallbacks'}},{104,2,{'Dark'}}}}}}},'0.4.2','windui_runtime',string,task,setmetatable,error,next,table,unpack,coroutine
+,script,type,require,pcall,tostring,tonumber,_VERSION local av,aw,ax,ay,az,aA,aB=aj.insert,aj.remove,aj.freeze or
+function(av)return av end,am.wrap,ae.sub,ae.match,ae.gmatch if at and az(at,1,4)=='Lune'then local aC,aD=aq(ap,
+'@lune/task')if aC and aD then af=aD end end local aC=af and af.defer local aD,aE,aF,aG,aH,aI,aJ,aK,aL=aC or function(aD
+,...)ay(aD)(...)end,{[1]='Folder',[2]='ModuleScript',[3]='Script',[4]='LocalScript',[5]='StringValue'},{},{},{},{},{},{}
+,{}local aM,aN={GetFullName={{},function(aM)local aN,aO=aM.Name,aM.Parent while aO do aN=aO.Name..'.'..aN aO=aO.Parent
+end return aN end},GetChildren={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)end return aN end},
+GetDescendants={{},function(aM)local aN={}for aO in ai,aL[aM]do av(aN,aO)for aP,aQ in ai,aO:GetDescendants()do av(aN,aQ)
+end end return aN end},FindFirstChild={{'string','boolean?'},function(aM,aN,aO)local aP=aL[aM]for aQ in ai,aP do if aQ.
+Name==aN then return aQ end end if aO then for aQ in ai,aP do return aQ:FindFirstChild(aN,true)end end end},
+FindFirstAncestor={{'string'},function(aM,aN)local aO=aM.Parent while aO do if aO.Name==aN then return aO end aO=aO.
+Parent end end},WaitForChild={{'string','number?'},function(aM,aN)return aM:FindFirstChild(aN)end}},{}for aO,aP in ai,aM
+do local aQ,aR,aS=aP[1],aP[2],{}for aT,aU in ai,aQ do local aV,aW=aA(aU,'^([^%?]+)(%??)')aS[aT]={aV,aW}end aN[aO]=
+function(aT,...)if not aL[aT]then ah("Expected ':' not '.' calling member function "..aO,2)end local aU={...}for aV,aW
+in ai,aS do local aX=aU[aV]local aY,aZ,a_=ao(aX),aW[1],aW[2]if aX==nil and not a_ then ah('Argument '..aX..
+' missing or nil',3)end if aZ~='any'and aY~=aZ and not(aY=='nil'and a_)then ah('Argument '..aV..' expects type "'..aZ..
+'", got "'..aY..'"',2)end end return aR(aT,...)end end local function aO(aP,aQ,aR)local aS,aT=(ag({},{__mode='k'}))local 
+function aU(aV)ah(aV..' is not a valid (virtual) member of '..aP..' "'..aQ..'"',3)end local function aV(aW)ah(
 'Unable to assign (virtual) property '..aW..'. Property is read only',3)end local aW,aX={},{}aX.__metatable=false aX.
 __index=function(aY,aZ)if aZ=='ClassName'then return aP elseif aZ=='Name'then return aQ elseif aZ=='Parent'then return
 aR elseif aP=='StringValue'and aZ=='Value'then return aT else local a_=aN[aZ]if a_ then return a_ end end for a_ in ai,
